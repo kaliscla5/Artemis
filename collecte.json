@@ -1,0 +1,67 @@
+{
+  "source": "Yahoo Finance",
+  "proxy": "GC=F",
+  "contrat_affiche": "Gold Feb 27",
+  "etiquette": "future or COMEX, pas le spot XAUUSD",
+  "bourse": "COMEX",
+  "devise": "USD",
+  "unite": "USD par once",
+  "intervalle": "1d",
+  "horodatage": "2026-12-01T21:04:14+01:00",
+  "statut_http": 200,
+  "dernieres_closes": [
+    {
+      "t": "2026-11-23T06:00:00+01:00",
+      "o": 3570.5,
+      "h": 3691.0,
+      "l": 3552.3,
+      "c": 3651.4,
+      "jour_new_york": "2026-11-23"
+    },
+    {
+      "t": "2026-11-24T06:00:00+01:00",
+      "o": 3636.4,
+      "h": 3676.7,
+      "l": 3545.4,
+      "c": 3561.9,
+      "jour_new_york": "2026-11-24"
+    },
+    {
+      "t": "2026-11-25T06:00:00+01:00",
+      "o": 3559.3,
+      "h": 3588.9,
+      "l": 3425.2,
+      "c": 3535.8,
+      "jour_new_york": "2026-11-25"
+    },
+    {
+      "t": "2026-11-27T15:30:00+01:00",
+      "o": 3590.3,
+      "h": 3683.5,
+      "l": 3549.9,
+      "c": 3639.6,
+      "jour_new_york": "2026-11-27"
+    },
+    {
+      "t": "2026-11-30T06:00:00+01:00",
+      "o": 3684.1,
+      "h": 3731.3,
+      "l": 3634.6,
+      "c": 3665.8,
+      "jour_new_york": "2026-11-30"
+    }
+  ],
+  "seance_en_cours": {
+    "t": "2026-12-01T06:00:00+01:00",
+    "o": 3653.0,
+    "h": 3704.0,
+    "l": 3613.1,
+    "c": 3640.4,
+    "jour_new_york": "2026-12-01",
+    "motif": "séance du jour encore ouverte, non close"
+  },
+  "lecture_seule": true,
+  "ordre": false,
+  "interrupteur": false,
+  "avertissement": "Collecte réelle GC=F, renvoyée au labo. Pas un ordre."
+}

@@ -152,6 +152,14 @@
     .tile:nth-child(2) { box-shadow: inset 0 2px 0 var(--gold); }
     .tile:nth-child(5) { box-shadow: inset 0 2px 0 #d07a72; }
     .foot { margin: 0; }
+    .collecte {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0 0 8px;
+    }
+    .collecte h2 {
+      margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.02em;
+    }
+    .collecte .tiles { padding: 0 16px; }
+    .collecte .foot { padding: 8px 16px 6px; }
     .sheet {
       flex: 1; min-height: 0; overflow: auto; background: var(--panel);
       border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px 18px;
@@ -256,11 +264,27 @@
       <header class="topbar">
         <div class="stat"><span>Ronde</span><b>1</b></div>
         <div class="stat"><span>Décisions</span><b>1</b></div>
-        <div class="clock"><span>Run</span><div>20:19:56</div></div>
+        <div class="clock"><span>Run</span><div id="run-clock">20:19:56</div></div>
         <span class="pill">Papier</span>
       </header>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
+          <section class="collecte" aria-labelledby="titre-collecte">
+            <div class="chart-head">
+              <div>
+                <h2 id="titre-collecte">Collecte</h2>
+                <p id="collecte-lead">Yahoo Finance, future or GC=F. Elle arrive ici, dans le labo. Aucun ordre.</p>
+              </div>
+              <button class="toggle" type="button" id="collecte-recharger">Recharger</button>
+            </div>
+            <div class="tiles four" id="collecte-tiles" aria-live="polite">
+              <article class="tile"><span>Dernier cours</span><strong id="c-cours">…</strong></article>
+              <article class="tile"><span>Séance</span><strong id="c-seance">…</strong></article>
+              <article class="tile"><span>Reçue</span><strong id="c-recue">…</strong></article>
+              <article class="tile"><span>Ordre réel</span><strong id="c-ordre">éteint</strong></article>
+            </div>
+            <p class="foot" id="collecte-detail">Lecture en cours.</p>
+          </section>
           <div class="chart">
             <div class="chart-head">
               <div>
@@ -488,6 +512,73 @@
         });
       });
       show((location.hash || "#lab").slice(1));
+
+      var coursEl = document.getElementById("c-cours");
+      var seanceEl = document.getElementById("c-seance");
+      var recueEl = document.getElementById("c-recue");
+      var ordreEl = document.getElementById("c-ordre");
+      var detailEl = document.getElementById("collecte-detail");
+      var clockEl = document.getElementById("run-clock");
+      function nombre(n) {
+        return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function heure(iso) {
+        return new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }).format(new Date(iso));
+      }
+      function jour(iso) {
+        return new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris",
+          day: "numeric",
+          month: "short"
+        }).format(new Date(iso));
+      }
+      function montrer(data) {
+        if (!data || data.proxy !== "GC=F" || data.ordre !== false || data.interrupteur !== false) {
+          detailEl.textContent = "Collecte refusée. Ce n’est pas une lecture GC=F sans ordre.";
+          return;
+        }
+        var seance = data.seance_en_cours || (data.dernieres_closes || []).slice(-1)[0];
+        if (!seance) {
+          detailEl.textContent = "Collecte vide. Aucun cours inventé.";
+          return;
+        }
+        coursEl.textContent = nombre(seance.c);
+        seanceEl.textContent = data.seance_en_cours ? "ouverte" : "close";
+        recueEl.textContent = heure(data.horodatage);
+        ordreEl.textContent = "éteint";
+        clockEl.textContent = heure(data.horodatage);
+        var etat = data.seance_en_cours
+          ? "Séance du " + jour(seance.t) + " encore ouverte, non close."
+          : "Dernière séance close, le " + jour(seance.t) + ".";
+        detailEl.textContent = "Ouverture " + nombre(seance.o) + " · haut " + nombre(seance.h) + " · bas " + nombre(seance.l) + " · clôture " + nombre(seance.c) + ". " + etat + " Papier. Interrupteur éteint.";
+      }
+      function chargerCollecte() {
+        detailEl.textContent = "Lecture de la collecte.";
+        var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/collecte.json";
+        fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+          .then(function (reponse) {
+            if (!reponse.ok) throw new Error("api " + reponse.status);
+            return reponse.json();
+          })
+          .catch(function () {
+            return fetch("collecte.json", { cache: "no-store" }).then(function (reponse) {
+              if (!reponse.ok) throw new Error("fichier " + reponse.status);
+              return reponse.json();
+            });
+          })
+          .then(montrer)
+          .catch(function () {
+            coursEl.textContent = "—";
+            detailEl.textContent = "La collecte n’est pas arrivée dans le labo.";
+          });
+      }
+      document.getElementById("collecte-recharger").addEventListener("click", chargerCollecte);
+      chargerCollecte();
     }());
   </script>
 </body>
