@@ -3,10 +3,21 @@
   "fait": "decide",
   "serie": "GC=F",
   "seances": 502,
+  "seances_base": 502,
+  "nouvelles_closes": [],
+  "seance_exclue": {
+    "t": "2026-12-01T06:00:00+01:00",
+    "o": 3653.0,
+    "h": 3704.0,
+    "l": 3613.1,
+    "c": 3643.0,
+    "jour_new_york": "2026-12-01",
+    "motif": "séance du jour encore ouverte, non ajoutée"
+  },
   "is_n": 251,
   "oos_n": 251,
   "cout_par_aller_retour": 2,
-  "horodatage": "2026-12-01T21:26:47+01:00",
+  "horodatage": "2026-12-01T22:00:23+01:00",
   "horodatage_bougies": "2026-12-01T19:51:02+01:00",
   "grille": {
     "pauses": [
@@ -50,7 +61,7 @@
   "jetes_nombre": 155,
   "hasard_max": 0.25,
   "verdict": "aucun_suivi",
-  "motif": "61 setups passent les deux moitiés. Le plus haut a une part de hasard 7/20, au-dessus de 0,25. Le filtre ne le retient pas.",
+  "motif": "Aucune séance close nouvelle. La séance du jour reste ouverte, elle n'entre pas. 61 setups passent les deux moitiés. Le plus haut a une part de hasard 7/20, au-dessus de 0,25. Le filtre ne le retient pas.",
   "vu": {
     "id": "pause-20-400-8",
     "famille": "pause",

@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Cherche des setups papier sur les 502 séances déjà dans le labo.
+"""Cherche des setups papier sur les séances closes du labo.
 
 La grille est écrite ici, avant la lecture des résultats. Le moteur
 existant calcule. Le filtre décide. Aucun ordre n'est envoyé.
-Si une ancre déjà jugée ne revient pas, le script s'arrête sans écrire.
+Les ancres sont revérifiées sur les 502 séances déjà jugées.
+Une séance encore ouverte ne rentre pas.
+Une série impaire, ou une ancre qui ne revient pas, arrête sans écrire.
 """
 
 import json
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -17,7 +21,12 @@ import moteur
 ROOT = Path(__file__).resolve().parent
 BOUGIES = ROOT / "bougies.json"
 SORTIE = ROOT / "setups.json"
+URL = (
+    "https://query1.finance.yahoo.com/v8/finance/chart/GC=F"
+    "?interval=1d&range=1mo&includePrePost=false"
+)
 PARIS = ZoneInfo("Europe/Paris")
+NY = ZoneInfo("America/New_York")
 COUT = 2
 # Barre déjà écrite dans agents/seuils.json. Le filtre la lit, il ne la choisit pas.
 HASARD_MAX = 0.25
@@ -40,8 +49,84 @@ ANCRES = (
 
 def abandon(message):
     print(message, file=sys.stderr)
-    print("arrêt : aucun setup inventé", file=sys.stderr)
+    print("arrêt : aucun résultat écrit", file=sys.stderr)
     raise SystemExit(1)
+
+
+def barre_yahoo(t, o, h, l, c):
+    quand = datetime.fromtimestamp(t, tz=NY)
+    o, h, l, c = (round(float(x), 2) for x in (o, h, l, c))
+    if h < l or h < max(o, c) or l > min(o, c):
+        return None
+    return {
+        "t": quand.astimezone(PARIS).isoformat(),
+        "o": o,
+        "h": h,
+        "l": l,
+        "c": c,
+        "jour_new_york": quand.date().isoformat(),
+    }
+
+
+def seances_yahoo(horodatage):
+    """Séances closes seulement. La séance du jour reste à part."""
+    requete = urllib.request.Request(
+        URL,
+        headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(requete, timeout=30) as reponse:
+            statut = reponse.status
+            brut = reponse.read()
+    except urllib.error.URLError as exc:
+        abandon("source GC=F indisponible : " + str(exc.reason))
+    if statut != 200 or not brut:
+        abandon("réponse GC=F vide")
+    try:
+        charge = json.loads(brut)
+        if charge["chart"].get("error"):
+            abandon("Yahoo a renvoyé une erreur")
+        resultat = charge["chart"]["result"][0]
+        if resultat["meta"].get("symbol") != "GC=F":
+            abandon("symbole refusé")
+        temps = resultat["timestamp"]
+        cours = resultat["indicators"]["quote"][0]
+    except (KeyError, IndexError, json.JSONDecodeError, TypeError) as exc:
+        abandon("réponse illisible : " + str(exc))
+    aujourd_hui = horodatage.astimezone(NY).date()
+    closes = []
+    en_cours = None
+    for i, t in enumerate(temps):
+        o, h, l, c = cours["open"][i], cours["high"][i], cours["low"][i], cours["close"][i]
+        if None in (o, h, l, c):
+            continue
+        ligne = barre_yahoo(t, o, h, l, c)
+        if ligne is None:
+            continue
+        jour = datetime.fromisoformat(ligne["jour_new_york"]).date()
+        if jour > aujourd_hui:
+            continue
+        if jour == aujourd_hui:
+            en_cours = dict(ligne)
+            en_cours["motif"] = "séance du jour encore ouverte, non ajoutée"
+            continue
+        closes.append({k: ligne[k] for k in ("t", "o", "h", "l", "c")})
+    return closes, en_cours
+
+
+def serie_a_juger(base, nouvelles):
+    """Assemble la série close. Refuse une série impaire. N'écrit rien."""
+    if len(base) != 502:
+        abandon("les ancres ne sont pas sur 502 séances")
+    serie = list(base) + list(nouvelles)
+    if len(serie) % 2 != 0:
+        abandon(
+            "série impaire (" + str(len(serie)) + " séances closes). "
+            "Aucun résultat écrit."
+        )
+    if len(serie) < 502:
+        abandon("série plus courte que le labo")
+    return serie
 
 
 def grille():
@@ -141,12 +226,20 @@ def main():
     paquet = json.loads(BOUGIES.read_text(encoding="utf-8"))
     if paquet.get("proxy") != "GC=F" or paquet.get("ordre") is not False:
         abandon("série refusée")
-    bars = paquet["bougies"]
-    if len(bars) != 502:
-        abandon("la série du labo n'a pas 502 séances")
+    base = paquet["bougies"]
+    if len(base) != 502:
+        abandon("les ancres ne sont pas sur 502 séances")
+    ancre_dans, ancre_hors = moteur.moitie(base)
+    verifier_ancres(ancre_dans, ancre_hors)
+    horodatage = datetime.now(PARIS).replace(microsecond=0)
+    closes, en_cours = seances_yahoo(horodatage)
+    dernier = base[-1]["t"]
+    nouvelles = [b for b in closes if b["t"] > dernier]
+    bars = serie_a_juger(base, nouvelles)
     dans, hors = moteur.moitie(bars)
-    verifier_ancres(dans, hors)
     essais = grille()
+    if len(essais) != 216:
+        abandon("la grille a changé")
     cas = [ligne(e["famille"], e["params"], *jouer(e["famille"], e["params"], dans, hors)) for e in essais]
     gardes = [c for c in cas if c["garde"]]
     gardes.sort(key=lambda c: (c["score"], c["somme_oos"], c["id"]), reverse=True)
@@ -177,16 +270,29 @@ def main():
         verdict = "aucun_suivi"
         motif = "Aucun setup n'a les deux moitiés en gain. Le filtre n'a rien à retenir."
         choisi = None
-    horodatage = datetime.now(PARIS).replace(microsecond=0).isoformat()
+    if nouvelles:
+        entree = (
+            str(len(nouvelles)) + " séance close ajoutée. "
+            if len(nouvelles) == 1
+            else str(len(nouvelles)) + " séances closes ajoutées. "
+        )
+    else:
+        entree = "Aucune séance close nouvelle. "
+    if en_cours:
+        entree += "La séance du jour reste ouverte, elle n'entre pas. "
+    motif = entree + motif
     rapport = {
         "role": "filtre",
         "fait": "decide",
         "serie": "GC=F",
-        "seances": 502,
+        "seances": len(bars),
+        "seances_base": 502,
+        "nouvelles_closes": nouvelles,
+        "seance_exclue": en_cours,
         "is_n": len(dans),
         "oos_n": len(hors),
         "cout_par_aller_retour": COUT,
-        "horodatage": horodatage,
+        "horodatage": horodatage.isoformat(),
         "horodatage_bougies": paquet.get("horodatage"),
         "grille": {
             "pauses": list(PAUSES),
