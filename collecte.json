@@ -7,7 +7,7 @@
   "devise": "USD",
   "unite": "USD par once",
   "intervalle": "1d",
-  "horodatage": "2026-12-01T23:03:49+01:00",
+  "horodatage": "2026-12-01T23:06:50+01:00",
   "statut_http": 200,
   "dernieres_closes": [
     {
@@ -56,7 +56,7 @@
     "o": 3653.0,
     "h": 3704.0,
     "l": 3613.1,
-    "c": 3629.4,
+    "c": 3631.4,
     "jour_new_york": "2026-12-01",
     "motif": "séance du jour encore ouverte, non close"
   },
