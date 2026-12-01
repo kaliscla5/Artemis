@@ -274,7 +274,7 @@
             <div class="chart-head">
               <div>
                 <h2 id="titre-collecte">Collecte</h2>
-                <p id="collecte-lead">Yahoo Finance, future or GC=F. Elle arrive ici, dans le labo. Aucun ordre.</p>
+                <p id="collecte-lead">Yahoo Finance, future or GC=F. Le labo relit le cours tout seul, environ chaque minute. Aucun ordre.</p>
               </div>
               <button class="toggle" type="button" id="collecte-recharger">Recharger</button>
             </div>
@@ -575,8 +575,12 @@
           : "Dernière séance close, le " + jour(seance.t) + ".";
         detailEl.textContent = "Ouverture " + nombre(seance.o) + " · haut " + nombre(seance.h) + " · bas " + nombre(seance.l) + " · clôture " + nombre(seance.c) + ". " + etat + " Papier. Interrupteur éteint.";
       }
-      function chargerCollecte() {
-        detailEl.textContent = "Lecture de la collecte.";
+      var collecteVue = false;
+      var lectureEnCours = false;
+      function chargerCollecte(silencieux) {
+        if (lectureEnCours) return;
+        lectureEnCours = true;
+        if (!silencieux) detailEl.textContent = "Lecture de la collecte.";
         var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/collecte.json";
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
@@ -589,14 +593,23 @@
               return reponse.json();
             });
           })
-          .then(montrer)
+          .then(function (data) {
+            montrer(data);
+            collecteVue = true;
+          })
           .catch(function () {
-            coursEl.textContent = "—";
-            detailEl.textContent = "La collecte n’est pas arrivée dans le labo.";
-          });
+            if (!collecteVue) {
+              coursEl.textContent = "—";
+              detailEl.textContent = "La collecte n’est pas arrivée dans le labo.";
+            }
+          })
+          .then(function () { lectureEnCours = false; });
       }
-      document.getElementById("collecte-recharger").addEventListener("click", chargerCollecte);
-      chargerCollecte();
+      document.getElementById("collecte-recharger").addEventListener("click", function () {
+        chargerCollecte(false);
+      });
+      chargerCollecte(false);
+      setInterval(function () { chargerCollecte(true); }, 75000);
 
       function dire(params) {
         if (params.pause) {
@@ -604,10 +617,10 @@
         }
         return "Fenêtre " + params.fenetre + ", tenue " + params.tenue;
       }
-      function chargerSetups() {
+      function chargerSetups(silencieux) {
         var detail = document.getElementById("setups-detail");
         var liste = document.getElementById("setups-liste");
-        detail.textContent = "Lecture des setups.";
+        if (!silencieux) detail.textContent = "Lecture des setups.";
         var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/setups.json";
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
@@ -653,7 +666,8 @@
             detail.textContent = "Les setups ne sont pas arrivés dans le labo.";
           });
       }
-      chargerSetups();
+      chargerSetups(false);
+      setInterval(function () { chargerSetups(true); }, 600000);
     }());
   </script>
 </body>
