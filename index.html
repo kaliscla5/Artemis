@@ -160,6 +160,7 @@
     }
     .collecte .tiles { padding: 0 16px; }
     .collecte .foot { padding: 8px 16px 6px; }
+    #setups-liste { padding: 0 16px 4px; }
     .sheet {
       flex: 1; min-height: 0; overflow: auto; background: var(--panel);
       border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px 18px;
@@ -284,6 +285,23 @@
               <article class="tile"><span>Ordre réel</span><strong id="c-ordre">éteint</strong></article>
             </div>
             <p class="foot" id="collecte-detail">Lecture en cours.</p>
+          </section>
+          <section class="collecte" id="setups" aria-labelledby="titre-setups">
+            <div class="chart-head">
+              <div>
+                <h2 id="titre-setups">Setups</h2>
+                <p>Grille figée avant les résultats. Le moteur calcule, le filtre décide. Aucun ordre.</p>
+              </div>
+            </div>
+            <div class="tiles" id="setups-tiles" aria-live="polite">
+              <article class="tile"><span>Essais</span><strong id="s-essais">…</strong></article>
+              <article class="tile"><span>Passent les deux moitiés</span><strong id="s-gardes">…</strong></article>
+              <article class="tile"><span>Part de hasard</span><strong id="s-hasard">…</strong></article>
+              <article class="tile"><span>Décision</span><strong id="s-verdict">…</strong></article>
+              <article class="tile"><span>Ordre réel</span><strong>éteint</strong></article>
+            </div>
+            <div id="setups-liste"></div>
+            <p class="foot" id="setups-detail">Lecture en cours.</p>
           </section>
           <div class="chart">
             <div class="chart-head">
@@ -579,6 +597,63 @@
       }
       document.getElementById("collecte-recharger").addEventListener("click", chargerCollecte);
       chargerCollecte();
+
+      function dire(params) {
+        if (params.pause) {
+          return "Pause " + params.pause + " dans " + params.amplitude + " USD, tenue " + params.tenue;
+        }
+        return "Fenêtre " + params.fenetre + ", tenue " + params.tenue;
+      }
+      function chargerSetups() {
+        var detail = document.getElementById("setups-detail");
+        var liste = document.getElementById("setups-liste");
+        detail.textContent = "Lecture des setups.";
+        var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/setups.json";
+        fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+          .then(function (reponse) {
+            if (!reponse.ok) throw new Error("api " + reponse.status);
+            return reponse.json();
+          })
+          .catch(function () {
+            return fetch("setups.json", { cache: "no-store" }).then(function (reponse) {
+              if (!reponse.ok) throw new Error("fichier " + reponse.status);
+              return reponse.json();
+            });
+          })
+          .then(function (data) {
+            if (!data || data.ordre !== false || data.interrupteur !== false || data.live !== false) {
+              detail.textContent = "Setups refusés. Ce n’est pas une décision de papier.";
+              return;
+            }
+            document.getElementById("s-essais").textContent = String(data.essais);
+            document.getElementById("s-gardes").textContent = String(data.gardes_nombre);
+            document.getElementById("s-hasard").textContent = data.placebos_au_moins_aussi_bons + "/" + data.placebos;
+            document.getElementById("s-verdict").textContent = data.verdict === "retenu" ? "retenu" : "aucun suivi";
+            liste.textContent = "";
+            (data.gardes || []).slice(0, 6).forEach(function (cas) {
+              var row = document.createElement("div");
+              row.className = "row";
+              var nom = document.createElement("b");
+              nom.textContent = cas.id;
+              var corps = document.createElement("div");
+              var phrase = document.createElement("p");
+              phrase.textContent = dire(cas.params) + ". IS " + nombre(cas.somme_is) + ", hors échantillon " + nombre(cas.somme_oos) + ".";
+              corps.appendChild(phrase);
+              var tag = document.createElement("span");
+              tag.className = "tag" + (cas.decision.indexOf("retenu pour") === 0 ? " ok" : " no");
+              tag.textContent = cas.decision;
+              row.appendChild(nom);
+              row.appendChild(corps);
+              row.appendChild(tag);
+              liste.appendChild(row);
+            });
+            detail.textContent = data.motif + " Papier. Interrupteur éteint.";
+          })
+          .catch(function () {
+            detail.textContent = "Les setups ne sont pas arrivés dans le labo.";
+          });
+      }
+      chargerSetups();
     }());
   </script>
 </body>

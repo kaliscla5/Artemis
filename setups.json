@@ -1,0 +1,1052 @@
+{
+  "role": "filtre",
+  "fait": "decide",
+  "serie": "GC=F",
+  "seances": 502,
+  "is_n": 251,
+  "oos_n": 251,
+  "cout_par_aller_retour": 2,
+  "horodatage": "2026-12-01T21:26:47+01:00",
+  "horodatage_bougies": "2026-12-01T19:51:02+01:00",
+  "grille": {
+    "pauses": [
+      3,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "amplitudes": [
+      40,
+      60,
+      90,
+      120,
+      180,
+      250,
+      300,
+      400
+    ],
+    "tenues": [
+      3,
+      5,
+      8,
+      13
+    ],
+    "fenetres": [
+      5,
+      10,
+      15,
+      20,
+      40,
+      60
+    ],
+    "ecrite_avant_les_resultats": true
+  },
+  "barre": "gardé seulement si la somme vue et la somme jamais vue sont toutes deux strictement positives après coûts",
+  "classement": "parmi les gardés, le plus haut minimum des deux sommes",
+  "essais": 216,
+  "gardes_nombre": 61,
+  "jetes_nombre": 155,
+  "hasard_max": 0.25,
+  "verdict": "aucun_suivi",
+  "motif": "61 setups passent les deux moitiés. Le plus haut a une part de hasard 7/20, au-dessus de 0,25. Le filtre ne le retient pas.",
+  "vu": {
+    "id": "pause-20-400-8",
+    "famille": "pause",
+    "params": {
+      "pause": 20,
+      "amplitude": 400,
+      "tenue": 8
+    },
+    "somme_is": 627.2,
+    "somme_oos": 689.6,
+    "rapport_is_oos": 1.1,
+    "score": 627.2,
+    "garde": true,
+    "ordre": false,
+    "decision": "vu, non retenu"
+  },
+  "choisi": null,
+  "gardes": [
+    {
+      "id": "pause-20-400-8",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 400,
+        "tenue": 8
+      },
+      "somme_is": 627.2,
+      "somme_oos": 689.6,
+      "rapport_is_oos": 1.1,
+      "score": 627.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "vu, non retenu"
+    },
+    {
+      "id": "pause-15-250-13",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 250,
+        "tenue": 13
+      },
+      "somme_is": 571.4,
+      "somme_oos": 560.7,
+      "rapport_is_oos": 0.98,
+      "score": 560.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-180-8",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 180,
+        "tenue": 8
+      },
+      "somme_is": 527.9,
+      "somme_oos": 620.9,
+      "rapport_is_oos": 1.18,
+      "score": 527.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-400-13",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 400,
+        "tenue": 13
+      },
+      "somme_is": 512.4,
+      "somme_oos": 1048.8,
+      "rapport_is_oos": 2.05,
+      "score": 512.4,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-400-5",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 400,
+        "tenue": 5
+      },
+      "somme_is": 495.3,
+      "somme_oos": 1072.4,
+      "rapport_is_oos": 2.17,
+      "score": 495.3,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-180-3",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 180,
+        "tenue": 3
+      },
+      "somme_is": 492.5,
+      "somme_oos": 902.3,
+      "rapport_is_oos": 1.83,
+      "score": 492.5,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-400-5",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 400,
+        "tenue": 5
+      },
+      "somme_is": 422.9,
+      "somme_oos": 790.1,
+      "rapport_is_oos": 1.87,
+      "score": 422.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-300-8",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 300,
+        "tenue": 8
+      },
+      "somme_is": 407.8,
+      "somme_oos": 724.5,
+      "rapport_is_oos": 1.78,
+      "score": 407.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-300-8",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 300,
+        "tenue": 8
+      },
+      "somme_is": 475.7,
+      "somme_oos": 398.9,
+      "rapport_is_oos": 0.84,
+      "score": 398.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-400-3",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 400,
+        "tenue": 3
+      },
+      "somme_is": 350.4,
+      "somme_oos": 933.6,
+      "rapport_is_oos": 2.66,
+      "score": 350.4,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-180-5",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 180,
+        "tenue": 5
+      },
+      "somme_is": 348.2,
+      "somme_oos": 816.3,
+      "rapport_is_oos": 2.34,
+      "score": 348.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-180-13",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 180,
+        "tenue": 13
+      },
+      "somme_is": 639.6,
+      "somme_oos": 346.6,
+      "rapport_is_oos": 0.54,
+      "score": 346.6,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-300-13",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 300,
+        "tenue": 13
+      },
+      "somme_is": 334.8,
+      "somme_oos": 916.5,
+      "rapport_is_oos": 2.74,
+      "score": 334.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-250-3",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 250,
+        "tenue": 3
+      },
+      "somme_is": 326.9,
+      "somme_oos": 327.6,
+      "rapport_is_oos": 1.0,
+      "score": 326.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-250-5",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 250,
+        "tenue": 5
+      },
+      "somme_is": 310.5,
+      "somme_oos": 1117.1,
+      "rapport_is_oos": 3.6,
+      "score": 310.5,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-300-13",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 300,
+        "tenue": 13
+      },
+      "somme_is": 289.2,
+      "somme_oos": 1819.7,
+      "rapport_is_oos": 6.29,
+      "score": 289.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "barre-5-5",
+      "famille": "barre",
+      "params": {
+        "fenetre": 5,
+        "tenue": 5
+      },
+      "somme_is": 276.9,
+      "somme_oos": 798.6,
+      "rapport_is_oos": 2.88,
+      "score": 276.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-400-3",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 400,
+        "tenue": 3
+      },
+      "somme_is": 275.0,
+      "somme_oos": 976.9,
+      "rapport_is_oos": 3.55,
+      "score": 275.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-250-8",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 250,
+        "tenue": 8
+      },
+      "somme_is": 261.9,
+      "somme_oos": 362.5,
+      "rapport_is_oos": 1.38,
+      "score": 261.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-300-5",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 300,
+        "tenue": 5
+      },
+      "somme_is": 255.6,
+      "somme_oos": 794.3,
+      "rapport_is_oos": 3.11,
+      "score": 255.6,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-300-8",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 300,
+        "tenue": 8
+      },
+      "somme_is": 239.3,
+      "somme_oos": 1072.6,
+      "rapport_is_oos": 4.48,
+      "score": 239.3,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-300-13",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 300,
+        "tenue": 13
+      },
+      "somme_is": 231.4,
+      "somme_oos": 291.6,
+      "rapport_is_oos": 1.26,
+      "score": 231.4,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-400-13",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 400,
+        "tenue": 13
+      },
+      "somme_is": 228.7,
+      "somme_oos": 1466.6,
+      "rapport_is_oos": 6.41,
+      "score": 228.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-3-120-13",
+      "famille": "pause",
+      "params": {
+        "pause": 3,
+        "amplitude": 120,
+        "tenue": 13
+      },
+      "somme_is": 220.4,
+      "somme_oos": 609.7,
+      "rapport_is_oos": 2.77,
+      "score": 220.4,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-400-3",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 400,
+        "tenue": 3
+      },
+      "somme_is": 215.0,
+      "somme_oos": 603.2,
+      "rapport_is_oos": 2.81,
+      "score": 215.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-250-13",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 250,
+        "tenue": 13
+      },
+      "somme_is": 213.1,
+      "somme_oos": 1330.1,
+      "rapport_is_oos": 6.24,
+      "score": 213.1,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-400-5",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 400,
+        "tenue": 5
+      },
+      "somme_is": 208.6,
+      "somme_oos": 276.2,
+      "rapport_is_oos": 1.32,
+      "score": 208.6,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-300-5",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 300,
+        "tenue": 5
+      },
+      "somme_is": 205.0,
+      "somme_oos": 925.1,
+      "rapport_is_oos": 4.51,
+      "score": 205.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-250-8",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 250,
+        "tenue": 8
+      },
+      "somme_is": 203.7,
+      "somme_oos": 338.8,
+      "rapport_is_oos": 1.66,
+      "score": 203.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-180-8",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 180,
+        "tenue": 8
+      },
+      "somme_is": 197.7,
+      "somme_oos": 195.6,
+      "rapport_is_oos": 0.99,
+      "score": 195.6,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-300-5",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 300,
+        "tenue": 5
+      },
+      "somme_is": 193.0,
+      "somme_oos": 993.5,
+      "rapport_is_oos": 5.15,
+      "score": 193.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-250-13",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 250,
+        "tenue": 13
+      },
+      "somme_is": 189.9,
+      "somme_oos": 603.4,
+      "rapport_is_oos": 3.18,
+      "score": 189.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-300-13",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 300,
+        "tenue": 13
+      },
+      "somme_is": 174.7,
+      "somme_oos": 273.7,
+      "rapport_is_oos": 1.57,
+      "score": 174.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-400-8",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 400,
+        "tenue": 8
+      },
+      "somme_is": 172.1,
+      "somme_oos": 729.5,
+      "rapport_is_oos": 4.24,
+      "score": 172.1,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-300-3",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 300,
+        "tenue": 3
+      },
+      "somme_is": 163.8,
+      "somme_oos": 930.1,
+      "rapport_is_oos": 5.68,
+      "score": 163.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-250-5",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 250,
+        "tenue": 5
+      },
+      "somme_is": 152.9,
+      "somme_oos": 386.3,
+      "rapport_is_oos": 2.53,
+      "score": 152.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-180-13",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 180,
+        "tenue": 13
+      },
+      "somme_is": 149.1,
+      "somme_oos": 1740.5,
+      "rapport_is_oos": 11.67,
+      "score": 149.1,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-300-3",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 300,
+        "tenue": 3
+      },
+      "somme_is": 143.8,
+      "somme_oos": 165.1,
+      "rapport_is_oos": 1.15,
+      "score": 143.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "barre-5-8",
+      "famille": "barre",
+      "params": {
+        "fenetre": 5,
+        "tenue": 8
+      },
+      "somme_is": 127.5,
+      "somme_oos": 541.9,
+      "rapport_is_oos": 4.25,
+      "score": 127.5,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-3-180-3",
+      "famille": "pause",
+      "params": {
+        "pause": 3,
+        "amplitude": 180,
+        "tenue": 3
+      },
+      "somme_is": 125.7,
+      "somme_oos": 878.1,
+      "rapport_is_oos": 6.99,
+      "score": 125.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-300-5",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 300,
+        "tenue": 5
+      },
+      "somme_is": 122.4,
+      "somme_oos": 121.9,
+      "rapport_is_oos": 1.0,
+      "score": 121.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-300-13",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 300,
+        "tenue": 13
+      },
+      "somme_is": 121.0,
+      "somme_oos": 1110.0,
+      "rapport_is_oos": 9.17,
+      "score": 121.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-400-13",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 400,
+        "tenue": 13
+      },
+      "somme_is": 121.0,
+      "somme_oos": 915.2,
+      "rapport_is_oos": 7.56,
+      "score": 121.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-180-5",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 180,
+        "tenue": 5
+      },
+      "somme_is": 114.0,
+      "somme_oos": 194.9,
+      "rapport_is_oos": 1.71,
+      "score": 114.0,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-300-3",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 300,
+        "tenue": 3
+      },
+      "somme_is": 111.8,
+      "somme_oos": 948.1,
+      "rapport_is_oos": 8.48,
+      "score": 111.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-400-13",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 400,
+        "tenue": 13
+      },
+      "somme_is": 106.2,
+      "somme_oos": 594.5,
+      "rapport_is_oos": 5.6,
+      "score": 106.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-180-3",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 180,
+        "tenue": 3
+      },
+      "somme_is": 262.8,
+      "somme_oos": 96.8,
+      "rapport_is_oos": 0.37,
+      "score": 96.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-400-8",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 400,
+        "tenue": 8
+      },
+      "somme_is": 94.3,
+      "somme_oos": 595.8,
+      "rapport_is_oos": 6.32,
+      "score": 94.3,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-300-8",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 300,
+        "tenue": 8
+      },
+      "somme_is": 78.7,
+      "somme_oos": 373.4,
+      "rapport_is_oos": 4.74,
+      "score": 78.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-180-3",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 180,
+        "tenue": 3
+      },
+      "somme_is": 339.6,
+      "somme_oos": 74.8,
+      "rapport_is_oos": 0.22,
+      "score": 74.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-400-8",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 400,
+        "tenue": 8
+      },
+      "somme_is": 74.1,
+      "somme_oos": 159.2,
+      "rapport_is_oos": 2.15,
+      "score": 74.1,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-250-13",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 250,
+        "tenue": 13
+      },
+      "somme_is": 72.7,
+      "somme_oos": 1230.0,
+      "rapport_is_oos": 16.92,
+      "score": 72.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-3-90-3",
+      "famille": "pause",
+      "params": {
+        "pause": 3,
+        "amplitude": 90,
+        "tenue": 3
+      },
+      "somme_is": 217.1,
+      "somme_oos": 53.2,
+      "rapport_is_oos": 0.25,
+      "score": 53.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-250-8",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 250,
+        "tenue": 8
+      },
+      "somme_is": 37.9,
+      "somme_oos": 1084.4,
+      "rapport_is_oos": 28.61,
+      "score": 37.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-10-300-3",
+      "famille": "pause",
+      "params": {
+        "pause": 10,
+        "amplitude": 300,
+        "tenue": 3
+      },
+      "somme_is": 109.4,
+      "somme_oos": 37.8,
+      "rapport_is_oos": 0.35,
+      "score": 37.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-20-300-5",
+      "famille": "pause",
+      "params": {
+        "pause": 20,
+        "amplitude": 300,
+        "tenue": 5
+      },
+      "somme_is": 410.7,
+      "somme_oos": 28.4,
+      "rapport_is_oos": 0.07,
+      "score": 28.4,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-5-120-3",
+      "famille": "pause",
+      "params": {
+        "pause": 5,
+        "amplitude": 120,
+        "tenue": 3
+      },
+      "somme_is": 229.3,
+      "somme_oos": 24.2,
+      "rapport_is_oos": 0.11,
+      "score": 24.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-15-180-13",
+      "famille": "pause",
+      "params": {
+        "pause": 15,
+        "amplitude": 180,
+        "tenue": 13
+      },
+      "somme_is": 127.6,
+      "somme_oos": 20.7,
+      "rapport_is_oos": 0.16,
+      "score": 20.7,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "barre-40-5",
+      "famille": "barre",
+      "params": {
+        "fenetre": 40,
+        "tenue": 5
+      },
+      "somme_is": 20.2,
+      "somme_oos": 890.0,
+      "rapport_is_oos": 44.06,
+      "score": 20.2,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "pause-8-250-3",
+      "famille": "pause",
+      "params": {
+        "pause": 8,
+        "amplitude": 250,
+        "tenue": 3
+      },
+      "somme_is": 15.8,
+      "somme_oos": 460.5,
+      "rapport_is_oos": 29.15,
+      "score": 15.8,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    },
+    {
+      "id": "barre-15-3",
+      "famille": "barre",
+      "params": {
+        "fenetre": 15,
+        "tenue": 3
+      },
+      "somme_is": 472.3,
+      "somme_oos": 7.9,
+      "rapport_is_oos": 0.02,
+      "score": 7.9,
+      "garde": true,
+      "ordre": false,
+      "decision": "passe les deux moitiés"
+    }
+  ],
+  "placebos": 20,
+  "placebos_au_moins_aussi_bons": 7,
+  "part_de_hasard": 0.35,
+  "ordre": false,
+  "interrupteur": false,
+  "live": false,
+  "avertissement": "Décision de papier. Le filtre ne parle à aucun courtier."
+}
