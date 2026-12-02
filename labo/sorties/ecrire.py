@@ -171,6 +171,7 @@ def _machines(sonde, donnees, passage) -> dict:
     def succes(h):
         return {"dernier_succes": h}
 
+    confirmees = any(v.get("verdict") == "confirmee" for v in (passage or {}).get("verdicts", []))
     return {
         "workflows": {
             "donnees": succes((donnees or {}).get("horodatage")),
@@ -178,7 +179,11 @@ def _machines(sonde, donnees, passage) -> dict:
             "sonde": succes((sonde or {}).get("mesure_le")),
         },
         "courtier": "TradeLocker démo, lecture seule",
-        "robot": "pas encore branché, étape 2",
+        "robot": (
+            "prêt à brancher (stratégie confirmée), encore éteint — étape 2"
+            if confirmees
+            else "pas encore branché, étape 2"
+        ),
     }
 
 
@@ -190,50 +195,122 @@ def _decisions(racine: Path) -> dict:
     }
 
 
-# Ordre figé (contrat § utilité point 4) : les agents de recherche viennent en dernier.
-ETAPES_AGENTS = [
-    {
-        "id": 1,
-        "nom": "labo_utile",
-        "fait": (
-            "Mémoire du juge : motifs, proximité, itération, critère "
-            "idées / proches / mortes / prochaine hypothèse."
-        ),
-    },
-    {
-        "id": 2,
-        "nom": "robot_demo",
-        "fait": "Robot démo et garde-fous — pas encore branché.",
-    },
-    {
-        "id": 3,
-        "nom": "journal_papier",
-        "fait": "Journal papier des trades suivis — pas encore branché.",
-    },
-    {
-        "id": 4,
-        "nom": "agents_recherche",
-        "fait": (
-            "Agents qui lisent le contrat + verdicts et proposent une seule "
-            "nouvelle hypothèse — pas encore branché."
-        ),
-    },
+# Méthode Jesse : l'IA propose, le code juge. Ordre figé — agents chercheurs en dernier.
+ROLES_JESSE = [
+    {"id": "eclaireur", "role": "Éclaireur", "fait": "Cherche des sources ; saute le déjà vu.", "mode": "propose"},
+    {"id": "lecteur", "role": "Lecteur", "fait": "Lit une source fournie, sans inventer de chiffre.", "mode": "propose"},
+    {"id": "resumeur", "role": "Résumeur", "fait": "Réduit en idées sans résultat de marché.", "mode": "propose"},
+    {"id": "faiseur", "role": "Faiseur", "fait": "Écrit une grille / spec avant le juge.", "mode": "propose"},
+    {"id": "moteur", "role": "Moteur", "fait": "Rejoue bougie par bougie, coûts inclus.", "mode": "juge"},
+    {"id": "filtre", "role": "Filtre", "fait": "Applique la barre écrite ; note chaque mort.", "mode": "juge"},
 ]
 
 
+def _etapes_agents(labo_utile, confirmees: list) -> list[dict]:
+    return [
+        {
+            "id": 1,
+            "nom": "labo_utile",
+            "etat": "fait" if labo_utile else "en cours",
+            "fait": (
+                "Mémoire du juge : motifs, proximité, itération, critère "
+                "idées / proches / mortes / prochaine hypothèse."
+            ),
+        },
+        {
+            "id": 2,
+            "nom": "robot_demo",
+            "etat": "suivant" if confirmees else "pas encore branché",
+            "fait": (
+                "Robot démo et garde-fous — à brancher maintenant qu'une stratégie "
+                "est confirmée (encore éteint)."
+                if confirmees
+                else "Robot démo et garde-fous — pas encore branché."
+            ),
+        },
+        {
+            "id": 3,
+            "nom": "journal_papier",
+            "etat": "attend_decision" if confirmees else "pas encore branché",
+            "fait": (
+                "Journal papier des trades suivis — attend le oui de Kalis "
+                "dans Décisions (étape 3)."
+                if confirmees
+                else "Journal papier des trades suivis — pas encore branché."
+            ),
+        },
+        {
+            "id": 4,
+            "nom": "agents_recherche",
+            "etat": "pas encore branché",
+            "fait": (
+                "Agents qui lisent le contrat + verdicts et proposent une seule "
+                "nouvelle hypothèse — pas encore branché."
+            ),
+        },
+    ]
+
+
 def _agents(passage) -> dict:
-    """Section agents : étapes documentées, agents éteints tant que le labo utile suffit."""
+    """Section agents : rôles Jesse + étapes ; agents chercheurs encore éteints."""
     labo = (passage or {}).get("labo_utile")
     prochaines = (passage or {}).get("prochaines") or []
+    confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
     return {
         "etat": "pas encore branché",
+        "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
         "prerequis": (
             "labo utile (mémoire + itération) → robot démo → journal papier → agents"
         ),
         "contrat": "labo/strategies/CONTRAT.md",
-        "etapes": ETAPES_AGENTS,
+        "roles": ROLES_JESSE,
+        "etapes": _etapes_agents(labo, confirmees),
         "labo_utile": labo,
         "prochaines": prochaines,
+        "source_horodatage": (passage or {}).get("horodatage"),
+    }
+
+
+def _papier(passage) -> dict:
+    """Phase suivante après confirmée : journal vide, live verrouillé, choix dans Décisions."""
+    confirmees = []
+    retenues = []
+    for v in (passage or {}).get("verdicts", []):
+        if v.get("verdict") == "confirmee":
+            confirmees.append({
+                "strategie_id": v["strategie_id"],
+                "params": v.get("params"),
+                "score": v.get("score"),
+                "part_de_hasard": v.get("part_de_hasard"),
+                "motif": v.get("motif"),
+                "coffre": (v.get("coffre") or {}).get("mesures"),
+            })
+        elif v.get("verdict") == "retenue":
+            retenues.append({
+                "strategie_id": v["strategie_id"],
+                "params": v.get("params"),
+                "score": v.get("score"),
+                "motif": v.get("motif"),
+            })
+    if confirmees:
+        etat = "en attente de décision"
+        texte = (
+            "Une stratégie a passé le coffre. Kalis choisit dans Décisions "
+            "si on ouvre un journal papier. Aucun ordre."
+        )
+    else:
+        etat = "pas encore branché"
+        texte = "Pas de stratégie confirmée. Le live reste verrouillé."
+    return {
+        "etat": etat,
+        "texte": texte,
+        "confirmees": confirmees,
+        "retenues": retenues,
+        "journal": [],
+        "live": {
+            "etat": "verrouillé",
+            "texte": "pas branché — aucun courtier, aucune clé, aucun ordre",
+        },
         "source_horodatage": (passage or {}).get("horodatage"),
     }
 
@@ -255,7 +332,7 @@ def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None =
         "banque": (1, _banque(passage)),
         "couts": (1, _couts(racine, sonde)),
         "machines": (1, _machines(sonde, donnees, passage)),
-        "papier": (2, {"etat": "pas encore branché"}),
+        "papier": (2, _papier(passage)),
         "agents": (4, _agents(passage)),
         "decisions": (1, _decisions(racine)),
     }
