@@ -138,6 +138,22 @@ def test_sortie_demandee_a_l_ouverture_suivante():
     assert tr.prix_sortie == pytest.approx(103 - 0.2 - 0.1)
 
 
+def test_breakeven_apres_un_r_sort_au_prix_d_entree():
+    # Décision à t0, entrée à t1 (ask+g). À t2 le haut fait +1R depuis l'entrée → BE armé.
+    # À t3 le bas repasse sous le prix d'entrée → sortie au stop = prix d'entrée.
+    b = _bougies([
+        (100, 101, 99, 100),
+        (100, 100.5, 99.5, 100),
+        (100, 120, 99.5, 110),
+        (110, 111, 90, 95),
+    ])
+    tr = simuler(b, Script({0: Entree(+1, stop=95, breakeven_a_r=1.0)}), {}, _couts())[0]
+    prix_entree = 100 + 0.2 + 0.1
+    assert tr.prix_entree == pytest.approx(prix_entree)
+    assert tr.prix_sortie == pytest.approx(prix_entree - 0.1)  # stop au bid, glissement
+    assert tr.sortie_t == b["t"][3] + pd.Timedelta(hours=1)
+
+
 def test_une_position_a_la_fois():
     b = _bougies([(100, 101, 99, 100)] * 5)
     actions = {0: Entree(+1, stop=90), 1: Entree(-1, stop=110), 2: Entree(+1, stop=90)}

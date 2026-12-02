@@ -15,6 +15,7 @@ UNITES_FAMILLES = {
     "barre": ("1j", "1h", "15min"),
     "londres": ("15min",),
     "newyork": ("15min",),
+    "sweep": ("15min", "1h"),
 }
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 
