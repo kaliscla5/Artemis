@@ -25,7 +25,9 @@ def _motif(ligne) -> str | None:
     return None
 
 
-def controler(bougies: pd.DataFrame, maintenant: datetime, cal: dict) -> tuple[pd.DataFrame, dict]:
+def controler(
+    bougies: pd.DataFrame, maintenant: datetime, cal: dict, debut: datetime | None = None
+) -> tuple[pd.DataFrame, dict]:
     """Contrôle des bougies minute ; rend (bougies retenues, rapport). Ne rajoute jamais de ligne.
 
     Retire la bougie dont la minute n'est pas finie à `maintenant` (finie si t + 1 min <= maintenant),
@@ -35,7 +37,8 @@ def controler(bougies: pd.DataFrame, maintenant: datetime, cal: dict) -> tuple[p
     Le rapport est un dict :
       - "ecartees" : liste de {"t": str ISO UTC, "motif": str}, une entrée par bougie écartée ;
       - "trous" : liste de {"debut": str ISO UTC, "fin": str ISO UTC, "minutes": int}, une suite
-        de minutes ouvertes sans bougie, de la première bougie à la dernière minute finie.
+        de minutes ouvertes sans bougie, de `debut` à la dernière minute finie ; sans `debut`, de la première bougie
+        à la dernière minute finie. Avec `debut`, un jour sans aucune bougie donne un trou entier.
         `fin` est exclu (début de la minute qui suit le trou) ; les trous ne sont jamais remplis ;
       - "ouverte_exclue" : True si une bougie non finie a été retirée.
     """
@@ -63,9 +66,13 @@ def controler(bougies: pd.DataFrame, maintenant: datetime, cal: dict) -> tuple[p
             gardees.append(ligne.Index)
     retenues = donnees.loc[gardees].reset_index(drop=True)
 
-    if len(donnees):
-        premiere = donnees["t"].min()
-        attendues = minutes_ouvertes(premiere, maint.floor("min"), cal)
+    if debut is not None:
+        depart = pd.Timestamp(debut)
+        depart = depart.tz_localize("UTC") if depart.tzinfo is None else depart.tz_convert("UTC")
+    else:
+        depart = donnees["t"].min() if len(donnees) else None
+    if depart is not None:
+        attendues = minutes_ouvertes(depart, maint.floor("min"), cal)
         manquantes = attendues.difference(pd.DatetimeIndex(retenues["t"]))
         debut = precedente = None
         for t in manquantes:

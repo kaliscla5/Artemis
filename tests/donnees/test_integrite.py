@@ -112,3 +112,26 @@ def test_week_end_pas_un_trou():
     ouvertes = minutes_ouvertes(datetime(2025, 1, 17, 21, 58, tzinfo=timezone.utc),
                                 datetime(2025, 1, 19, 23, 2, tzinfo=timezone.utc), CAL)
     assert list(ouvertes) == t
+
+
+def test_debut_de_periode_manquant_signale():
+    # mardi 2025-01-14 : les bougies commencent à 00:30 alors que la période débute à 00:00 UTC
+    t = minutes("2025-01-14 00:30", "2025-01-14 01:00")
+    debut = datetime(2025, 1, 14, tzinfo=timezone.utc)
+    _, rapport = controler(bougies(t), datetime(2025, 1, 14, 1, tzinfo=timezone.utc), CAL, debut=debut)
+    assert rapport["trous"] == [
+        {"debut": "2025-01-14T00:00:00+00:00", "fin": "2025-01-14T00:30:00+00:00", "minutes": 30}
+    ]
+
+
+def test_jour_vide_signale_en_entier():
+    debut = datetime(2025, 1, 14, tzinfo=timezone.utc)
+    fin = datetime(2025, 1, 15, tzinfo=timezone.utc)
+    vide = pd.DataFrame(columns=COLONNES)
+    sortie, rapport = controler(vide, fin, CAL, debut=debut)
+    assert len(sortie) == 0
+    ouvertes = minutes_ouvertes(debut, fin, CAL)
+    # la pause quotidienne n'interrompt pas le trou : il couvre toutes les minutes ouvertes
+    assert len(rapport["trous"]) == 1
+    assert rapport["trous"][0]["minutes"] == len(ouvertes) == 1380
+    assert rapport["trous"][0]["debut"] == "2025-01-14T00:00:00+00:00"
