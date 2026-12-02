@@ -190,6 +190,54 @@ def _decisions(racine: Path) -> dict:
     }
 
 
+# Ordre figé (contrat § utilité point 4) : les agents de recherche viennent en dernier.
+ETAPES_AGENTS = [
+    {
+        "id": 1,
+        "nom": "labo_utile",
+        "fait": (
+            "Mémoire du juge : motifs, proximité, itération, critère "
+            "idées / proches / mortes / prochaine hypothèse."
+        ),
+    },
+    {
+        "id": 2,
+        "nom": "robot_demo",
+        "fait": "Robot démo et garde-fous — pas encore branché.",
+    },
+    {
+        "id": 3,
+        "nom": "journal_papier",
+        "fait": "Journal papier des trades suivis — pas encore branché.",
+    },
+    {
+        "id": 4,
+        "nom": "agents_recherche",
+        "fait": (
+            "Agents qui lisent le contrat + verdicts et proposent une seule "
+            "nouvelle hypothèse — pas encore branché."
+        ),
+    },
+]
+
+
+def _agents(passage) -> dict:
+    """Section agents : étapes documentées, agents éteints tant que le labo utile suffit."""
+    labo = (passage or {}).get("labo_utile")
+    prochaines = (passage or {}).get("prochaines") or []
+    return {
+        "etat": "pas encore branché",
+        "prerequis": (
+            "labo utile (mémoire + itération) → robot démo → journal papier → agents"
+        ),
+        "contrat": "labo/strategies/CONTRAT.md",
+        "etapes": ETAPES_AGENTS,
+        "labo_utile": labo,
+        "prochaines": prochaines,
+        "source_horodatage": (passage or {}).get("horodatage"),
+    }
+
+
 def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None = None) -> list[Path]:
     racine = Path(racine_depot)
     horodatage = (maintenant or datetime.now(UTC)).astimezone(UTC).isoformat()
@@ -208,7 +256,7 @@ def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None =
         "couts": (1, _couts(racine, sonde)),
         "machines": (1, _machines(sonde, donnees, passage)),
         "papier": (2, {"etat": "pas encore branché"}),
-        "agents": (4, {"etat": "pas encore branché"}),
+        "agents": (4, _agents(passage)),
         "decisions": (1, _decisions(racine)),
     }
     chemins = []
