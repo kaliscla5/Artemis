@@ -1953,5 +1953,37 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T15:26:08+00:00"
+  },
+  {
+    "identite": "359844e393fa4683a8eb6fec63b9f02c88887b742f6914904d7b79296b6755d6",
+    "strategie_id": "sweep-15min",
+    "famille": "Sweep",
+    "module_source": "sources/ba040debbfca68260a737af71b78d388e40de695bd3ea77f481a6e12174dd619.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T17:05:47+00:00"
+  },
+  {
+    "identite": "c97718752be4d43dd21945119c1af710de4059b5e68ae397acdd1c5e858a64db",
+    "strategie_id": "sweep-1h",
+    "famille": "Sweep",
+    "module_source": "sources/ba040debbfca68260a737af71b78d388e40de695bd3ea77f481a6e12174dd619.py",
+    "unite": "1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T17:05:47+00:00"
   }
 ]
