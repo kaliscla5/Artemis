@@ -309,7 +309,9 @@
       // Le nom du dépôt vient de l'adresse de la page (kaliscla5.github.io/<dépôt>/),
       // pour survivre au renommage Artemis -> Kratos.
       function apiDepot(fichier) {
-        var segment = location.hostname.endsWith("github.io") ? location.pathname.split("/")[1] : "";
+        var hote = location.hostname.toLowerCase();
+        var estGithubPages = hote === "github.io" || hote.endsWith(".github.io");
+        var segment = estGithubPages ? location.pathname.split("/")[1] : "";
         var depot = segment || "Kratos";
         return "https://api.github.com/repos/kaliscla5/" + depot + "/contents/" + fichier;
       }
