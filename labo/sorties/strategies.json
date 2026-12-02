@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:15:14.371639+00:00",
+  "horodatage": "2026-12-02T17:58:29.278032+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -313,6 +313,67 @@
       }
     },
     {
+      "id": "pullback",
+      "description": "Pullback 15 minutes sur l'EMA21 dans le sens de la tendance 1h (EMA50/200), fenêtres Londres ou New York UTC, stop ATR, objectif 2R, une entrée par jour.",
+      "unites": {
+        "15min": {
+          "params": {
+            "atr": 14,
+            "buffer_atr": 0.5,
+            "cap_atr": 2.0,
+            "ema_lente": 200,
+            "ema_pullback": 21,
+            "ema_rapide": 50,
+            "objectif_r": 2.0,
+            "swing": 5
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 365,
+            "resultat_usd": -3458.71119563572,
+            "resultat_pct": -34.5871119563572,
+            "perte_max_pct": 42.581770852287995,
+            "gagnants_pct": 31.506849315068493
+          },
+          "validation": {
+            "trades": 130,
+            "resultat_usd": 1939.860386703485,
+            "resultat_pct": 19.39860386703485,
+            "perte_max_pct": 10.543892660947572,
+            "gagnants_pct": 39.23076923076923
+          },
+          "motif": "recherche en perte"
+        }
+      },
+      "grille": {
+        "ema_lente": [
+          200
+        ],
+        "ema_rapide": [
+          50
+        ],
+        "ema_pullback": [
+          21
+        ],
+        "atr": [
+          14
+        ],
+        "swing": [
+          5
+        ],
+        "buffer_atr": [
+          0.5
+        ],
+        "cap_atr": [
+          2.0
+        ],
+        "objectif_r": [
+          2.0
+        ]
+      }
+    },
+    {
       "id": "sweep",
       "description": "Balayage d'un order block H4 : mèche hors zone puis clôture dedans, sur quinze minutes ou une heure. Stop à la mèche, objectif l'ancien extrême H4 plafonné, breakeven une fois le trade parti.",
       "unites": {
@@ -437,5 +498,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-02T17:15:13+00:00"
+  "source_horodatage": "2026-12-02T17:58:28+00:00"
 }

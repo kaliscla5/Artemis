@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:15:14.371639+00:00",
+  "horodatage": "2026-12-02T17:58:29.278032+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -1495,6 +1495,22 @@
       "part_de_hasard": null
     },
     {
+      "strategie_id": "pullback-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.5,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
       "strategie_id": "sweep-15min",
       "params": {
         "breakeven_r": 1.0,
@@ -1537,5 +1553,5 @@
   "gardees": [],
   "retenues": [],
   "confirmees": [],
-  "source_horodatage": "2026-12-02T17:15:13+00:00"
+  "source_horodatage": "2026-12-02T17:58:28+00:00"
 }

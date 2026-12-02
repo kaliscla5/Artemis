@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-02T17:15:13+00:00",
+  "horodatage": "2026-12-02T17:58:28+00:00",
   "barre_version": 2,
-  "essais": 141,
+  "essais": 142,
   "gardes": 0,
   "retenus": 0,
   "confirmes": 0,
-  "jetes": 141,
+  "jetes": 142,
   "verdicts": [
     {
       "identite": "616bd54c8cce8f395322c6592e013872bb1c78f36649eaf8b66f57ba5596269f",
@@ -34,7 +34,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3748,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3037.330722740615,
+          "dd_exces_pct": 24.196273973896595,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -908.7312150768626,
+          "dd_exces_pct": 12.658998791850781,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "0ece05fdfe555cbec5435e5c0b213fd2d33dfdb3ebca9d4a21904a92d7982ede",
@@ -63,7 +86,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.6527,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 327.7797568428619,
+          "dd_exces_pct": 2.832983617679721,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1757.4542647884937,
+          "dd_exces_pct": 16.044581334309687,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "perte max 12,8 % > 10 % en recherche"
+      }
     },
     {
       "identite": "39b56c78f9a4e501e2a9ba2b395a5582f249f32853b5c9d960b8c2a9e7a7ea36",
@@ -92,7 +138,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4657,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1475.9733137817034,
+          "dd_exces_pct": 6.422048747566954,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1553.767378828518,
+          "dd_exces_pct": 14.430383952225974,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "4a70d98ec72839aee2aa580072cc02a2b68a85dab96fd0f434c4596d7dc79562",
@@ -121,7 +190,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4686,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2287.2767214543533,
+          "dd_exces_pct": 15.581332105460021,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -845.7388075039063,
+          "dd_exces_pct": 5.3084443713049545,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "56dc1ead59b392f5d939fa24dfc3ed374054fc613a71724e4a123cec5b5912c1",
@@ -150,7 +242,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4269,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2079.176581726108,
+          "dd_exces_pct": 13.023237167242328,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1648.1112092111591,
+          "dd_exces_pct": 9.970303456431477,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "22e571dd74161699c81e76543c7eea1a92b27a572bb30fe9f3b4ac668f12387a",
@@ -179,7 +294,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3821,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2239.0897746191163,
+          "dd_exces_pct": 16.958694583593424,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1900.2605638774014,
+          "dd_exces_pct": 11.444186108609145,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "22a3a32c571f051fb53a33dd46928a1945bd98050a69be2297de63cdf0766197",
@@ -208,7 +346,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5474,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1905.1709727441935,
+          "dd_exces_pct": 9.295147666496188,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1171.6662349825563,
+          "dd_exces_pct": 3.2672097999186285,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "e04c42460f8977e774745d8bc40cd15eed4a12b577a5c172db6c228dfc099eb5",
@@ -237,7 +398,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5626,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1440.79768209131,
+          "dd_exces_pct": 6.4547901520477495,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1393.1519179119327,
+          "dd_exces_pct": 5.203026336335569,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "18a3dca5b2ab745be589a45c66f3f38126b3debd51c9a37171ca5de00363f1f3",
@@ -266,7 +450,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3836,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1396.3770613171048,
+          "dd_exces_pct": 7.653660797686467,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 1,
+          "gain_usd": -1260.3348082312266,
+          "dd_exces_pct": 4.552347721399494,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "ba735dee5f3331e075934630ee2c9b536d8759b50796c428f88446ab66356e37",
@@ -295,7 +502,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9316.877932417932,
+          "dd_exces_pct": 83.53861123173941,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -5476.939054376935,
+          "dd_exces_pct": 56.560510022710176,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "36915191d295eb8ae3b7216a4ac82bc5bc6cb1bf9330b4b1baea2e3aa239b5b5",
@@ -324,7 +554,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -8559.7121511711,
+          "dd_exces_pct": 82.97959450316507,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -5491.438381262132,
+          "dd_exces_pct": 63.82899034948281,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "449ebb28fc104d5fd1c8849176f89200d2cd6dc189ae91799bc46c6f1d3fc1e3",
@@ -353,7 +606,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -7605.436797623353,
+          "dd_exces_pct": 79.47200502893205,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -5113.502299022291,
+          "dd_exces_pct": 59.798612584934006,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "e88aa7e53f6c6b9911c83bfa91285d2f53beb1d28ae4664edbe0482895a95f91",
@@ -382,7 +658,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3024,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6647.743076463482,
+          "dd_exces_pct": 72.29625565079087,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1901.7430786434732,
+          "dd_exces_pct": 34.688788863863905,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "3778873e9270283a680c5da056305eef3a6a9d60011463e32e4ee0a96f97db50",
@@ -411,7 +710,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2702,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -8736.81595981142,
+          "dd_exces_pct": 78.52559719762722,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3191.440101819775,
+          "dd_exces_pct": 41.04001350616839,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "49e5618740e9ba1d3ff2f54a4578b3ff70ea4cbb42c207f5180930c3f6cebae0",
@@ -440,7 +762,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -7717.84022704325,
+          "dd_exces_pct": 76.8239501869085,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -5050.949682596161,
+          "dd_exces_pct": 53.16015288744935,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b2a5ba7199374aba9d5b94157915aec2d34f360f15c8f78e5b2dd780ba105137",
@@ -469,7 +814,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3895,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6375.901248317313,
+          "dd_exces_pct": 60.83217805795417,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1108.5746864248952,
+          "dd_exces_pct": 8.276324812146775,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "3822f9b1aa312d7b95976df8d8985a69e27b973e3d4e006cbdcf5940347a0402",
@@ -498,7 +866,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2606,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6404.880461634265,
+          "dd_exces_pct": 62.736953836053246,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3577.64071635409,
+          "dd_exces_pct": 30.561703503544578,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "64f0b0bdee52f332114e0284eccf4fe084faeb496e340916d413a822a76d6a74",
@@ -527,7 +918,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -7099.435269352679,
+          "dd_exces_pct": 65.27520779812195,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4778.381510979986,
+          "dd_exces_pct": 40.44623899116982,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d84b341e0fc046b3b53dfc85f1053d42b43f81a68171f3a5a74aa4c487db82ad",
@@ -556,7 +970,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.999990086246,
+          "dd_exces_pct": 89.99999990259096,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -9320.06820165894,
+          "dd_exces_pct": 83.43238508558848,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "37e98dce626db8511ccd4d70876dfd081851106bdfc55ab5f5dbee79696a2041",
@@ -585,7 +1022,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.993446422506,
+          "dd_exces_pct": 89.9999353768765,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -9222.553941977652,
+          "dd_exces_pct": 83.36715295707761,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d7d0767440a7b48cc605e0911ee535e35dc17b8b8f4a148ab048e05e94250761",
@@ -614,7 +1074,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.973090591628,
+          "dd_exces_pct": 89.99974367898128,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -8776.972174326827,
+          "dd_exces_pct": 81.16198732484553,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "1a43ddf6257f9db155ace1e15c3308a2e6b3f8f7ef452026c96a5c30bbe9c061",
@@ -643,7 +1126,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.991089873902,
+          "dd_exces_pct": 89.99991188177974,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -9532.706536776499,
+          "dd_exces_pct": 85.81079611839193,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "8f7de5eb55e47b5a2540005d103584723858fd019ab84e55d078bd253ddb7a54",
@@ -672,7 +1178,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9998.774011870037,
+          "dd_exces_pct": 89.98814455248338,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -9636.94566910859,
+          "dd_exces_pct": 86.93130335153788,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "5b5b82ce85671953462c7a7e39daa070cdf5c2612c8fbf4eb1147449be5e9be6",
@@ -701,7 +1230,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9995.820780604716,
+          "dd_exces_pct": 89.95961703882924,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -9521.185371073752,
+          "dd_exces_pct": 85.88469838668378,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "9919afb4e25245a1e391af3e6f3f105c31ab3453fb6fcd208e8d14f2a9b628e6",
@@ -730,7 +1282,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.374882927406,
+          "dd_exces_pct": 89.99378562794749,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -8435.209089913933,
+          "dd_exces_pct": 75.2653939173013,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "3cca0c1c547fc2445ae889e7f84a139897eabccd8af748bb9980db9e46c812b7",
@@ -759,7 +1334,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9952.446497056599,
+          "dd_exces_pct": 89.53488744042676,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -8659.762470951768,
+          "dd_exces_pct": 80.39933041914857,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "4c78840f49eacae16118aac6cf9c04dd6d15f933b03b68c92287094f1b38cc4c",
@@ -788,7 +1386,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9951.111000376068,
+          "dd_exces_pct": 89.51629128345306,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -8389.837095336716,
+          "dd_exces_pct": 77.16768940937904,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "516e8dffa7ac9852ac8085173967324914f5ee2414002aa72e2614577736a121",
@@ -818,7 +1439,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T14:28:50+00:00"
+      "juge_le": "2026-12-02T14:28:50+00:00",
+      "proximite": {
+        "note": 0.7126,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1095.1343516738343,
+          "dd_exces_pct": 13.507598682612112,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 321.7759491280449,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "4f11b8e9f93d2b144dff4614d0cfd063ba166240331bc4d03d4f8670b02504fd",
@@ -848,7 +1492,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T14:46:12+00:00"
+      "juge_le": "2026-12-02T14:46:12+00:00",
+      "proximite": {
+        "note": 0.6634,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2464.072003441944,
+          "dd_exces_pct": 25.271863158840148,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 674.6067846860558,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "81d4741318c42681b29ac28801dba4f2e902b8905376505ddf880a1037d73724",
@@ -879,7 +1546,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T17:15:13+00:00"
+      "juge_le": "2026-12-02T17:15:13+00:00",
+      "proximite": {
+        "note": 0.6588,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2648.094306768904,
+          "dd_exces_pct": 23.484973316877948,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1126.3352616387951,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d2025496372ac205af9b4316c8f44633489422d06c6a3979c30b3534fb44d045",
@@ -909,7 +1599,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "4f0833a16674891e603771a56467a6b9871579bc9a13827bb4ba78fe6b354442",
@@ -939,7 +1652,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "cf60c65dfbbf41e0b57149605d9d74b268f5f47067ceb67c1ed054eef8ad94c1",
@@ -969,7 +1705,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "af8055a7428010e3ec2546faf1ae8590f025b5c37f04793b4d35625866f49e64",
@@ -999,7 +1758,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "dac97db72aeab63a01fb33cb9df5a6bdb148189cf28217aae5c9832aa1dd3bd7",
@@ -1029,7 +1811,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c4d45fc6211279b12f2671529b987f3f08066ffef545659e27fb12db87ecf3e8",
@@ -1059,7 +1864,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "f714cd20c60d6a0a255bdf11b651777382cc5b188ffe0ef75fe0e9a47fcc9557",
@@ -1089,7 +1917,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "b7ba475892f2c7625b2134bd5d15a3f08c0425324713edb833936c72e7e4ee8a",
@@ -1119,7 +1970,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "eb003c0bec3dc486048acebd6db0e3aeb928a4bc4489dc1fb2217cd2685e7c46",
@@ -1149,7 +2023,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "bee046043efb7df8883299e68d47e7ec6ba81f675d8b7f5e8b762167d20060df",
@@ -1179,7 +2076,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "42a2b745d4e32b2f305d965b152500c1a26bf85533a1e7e640e2584643e162ba",
@@ -1209,7 +2129,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "343a73bb5c0ec6966b7134be063c14284db08575325a43cc327881224b1d2a8b",
@@ -1239,7 +2182,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "f2a37b1056c72add3ab33ec95b1894f945fcfd06011e99c672f5bc111cb2916d",
@@ -1269,7 +2235,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.12,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 9,
+          "gain_usd": 181.87107065670176,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 17,
+          "gain_usd": 395.6810981831003,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "49e5901a8983497f78a2b79ea08c7085110b2ffb017f5b61319aa30e319d58d3",
@@ -1299,7 +2288,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.105,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 11,
+          "gain_usd": 1590.0680927071849,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 18,
+          "gain_usd": 513.3376625795239,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c34667b5e1ea2fb89a76d274431d09e1d097b8b00b6790585165f383a02bb842",
@@ -1329,7 +2341,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.1,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 11,
+          "gain_usd": 875.8334560787283,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 19,
+          "gain_usd": 754.5270022966074,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "332d3626dd734f082ea03fcb5edc96f21b558993f27db1a3809270fafed394d5",
@@ -1359,7 +2394,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 27,
+          "gain_usd": -83.96081222094892,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 27,
+          "gain_usd": -52.99108763949819,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "209a0243eb80983f477a4e6e2736a8fbee4fc62bd835d661bdde405cb106237d",
@@ -1389,7 +2447,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 27,
+          "gain_usd": -164.6848248198072,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 20.02646470194799,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "5536a6b7e54edf9053c7694898d7672bbaf81edae5b11c7961903042920a2aa8",
@@ -1419,7 +2500,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 27,
+          "gain_usd": -164.6848248198072,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 20.02646470194799,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "b29dd38978e983d6e6b353582c7ef3626eb7a371c32ec0ae52a0eaaea229ea9a",
@@ -1449,7 +2553,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "d16559fe4d6aa93e4b28f4f95c066d5663010a040a16b7d5a791593d59ba9b8c",
@@ -1479,7 +2606,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "b5f50f46b660daee2e3e7793019e82cbd83092287b06663b85fea3c391bc85bb",
@@ -1509,7 +2659,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "f11c075761598da5423d4fb4ba19ff029415d0f6716f38a4a1aad487d86c9dcf",
@@ -1539,7 +2712,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "51e7e77751334922379f71e8c541be55d494b48923c0a6e3ac584488e34f8c35",
@@ -1569,7 +2765,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "1fceac87b2220afe5a0e690ce8bc7dd378ee903838bb63ff03bd20a1070d099c",
@@ -1599,7 +2818,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "fb3ae4ddeb151adeb0c873f2362d548b455f1c4e1ad8b32e6fcffedb4f33b4f4",
@@ -1629,7 +2871,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.9943,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 1310.8661344176296,
+          "dd_exces_pct": 0.5688941722769894,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 34.800477594389534,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "perte max 10,6 % > 10 % en recherche"
+      }
     },
     {
       "identite": "2aa5b91c9f52dbc5be55bda4658f2109f24fe7d8b3dc0f4e3ef0ac00cd77350a",
@@ -1659,7 +2924,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.61,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 2933.9656595169026,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 3,
+          "gain_usd": 1055.3257365258266,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en validation"
+      }
     },
     {
       "identite": "62951f07d4f6b68fc27fc24189bb477d47894e4182eca178836d8e247ab71586",
@@ -1689,7 +2977,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5834,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 1153.628577413115,
+          "dd_exces_pct": 0.661587716095946,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 7,
+          "gain_usd": 1773.0727812161117,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "perte max 10,7 % > 10 % en recherche"
+      }
     },
     {
       "identite": "c109c477abb157d671ef64861d16bdcc0b98a66d58502878b5a6c9975b351def",
@@ -1719,7 +3030,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.565,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 604.4604718256746,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 12,
+          "gain_usd": 369.70664905550984,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en validation"
+      }
     },
     {
       "identite": "32c78c33b889ac423505dee8979923db13ac23db37f7d2f0173fe06849a4cfcf",
@@ -1749,7 +3083,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4343,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -27.122104813801393,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 13,
+          "gain_usd": 401.8493786327627,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "22a479d4eaee3f2dc159d8ced79a1b05b7ff0b9386fa60589a47508dc26a7c00",
@@ -1779,7 +3136,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.54,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 133.65166387806332,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 17,
+          "gain_usd": 747.8842164186028,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en validation"
+      }
     },
     {
       "identite": "4475798b369d5800e05c05ece8e64c2eb459b880595f7f561e98427d0966bed2",
@@ -1809,7 +3189,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 25,
+          "gain_usd": 17.58328648006858,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 27,
+          "gain_usd": 200.10173978038827,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "69fe0e6e3d854981f675f705d4dff6239081de37835d98e5cb8090cd775b36c8",
@@ -1839,7 +3242,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 26,
+          "gain_usd": -252.70387111242465,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 27,
+          "gain_usd": 559.2245998076299,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "9d18357f697205f90d4d89e7e9a4f657466548a25b39bc2fef34ee85c44384e4",
@@ -1869,7 +3295,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 26,
+          "gain_usd": -252.70387111242465,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 27,
+          "gain_usd": 576.5997446872929,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c7d5d767667d41d300dd9b7fb2b26fae246a6a193bfb1269999631ea6259e5a0",
@@ -1899,7 +3348,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "a660f844d590175bee42e9fe560cfb6e98e3505dc0833604672cdcae4ba8279a",
@@ -1929,7 +3401,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "6f20905b8a5dc27f780a83871070b9ff1c15f6bcdfe67543efd958cd9c8d409b",
@@ -1959,7 +3454,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "1890654ce0d1feb048a87a0002f62ff6cf17a5d08a406650b123dbb43c6133cc",
@@ -1989,7 +3507,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.1956,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1977.1844525461372,
+          "dd_exces_pct": 17.341391020469985,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -514.3870198292723,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "5caac65a324cac3876c73592b566f3c1e02f0cab3ef5dd72067cfb069cc3ea67",
@@ -2019,7 +3560,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.1474,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3903.15510550027,
+          "dd_exces_pct": 29.031551055002744,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -483.0215768344979,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b9252b9640426ddbf4a94a7b70659482fc43b3c9689a912d4cc0ebc09851425f",
@@ -2049,7 +3613,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.145,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -4007.485013066414,
+          "dd_exces_pct": 30.644590574938498,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -696.9014510488871,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "fe3a709607d5fb5abc29194354891bbd2cfef5843b161f0d8a8fed64aee776a3",
@@ -2079,7 +3666,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.02,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 21,
+          "gain_usd": -43.72464659095121,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "28303647ff87deaf1fcdcd22ae69e64cbea29384dbca45af4ea0af13eecd96d2",
@@ -2109,7 +3719,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.02,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 21,
+          "gain_usd": 2.5253728524504453,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "48db614474663d533f975bfe4f0f2809631825570983ce8c6e3784f213f931da",
@@ -2139,7 +3772,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.02,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 21,
+          "gain_usd": -184.5762593321857,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "a17e3a2f5daaa6274028648d45bd3a8b334d531a7ab904dda1268cb939383527",
@@ -2169,7 +3825,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c6d68d3f60941427477388fef67bfe03982c0581132a4f9e2cb3028b5981d7de",
@@ -2199,7 +3878,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "8afdabb173c8e1d7265424560ad4452728f179ba465b4e469d4d1ab73fd8c31c",
@@ -2229,7 +3931,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "9e17cea42d7e685da8e48a17e89bdd8e537ba27965a7b71d8db09fe424cb1724",
@@ -2259,7 +3984,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "d8e524e761f94cb62d01bcef5097b744f17ae997371ff5adf9fff40b28fda5f1",
@@ -2289,7 +4037,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c7ec4b4f2520217359ee8efee13b39a5ca226b06de292451e8befd907ddbdd91",
@@ -2319,7 +4090,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "75d04113c20233a8e18b2318efc84c0cf69e0b9b70eeadd77639b9afd300f5fd",
@@ -2349,7 +4143,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.475,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6170.511426449852,
+          "dd_exces_pct": 66.58432576239215,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 717.8644390852926,
+          "dd_exces_pct": 15.358274844409053,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "feeec518344948ac7f6e3812fac6cdaacfddeb3eb0c57d5265bc12e1e496db3c",
@@ -2379,7 +4196,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3026,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5437.494033733524,
+          "dd_exces_pct": 56.89460825653293,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1893.3798343739943,
+          "dd_exces_pct": 25.188110913565204,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "11070a5724492fb1f7feed2e9459e1cf6c139f5d937653d8313e7c1bc097ba15",
@@ -2409,7 +4249,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3156,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3183.774713857571,
+          "dd_exces_pct": 53.44190933302317,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -2192.300725148081,
+          "dd_exces_pct": 26.234383994448557,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "11ebb67895af180fa24066059cb6bb316d9b000794acb9fa6f4251027f46d7ec",
@@ -2439,7 +4302,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3383,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -4561.977926484693,
+          "dd_exces_pct": 45.05357450428505,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1068.1407423450078,
+          "dd_exces_pct": 13.500737926386904,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "767ccfdf4dbc8319d6dcb9389efc0ee506328340f49798c447c511fab4ac82ab",
@@ -2469,7 +4355,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3569,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -4687.262669955798,
+          "dd_exces_pct": 50.710677797862076,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -656.1016341297916,
+          "dd_exces_pct": 12.676987376952475,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "6874318d0de66471b9c41743355772c082d6d5d41d8c49139a3078e63a34c246",
@@ -2499,7 +4408,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3326,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3924.6244997584527,
+          "dd_exces_pct": 41.81131805067083,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -771.448353107353,
+          "dd_exces_pct": 17.894840951274762,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "e0012aae89f6879cb4893d94d8d6ffe1fe23b59783c12aaed3769155704b321e",
@@ -2529,7 +4461,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3677,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -492.380530966491,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 24,
+          "gain_usd": -199.9936342146254,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "91dcc7a75af3e83246c9551b355f0f6d7725801bd821a99d0c0652f54a161edc",
@@ -2559,7 +4514,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 1025.8004975717606,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 26,
+          "gain_usd": -216.81864991225962,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en validation"
+      }
     },
     {
       "identite": "c5c841336b4f3e4e8436de46364cd92e1bf434fb1062f7235af91e5f59f4c70a",
@@ -2589,7 +4567,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 1005.2344599001333,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 26,
+          "gain_usd": -216.81864991225962,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en validation"
+      }
     },
     {
       "identite": "f28d6441754d97be3d9eb53c2283d148cc57bd22a57f91f7e97a2da6a9bd9bf5",
@@ -2619,7 +4620,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 144.79815264537189,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "49b5cc7454e5f83cf25a38edda9158f22ce35179234d95e3920dfc90a075cfab",
@@ -2649,7 +4673,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 238.37944201415473,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "071cef77f392ac02118ad9870bc04df5bb5a805c557df56043ffec9434d404ef",
@@ -2679,7 +4726,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 342.5348883737595,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "cc2d4ec4334b304565b08cd34c2457b5a69591be2c0fa366ff307d8cbcbd34b8",
@@ -2709,7 +4779,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.475,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -8767.492825864678,
+          "dd_exces_pct": 83.84815263816813,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1560.2496976787345,
+          "dd_exces_pct": 18.169248731468528,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "7c5b16b95575670a9ae595725184106f620ab3e5c5cba895ffdc7a939bc9a1a8",
@@ -2739,7 +4832,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2523,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -7856.793263041656,
+          "dd_exces_pct": 81.00093470578308,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3906.37850667402,
+          "dd_exces_pct": 43.172785143283875,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "571ed12ffb689cf2e224f9202390dc1b2d784a3ffb78050381db026d404b02a9",
@@ -2769,7 +4885,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5072.189066836732,
+          "dd_exces_pct": 76.10523087382838,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4843.12704274508,
+          "dd_exces_pct": 48.00428795921212,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "2de542ad73ab60dca06eb3aa2edddc964ebb4d77b23df3a84bd97471f32b520f",
@@ -2799,7 +4938,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3459,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6161.617362245146,
+          "dd_exces_pct": 62.9891301356448,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -341.66537000901195,
+          "dd_exces_pct": 14.557424934426251,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b8ad028900d7fff70b56ae675d2743bd895a2302da7f8617217c530398ef2623",
@@ -2829,7 +4991,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3102,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6341.666106803317,
+          "dd_exces_pct": 71.51126521307458,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1591.656716765498,
+          "dd_exces_pct": 22.33091120133377,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "6d2e9f977ef1517f98815fc6bdbc8e2e11a96f9e005225f6796b1d75d7230724",
@@ -2859,7 +5044,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2666,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5967.448249315766,
+          "dd_exces_pct": 74.34070112767988,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3337.7985313321656,
+          "dd_exces_pct": 31.8837394036755,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "7e92e8b3f8797a41f14e3906e7d4b0717bc87a96e0a0e2b56d73427705d808d7",
@@ -2889,7 +5097,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.7443,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -833.5627881032207,
+          "dd_exces_pct": 10.98391244614777,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1368.8801662936569,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "43e5a6f1991623a099837fcda47caffc941cdd9bfdedd4c41cbae1e0610c5440",
@@ -2919,7 +5150,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.8835,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 4127.983593216249,
+          "dd_exces_pct": 11.653840774412682,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 2346.220639587248,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "perte max 21,7 % > 10 % en recherche"
+      }
     },
     {
       "identite": "c95e41150fd50a5e85a2cb10030c04e9afe914d61928c1e0011389f811d0a58a",
@@ -2949,7 +5203,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.8722,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": 4098.792054938986,
+          "dd_exces_pct": 12.778657621390266,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1587.2651058250685,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "perte max 22,8 % > 10 % en recherche"
+      }
     },
     {
       "identite": "7f273f0a13a4e695c1e28c9b27d133227893516ab1070b302ac43e89b5a9d164",
@@ -2979,7 +5256,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.015,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 22,
+          "gain_usd": -414.79792163969086,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 28,
+          "gain_usd": 429.49569752122636,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c80fe29f3eefac6065416659f47b743394149ea5db6ace98500ab073bcf3646f",
@@ -3009,7 +5309,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.015,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 22,
+          "gain_usd": -308.784345986904,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 29,
+          "gain_usd": -73.44840249724,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "bf5a99d2f1ac64a813cd8ad6e01ba770dd99e52d595a2c14d08c48ffdf82d404",
@@ -3039,7 +5362,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.015,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 22,
+          "gain_usd": -320.321004482309,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 29,
+          "gain_usd": -73.44840249724,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "b4a35de2d5a095d1edd058d26356d1d90ef40a53aafb3a4f792d7f9400933593",
@@ -3069,7 +5415,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3184,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5707.3104344546655,
+          "dd_exces_pct": 53.57711533603989,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -1263.3824222558735,
+          "dd_exces_pct": 15.094850401316759,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "6c90cdf3b85e1718c415b0851d7c530952b61e293bf8823d9de5b9d2dfd6d466",
@@ -3099,7 +5468,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.358,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5928.903169485231,
+          "dd_exces_pct": 62.534720227441994,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -523.3208707204265,
+          "dd_exces_pct": 12.88622363044076,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "f979fd89fb50ae0e64a957d82b8b67f85a43d2f6e21a23de9e5da13c75185459",
@@ -3129,7 +5521,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.5254,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -7403.728271089825,
+          "dd_exces_pct": 71.64019271458255,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 535.1603739168631,
+          "dd_exces_pct": 9.952579695889568,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "05f4d3330c67ed2ac48be0a374930f8e73e49ef9cdc193e6c5577f1d1599f1a3",
@@ -3159,7 +5574,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.167,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2320.5406785720206,
+          "dd_exces_pct": 19.576135027332327,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 25,
+          "gain_usd": -315.29292259102317,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "5ef8036e536927546b57a84a72614ba9520075f320cda5d2347d4ced425e01aa",
@@ -3189,7 +5627,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.1825,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1698.7248066588656,
+          "dd_exces_pct": 17.091297705081534,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 25,
+          "gain_usd": -452.11190492240627,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d18e5c97e5d89b051607e83d42179294ae667ba65cb3252cfed4d4eda7b4c7b7",
@@ -3219,7 +5680,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.1769,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1926.849110579903,
+          "dd_exces_pct": 16.94859489555726,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 25,
+          "gain_usd": -452.11190492240627,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "2935b51c408a738fabcdd8609c97821fce7f8d0d8e5d95b8266a10b23307cf1b",
@@ -3249,7 +5733,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.025,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 20,
+          "gain_usd": 89.66502830978803,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "4357d78ac2158f7949c51791d8ee12af1d40658685919b7300f361e59c8d9b80",
@@ -3279,7 +5786,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.025,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 20,
+          "gain_usd": 20.179178974190435,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "d5f7256cb92099f00e1406faf67d350e4c6cc65b2db23bfa0f2d76b268a42cee",
@@ -3309,7 +5839,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.025,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 20,
+          "gain_usd": -207.1853537675073,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "a143c6b0232ee0110e895a816ff7fe902c64df4676b5cc9a18fabd8b1b2a6668",
@@ -3339,7 +5892,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "c3fa6ef88b847ca5cfb3b2f05d1367617919e5d0c9d2ea2fb08df3ae9f234cfd",
@@ -3369,7 +5945,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "6dcd3d602ef1a309e9990d36e0a7a06b25349d2866ff45ca4973f458e73050c9",
@@ -3399,7 +5998,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.0,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 30,
+          "gain_usd": 0.0,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "moins de 30 trades en recherche"
+      }
     },
     {
       "identite": "3c57d01b6f89f236f737a3c811df9b5a97f69705bde73e5ab9ea7309060782b2",
@@ -3429,7 +6051,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.69545064116,
+          "dd_exces_pct": 89.99710902831475,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -6710.303135608764,
+          "dd_exces_pct": 64.41494371267862,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d19ce79b50604ee065a6989e5e70e5d8900e27fc333850323432ee69b7f78ea3",
@@ -3459,7 +6104,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9998.414208104046,
+          "dd_exces_pct": 89.98517430476154,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -7440.287235513102,
+          "dd_exces_pct": 71.54564411294103,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "a459e23a49433181e94d6f019c240fae3b5b945298ae48045e82962365395fad",
@@ -3489,7 +6157,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9997.998232031716,
+          "dd_exces_pct": 89.98686597893396,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -7839.841258292903,
+          "dd_exces_pct": 78.19253191068097,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "6783196cdd36a4d8e1d557d4cc86283132bcadab523b6a4fa664a7ae2cce2920",
@@ -3519,7 +6210,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.475,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9541.475706036028,
+          "dd_exces_pct": 87.13737461602427,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 4782.508183980583,
+          "dd_exces_pct": 18.29102135213222,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "54835f3a6d68f5297cb9d7255ad728e353fa40c2a341595a433883022e270a53",
@@ -3549,7 +6263,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.475,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9295.836983131925,
+          "dd_exces_pct": 86.22115733763543,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 8849.167998453879,
+          "dd_exces_pct": 22.642418928256248,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "c806ef61591c265e3a38bbfffd7166f3e7dae8bbda5175fc9ee1238ad62b69d6",
@@ -3579,7 +6316,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.475,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -8684.154798848589,
+          "dd_exces_pct": 85.10463149662783,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 11228.14006266243,
+          "dd_exces_pct": 25.42001043397005,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "1bd60eab5b94eb293c82f68a8a2529737e08ddd8161cbaba2208ed1b6a128238",
@@ -3609,7 +6369,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2742,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6751.45076467811,
+          "dd_exces_pct": 59.316098073146435,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3030.562280435159,
+          "dd_exces_pct": 20.30562280435159,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b7d2a00f50ee6408bd2d8900491627c49c50be753ba9d5b2003bfe23776fc7b0",
@@ -3639,7 +6422,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2885,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6621.342583038183,
+          "dd_exces_pct": 62.890404943694065,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -2457.455318518615,
+          "dd_exces_pct": 18.356236052992795,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "305e6fe4cd7630d8e7444f9d2f012c6a062e6734045d764c6b7d8972f6cbcd7e",
@@ -3669,7 +6475,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2793,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5274.392639759043,
+          "dd_exces_pct": 56.10883371240783,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -2825.677456097423,
+          "dd_exces_pct": 20.48693375365393,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "54e1186ce6ce9dc0560ad275c66745c4f459a8b63dc5bae8eff505460150fc9b",
@@ -3699,7 +6528,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3185,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -1155.3376359389317,
+          "dd_exces_pct": 4.756347099128659,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -248.44770214497356,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "37fa67bcbb07af9e2a27a55c65399b5e61dde3ca1b4b8e26d7bf1a3bd6aed734",
@@ -3729,7 +6581,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2885,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -962.326753051775,
+          "dd_exces_pct": 8.242256936395094,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -258.75221931384664,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b71bdac6d145525190666aee43a19dc67ee1fe3f99c772cdb1d50b6ab5dbc16a",
@@ -3759,7 +6634,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3289,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -604.5943600538045,
+          "dd_exces_pct": 5.097477084883151,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 21,
+          "gain_usd": -296.69968640532613,
+          "dd_exces_pct": 0.0,
+          "ok_trades": false,
+          "ok_gain": false,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "fe0a7ad5691ac90ef4e00eceafb6a45cfe2ce80b2648347b2aa5cd979b115b5c",
@@ -3789,7 +6687,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.99969207707,
+          "dd_exces_pct": 89.99999724701404,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -6885.828189479112,
+          "dd_exces_pct": 72.74569951086815,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "bce34f3f134c90da15d6d10002341df151c1550e70221973423300eb3b49379d",
@@ -3819,7 +6740,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.945979720927,
+          "dd_exces_pct": 89.99959335251816,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -7483.75684309157,
+          "dd_exces_pct": 79.58775336535105,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "a726c2a9102106b981bd6eae627402df9517ea7f7cbe8dffa784dc6430b4f0f4",
@@ -3849,7 +6793,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9999.931226713285,
+          "dd_exces_pct": 89.99966015809638,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -6998.8563612183925,
+          "dd_exces_pct": 75.89021661787363,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "95d00b98c65a0d75c7dafa3330c96d9a30604047141cf074f312406355d40eb2",
@@ -3879,7 +6846,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2514,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9984.592074696357,
+          "dd_exces_pct": 89.89650501520657,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3943.534870944689,
+          "dd_exces_pct": 39.94350566464852,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "8b568dfc5659f9ab6bdc0d12e01142e046d360cfa7819987b98c6fddefecca8b",
@@ -3909,7 +6899,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.3479,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9960.727029912821,
+          "dd_exces_pct": 89.7271619296834,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -84.48082818513609,
+          "dd_exces_pct": 44.55568050990773,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "505436cff46ce6a32fe0570b58849265d70fb0a676243694405244e32c611017",
@@ -3939,7 +6952,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.2603,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9911.933783373323,
+          "dd_exces_pct": 89.5224248089741,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3586.9345981787674,
+          "dd_exces_pct": 53.79833873928678,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "1fc1739b7935aff3645c1ef6e735b02d15c314e5fdeee94a376a6f3675fe250b",
@@ -3969,7 +7005,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9756.352117382345,
+          "dd_exces_pct": 87.56618710673814,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4487.013704586856,
+          "dd_exces_pct": 37.8515185460654,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "9186fad6003d55c9f034f28c7a94848491f573ffaeadeb7ed635eeb7cb8ae664",
@@ -3999,7 +7058,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9462.128036699245,
+          "dd_exces_pct": 85.42035175605206,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4932.7701797232385,
+          "dd_exces_pct": 42.17790768962575,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "b12b1b7c706e3c9dadd77ed8b94f5299c653bb82b2aeac2266184c3ba6a22f39",
@@ -4029,7 +7111,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.25,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -9137.304955780875,
+          "dd_exces_pct": 83.09324181277951,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -4408.623741940043,
+          "dd_exces_pct": 36.513060126074905,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "1974db36f610ae2491cd9bb053bdb17269e791d927ddd695c929b816e4f32bff",
@@ -4059,7 +7164,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4884,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -5701.547317684779,
+          "dd_exces_pct": 51.597112214811965,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -148.3642681053052,
+          "dd_exces_pct": 0.7905576698529675,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "d5eaa4f06f55703a85bda8e09bc4778a8a89ed3e1b12ffaec7de0b9aa3802d74",
@@ -4089,7 +7217,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4671,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -4518.630806049473,
+          "dd_exces_pct": 48.82405317644373,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -206.67041818056694,
+          "dd_exces_pct": 2.7772547561785963,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "e2949a41aaae7c14f22b314babda6f51400a685ed1faa856d0523ad68cdb1c69",
@@ -4119,7 +7270,88 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T13:26:06+00:00"
+      "juge_le": "2026-12-02T13:26:06+00:00",
+      "proximite": {
+        "note": 0.4431,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -4565.301987256409,
+          "dd_exces_pct": 51.33279035239511,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -601.7395310073186,
+          "dd_exces_pct": 4.186352034308204,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
+    },
+    {
+      "identite": "bf3a057e24ab2d97d98d7f28ccc1615b1d55a40c06e816e5259a6ccfaeaceb99",
+      "strategie_id": "pullback-15min",
+      "params": {
+        "atr": 14,
+        "buffer_atr": 0.5,
+        "cap_atr": 2.0,
+        "ema_lente": 200,
+        "ema_pullback": 21,
+        "ema_rapide": 50,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "barre_version": 2,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 365,
+        "resultat_usd": -3458.71119563572,
+        "resultat_pct": -34.5871119563572,
+        "perte_max_pct": 42.581770852287995,
+        "gagnants_pct": 31.506849315068493
+      },
+      "validation": {
+        "trades": 130,
+        "resultat_usd": 1939.860386703485,
+        "resultat_pct": 19.39860386703485,
+        "perte_max_pct": 10.543892660947572,
+        "gagnants_pct": 39.23076923076923
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-02T17:58:28+00:00",
+      "proximite": {
+        "note": 0.6331,
+        "rang": "loin",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -3458.71119563572,
+          "dd_exces_pct": 32.581770852287995,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1939.860386703485,
+          "dd_exces_pct": 0.5438926609475718,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "359844e393fa4683a8eb6fec63b9f02c88887b742f6914904d7b79296b6755d6",
@@ -4151,7 +7383,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T17:09:22+00:00"
+      "juge_le": "2026-12-02T17:09:22+00:00",
+      "proximite": {
+        "note": 0.2739,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -6872.349668566879,
+          "dd_exces_pct": 60.397199896732516,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3043.4033909600275,
+          "dd_exces_pct": 31.13332668182266,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "c97718752be4d43dd21945119c1af710de4059b5e68ae397acdd1c5e858a64db",
@@ -4183,7 +7438,30 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T17:09:22+00:00"
+      "juge_le": "2026-12-02T17:09:22+00:00",
+      "proximite": {
+        "note": 0.2843,
+        "rang": "mort",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -2800.79675234354,
+          "dd_exces_pct": 26.818841620807277,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": -3826.361744791891,
+          "dd_exces_pct": 29.092800027704115,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "motif": "recherche en perte"
+      }
     },
     {
       "identite": "2673d17166e3f9a6c2f8b39e04d11d6c91b4756ac8a6541230b66243f4b7369d",
@@ -4215,8 +7493,143 @@
       "score": null,
       "part_de_hasard": null,
       "coffre": null,
-      "juge_le": "2026-12-02T17:15:13+00:00"
+      "juge_le": "2026-12-02T17:15:13+00:00",
+      "proximite": {
+        "note": 0.8132,
+        "rang": "proche",
+        "recherche": {
+          "zone": "recherche",
+          "trades_manquants": 0,
+          "gain_usd": -638.5263923693585,
+          "dd_exces_pct": 4.589111494292284,
+          "ok_trades": true,
+          "ok_gain": false,
+          "ok_dd": false
+        },
+        "validation": {
+          "zone": "validation",
+          "trades_manquants": 0,
+          "gain_usd": 1147.720825526002,
+          "dd_exces_pct": 0.0,
+          "ok_trades": true,
+          "ok_gain": true,
+          "ok_dd": true
+        },
+        "motif": "recherche en perte"
+      }
     }
   ],
-  "texte": "141 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 141 jetées."
+  "prochaines": [
+    {
+      "strategie_id": "pause-1j",
+      "identite": "fb3ae4ddeb151adeb0c873f2362d548b455f1c4e1ad8b32e6fcffedb4f33b4f4",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 3,
+        "tenue": 3
+      },
+      "motif": "perte max 10,6 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.9943,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "43e5a6f1991623a099837fcda47caffc941cdd9bfdedd4c41cbae1e0610c5440",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 8
+      },
+      "motif": "perte max 21,7 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.8835,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "c95e41150fd50a5e85a2cb10030c04e9afe914d61928c1e0011389f811d0a58a",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 13
+      },
+      "motif": "perte max 22,8 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.8722,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "tjr-15min",
+      "identite": "2673d17166e3f9a6c2f8b39e04d11d6c91b4756ac8a6541230b66243f4b7369d",
+      "params": {
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "rang": "proche",
+      "note": 0.8132,
+      "suggestion": "Variante de tjr : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "7e92e8b3f8797a41f14e3906e7d4b0717bc87a96e0a0e2b56d73427705d808d7",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 3
+      },
+      "motif": "recherche en perte",
+      "rang": "proche",
+      "note": 0.7443,
+      "suggestion": "Variante de pause : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    }
+  ],
+  "labo_utile": {
+    "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
+    "essais": 142,
+    "par_rang": {
+      "proche": 6,
+      "loin": 32,
+      "mort": 104,
+      "garde": 0
+    },
+    "proches": [
+      {
+        "strategie_id": "londres-15min",
+        "note": 0.7126,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "pause-1j",
+        "note": 0.9943,
+        "motif": "perte max 10,6 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.7443,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.8835,
+        "motif": "perte max 21,7 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.8722,
+        "motif": "perte max 22,8 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "tjr-15min",
+        "note": 0.8132,
+        "motif": "recherche en perte"
+      }
+    ],
+    "prochaine_hypothese": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+  },
+  "texte": "142 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 142 jetées (proches 6, loin 32, morts 104)."
 }

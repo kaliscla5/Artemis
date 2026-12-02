@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:15:14.371639+00:00",
+  "horodatage": "2026-12-02T17:58:29.278032+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -21,6 +21,10 @@
     {
       "id": "pause",
       "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
+    },
+    {
+      "id": "pullback",
+      "idee": "Quand la tendance horaire est claire, un retour quinze minutes sur la moyenne rapide offre souvent une reprise dans le même sens."
     },
     {
       "id": "sweep",

@@ -1,5 +1,142 @@
 {
-  "horodatage": "2026-12-02T17:15:14.371639+00:00",
+  "horodatage": "2026-12-02T17:58:29.278032+00:00",
   "etape": 4,
-  "etat": "pas encore branché"
+  "etat": "pas encore branché",
+  "prerequis": "labo utile (mémoire + itération) → robot démo → journal papier → agents",
+  "contrat": "labo/strategies/CONTRAT.md",
+  "etapes": [
+    {
+      "id": 1,
+      "nom": "labo_utile",
+      "fait": "Mémoire du juge : motifs, proximité, itération, critère idées / proches / mortes / prochaine hypothèse."
+    },
+    {
+      "id": 2,
+      "nom": "robot_demo",
+      "fait": "Robot démo et garde-fous — pas encore branché."
+    },
+    {
+      "id": 3,
+      "nom": "journal_papier",
+      "fait": "Journal papier des trades suivis — pas encore branché."
+    },
+    {
+      "id": 4,
+      "nom": "agents_recherche",
+      "fait": "Agents qui lisent le contrat + verdicts et proposent une seule nouvelle hypothèse — pas encore branché."
+    }
+  ],
+  "labo_utile": {
+    "criteres": "Le labo est utile quand on peut dire : idées testées, proches, mortes, et prochaine hypothèse — pas seulement « tout est jeté ».",
+    "essais": 142,
+    "par_rang": {
+      "proche": 6,
+      "loin": 32,
+      "mort": 104,
+      "garde": 0
+    },
+    "proches": [
+      {
+        "strategie_id": "londres-15min",
+        "note": 0.7126,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "pause-1j",
+        "note": 0.9943,
+        "motif": "perte max 10,6 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.7443,
+        "motif": "recherche en perte"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.8835,
+        "motif": "perte max 21,7 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "pause-1h",
+        "note": 0.8722,
+        "motif": "perte max 22,8 % > 10 % en recherche"
+      },
+      {
+        "strategie_id": "tjr-15min",
+        "note": 0.8132,
+        "motif": "recherche en perte"
+      }
+    ],
+    "prochaine_hypothese": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+  },
+  "prochaines": [
+    {
+      "strategie_id": "pause-1j",
+      "identite": "fb3ae4ddeb151adeb0c873f2362d548b455f1c4e1ad8b32e6fcffedb4f33b4f4",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 3,
+        "tenue": 3
+      },
+      "motif": "perte max 10,6 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.9943,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "43e5a6f1991623a099837fcda47caffc941cdd9bfdedd4c41cbae1e0610c5440",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 8
+      },
+      "motif": "perte max 21,7 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.8835,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "c95e41150fd50a5e85a2cb10030c04e9afe914d61928c1e0011389f811d0a58a",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 13
+      },
+      "motif": "perte max 22,8 % > 10 % en recherche",
+      "rang": "proche",
+      "note": 0.8722,
+      "suggestion": "Variante de pause : stop plus près ou moins de trades pour tenir la perte max en recherche."
+    },
+    {
+      "strategie_id": "tjr-15min",
+      "identite": "2673d17166e3f9a6c2f8b39e04d11d6c91b4756ac8a6541230b66243f4b7369d",
+      "params": {
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "rang": "proche",
+      "note": 0.8132,
+      "suggestion": "Variante de tjr : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    },
+    {
+      "strategie_id": "pause-1h",
+      "identite": "7e92e8b3f8797a41f14e3906e7d4b0717bc87a96e0a0e2b56d73427705d808d7",
+      "params": {
+        "amplitude": 1.5,
+        "pause": 10,
+        "tenue": 3
+      },
+      "motif": "recherche en perte",
+      "rang": "proche",
+      "note": 0.7443,
+      "suggestion": "Variante de pause : resserrer les entrées ou le risque (filtre session / confirmation) pour limiter la perte en recherche, sans toucher à la barre."
+    }
+  ],
+  "source_horodatage": "2026-12-02T17:58:28+00:00"
 }
