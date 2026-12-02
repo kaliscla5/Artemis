@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T14:46:12.797053+00:00",
+  "horodatage": "2026-12-02T17:09:22.884034+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -266,7 +266,82 @@
           13
         ]
       }
+    },
+    {
+      "id": "sweep",
+      "description": "Balayage d'un order block H4 : mèche hors zone puis clôture dedans, sur quinze minutes ou une heure. Stop à la mèche, objectif l'ancien extrême H4 plafonné, breakeven une fois le trade parti.",
+      "unites": {
+        "15min": {
+          "params": {
+            "breakeven_r": 1.0,
+            "corps_ref": 20,
+            "haut_ref": 20,
+            "impulsion": 1.5,
+            "objectif_r_max": 2.0
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 750,
+            "resultat_usd": -6872.349668566879,
+            "resultat_pct": -68.72349668566878,
+            "perte_max_pct": 70.39719989673252,
+            "gagnants_pct": 26.400000000000002
+          },
+          "validation": {
+            "trades": 218,
+            "resultat_usd": -3043.4033909600275,
+            "resultat_pct": -30.434033909600277,
+            "perte_max_pct": 41.13332668182266,
+            "gagnants_pct": 25.688073394495415
+          },
+          "motif": "recherche en perte"
+        },
+        "1h": {
+          "params": {
+            "breakeven_r": 1.0,
+            "corps_ref": 20,
+            "haut_ref": 20,
+            "impulsion": 1.5,
+            "objectif_r_max": 2.0
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 439,
+            "resultat_usd": -2800.79675234354,
+            "resultat_pct": -28.0079675234354,
+            "perte_max_pct": 36.81884162080728,
+            "gagnants_pct": 31.662870159453306
+          },
+          "validation": {
+            "trades": 130,
+            "resultat_usd": -3826.361744791891,
+            "resultat_pct": -38.263617447918904,
+            "perte_max_pct": 39.092800027704115,
+            "gagnants_pct": 18.461538461538463
+          },
+          "motif": "recherche en perte"
+        }
+      },
+      "grille": {
+        "impulsion": [
+          1.5
+        ],
+        "corps_ref": [
+          20
+        ],
+        "objectif_r_max": [
+          2.0
+        ],
+        "breakeven_r": [
+          1.0
+        ],
+        "haut_ref": [
+          20
+        ]
+      }
     }
   ],
-  "source_horodatage": "2026-12-02T14:46:12+00:00"
+  "source_horodatage": "2026-12-02T17:09:22+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T14:46:12.797053+00:00",
+  "horodatage": "2026-12-02T17:09:22.884034+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -17,6 +17,10 @@
     {
       "id": "pause",
       "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
+    },
+    {
+      "id": "sweep",
+      "idee": "Un order block de quatre heures balayé puis repris donne souvent le début du vrai mouvement, avec un stop serré sous la mèche et une cible sur l'ancien extrême."
     }
   ]
 }

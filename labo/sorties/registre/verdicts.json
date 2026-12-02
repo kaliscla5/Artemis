@@ -8104,5 +8104,69 @@
     "part_de_hasard": null,
     "coffre": null,
     "juge_le": "2026-12-02T14:46:12+00:00"
+  },
+  {
+    "identite": "359844e393fa4683a8eb6fec63b9f02c88887b742f6914904d7b79296b6755d6",
+    "strategie_id": "sweep-15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "barre_version": 2,
+    "verdict": "jetee",
+    "motif": "recherche en perte",
+    "recherche": {
+      "trades": 750,
+      "resultat_usd": -6872.349668566879,
+      "resultat_pct": -68.72349668566878,
+      "perte_max_pct": 70.39719989673252,
+      "gagnants_pct": 26.400000000000002
+    },
+    "validation": {
+      "trades": 218,
+      "resultat_usd": -3043.4033909600275,
+      "resultat_pct": -30.434033909600277,
+      "perte_max_pct": 41.13332668182266,
+      "gagnants_pct": 25.688073394495415
+    },
+    "score": null,
+    "part_de_hasard": null,
+    "coffre": null,
+    "juge_le": "2026-12-02T17:09:22+00:00"
+  },
+  {
+    "identite": "c97718752be4d43dd21945119c1af710de4059b5e68ae397acdd1c5e858a64db",
+    "strategie_id": "sweep-1h",
+    "params": {
+      "breakeven_r": 1.0,
+      "corps_ref": 20,
+      "haut_ref": 20,
+      "impulsion": 1.5,
+      "objectif_r_max": 2.0
+    },
+    "barre_version": 2,
+    "verdict": "jetee",
+    "motif": "recherche en perte",
+    "recherche": {
+      "trades": 439,
+      "resultat_usd": -2800.79675234354,
+      "resultat_pct": -28.0079675234354,
+      "perte_max_pct": 36.81884162080728,
+      "gagnants_pct": 31.662870159453306
+    },
+    "validation": {
+      "trades": 130,
+      "resultat_usd": -3826.361744791891,
+      "resultat_pct": -38.263617447918904,
+      "perte_max_pct": 39.092800027704115,
+      "gagnants_pct": 18.461538461538463
+    },
+    "score": null,
+    "part_de_hasard": null,
+    "coffre": null,
+    "juge_le": "2026-12-02T17:09:22+00:00"
   }
 ]
