@@ -7,7 +7,7 @@ from labo.juge import barre
 
 def test_barre_initiale_copiee_de_la_spec():
     contenu = json.loads(barre.CHEMIN_BARRE.read_text(encoding="utf-8"))
-    assert contenu["version"] == 1
+    assert contenu["version"] == 2
     assert contenu["compte"] == 10_000
     assert contenu["risque"] == 0.01
     assert contenu["perte_max_pct"] == 10
@@ -15,9 +15,9 @@ def test_barre_initiale_copiee_de_la_spec():
     assert contenu["series_controle"] == 100
     assert contenu["hasard_max"] == 0.25
     assert contenu["zones"] == {
-        "recherche": ["2026-11-02", "2026-11-20"],
-        "validation": ["2026-11-20", "2026-11-26"],
-        "coffre": ["2026-11-26", "2026-12-02"],
+        "recherche": ["2023-03-02", "2025-06-04"],
+        "validation": ["2025-06-04", "2026-03-04"],
+        "coffre": ["2026-03-04", "2026-12-02"],
     }
     for champ in ("ecrite_le", "motif", "source_recherche_validation", "source_coffre"):
         assert contenu[champ]
