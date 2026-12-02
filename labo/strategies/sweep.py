@@ -225,3 +225,5 @@ class Sweep(Strategie):
             self._pris.add(cle)
             return Entree(-1, stop, cible, breakeven_r)
         return None
+
+# Relance du juge après annulation du run #8.
