@@ -1,6 +1,6 @@
 # Décisions de Kalis
 
-Une décision par fichier JSON, dans ce dossier. Elle s'inscrit par un commit (Kalis, Cursor ou Claude) ; la page est en lecture seule.
+Une décision par fichier JSON, dans ce dossier.
 
 ```json
 {
@@ -13,7 +13,24 @@ Une décision par fichier JSON, dans ce dossier. Elle s'inscrit par un commit (K
 ```
 
 - `statut` : `en_attente` (pas encore tranchée) ou `prise`.
-- `reponse` : `null` tant que la décision est en attente, puis le texte de la réponse.
+- `reponse` : `null` tant que la décision est en attente, puis `oui` ou `non`.
 - `date` : jour de la question, puis de la réponse une fois prise.
 
-`python -m labo.sorties.ecrire` les regroupe dans `labo/sorties/decisions.json`.
+## Depuis la salle
+
+Sur la page **Décisions**, chaque ligne en attente a un **Oui** et un **Non**.
+
+1. Les boutons ouvrent le workflow Actions `Décision (oui / non)`.
+2. Tu choisis l'identifiant et `oui` ou `non`, puis tu lances.
+3. Le workflow écrit la réponse, ouvre ou ferme le journal papier, rafraîchit les sorties. Aucun ordre.
+
+Tu peux aussi répondre ici (Cursor / commit) :
+
+```bash
+python -m labo.decisions.ecrire_reponse suivi-papier oui
+python -m labo.sorties.ecrire
+```
+
+- Un **oui** sur `suivi-papier` ouvre `labo/papier/journal.json`.
+- Un **non** le laisse fermé.
+- Live verrouillé. Barre inchangée. Pas de clé dans le dépôt.

@@ -167,11 +167,22 @@ def _couts(racine: Path, sonde) -> dict:
     }
 
 
-def _machines(sonde, donnees, passage) -> dict:
+def _robot_etat(racine: Path) -> str:
+    config = racine / "labo" / "robot" / "config.json"
+    if not config.exists():
+        return "pas encore branché, étape 2"
+    data = _lire(config) or {}
+    if data.get("ordre_reel") or data.get("live"):
+        return "erreur : live/ordre_reel ne doivent pas être allumés"
+    return (
+        "démo préparée (garde-fou + stop avec l'ordre), interrupteur éteint — étape 2"
+    )
+
+
+def _machines(sonde, donnees, passage, racine: Path) -> dict:
     def succes(h):
         return {"dernier_succes": h}
 
-    confirmees = any(v.get("verdict") == "confirmee" for v in (passage or {}).get("verdicts", []))
     return {
         "workflows": {
             "donnees": succes((donnees or {}).get("horodatage")),
@@ -179,11 +190,8 @@ def _machines(sonde, donnees, passage) -> dict:
             "sonde": succes((sonde or {}).get("mesure_le")),
         },
         "courtier": "TradeLocker démo, lecture seule",
-        "robot": (
-            "prêt à brancher (stratégie confirmée), encore éteint — étape 2"
-            if confirmees
-            else "pas encore branché, étape 2"
-        ),
+        "robot": _robot_etat(racine),
+        "interrupteur_ordre_reel": False,
     }
 
 
@@ -206,7 +214,42 @@ ROLES_JESSE = [
 ]
 
 
-def _etapes_agents(labo_utile, confirmees: list) -> list[dict]:
+def _suivi_papier(racine: Path) -> dict | None:
+    return _lire(racine / "labo" / "decisions" / "suivi-papier.json")
+
+
+def _journal(racine: Path) -> dict | None:
+    return _lire(racine / "labo" / "papier" / "journal.json")
+
+
+def _etapes_agents(labo_utile, confirmees: list, journal: dict | None, robot_prep: bool) -> list[dict]:
+    journal_ouvert = bool(journal and journal.get("etat") == "ouvert")
+    if robot_prep:
+        robot_etat, robot_fait = "fait", (
+            "Robot démo et garde-fous prêts : stop avec l'ordre, interrupteur éteint, live verrouillé."
+        )
+    elif confirmees:
+        robot_etat, robot_fait = "suivant", (
+            "Robot démo et garde-fous — à brancher maintenant qu'une stratégie "
+            "est confirmée (encore éteint)."
+        )
+    else:
+        robot_etat, robot_fait = "pas encore branché", "Robot démo et garde-fous — pas encore branché."
+
+    if journal_ouvert:
+        journal_etat, journal_fait = "fait", (
+            "Journal papier ouvert pour la stratégie choisie. Lignes à remplir séance après séance."
+        )
+    elif confirmees:
+        journal_etat, journal_fait = "attend_decision", (
+            "Journal papier des trades suivis — attend le oui de Kalis "
+            "dans Décisions (étape 3)."
+        )
+    else:
+        journal_etat, journal_fait = "pas encore branché", (
+            "Journal papier des trades suivis — pas encore branché."
+        )
+
     return [
         {
             "id": 1,
@@ -217,28 +260,8 @@ def _etapes_agents(labo_utile, confirmees: list) -> list[dict]:
                 "idées / proches / mortes / prochaine hypothèse."
             ),
         },
-        {
-            "id": 2,
-            "nom": "robot_demo",
-            "etat": "suivant" if confirmees else "pas encore branché",
-            "fait": (
-                "Robot démo et garde-fous — à brancher maintenant qu'une stratégie "
-                "est confirmée (encore éteint)."
-                if confirmees
-                else "Robot démo et garde-fous — pas encore branché."
-            ),
-        },
-        {
-            "id": 3,
-            "nom": "journal_papier",
-            "etat": "attend_decision" if confirmees else "pas encore branché",
-            "fait": (
-                "Journal papier des trades suivis — attend le oui de Kalis "
-                "dans Décisions (étape 3)."
-                if confirmees
-                else "Journal papier des trades suivis — pas encore branché."
-            ),
-        },
+        {"id": 2, "nom": "robot_demo", "etat": robot_etat, "fait": robot_fait},
+        {"id": 3, "nom": "journal_papier", "etat": journal_etat, "fait": journal_fait},
         {
             "id": 4,
             "nom": "agents_recherche",
@@ -251,11 +274,13 @@ def _etapes_agents(labo_utile, confirmees: list) -> list[dict]:
     ]
 
 
-def _agents(passage) -> dict:
+def _agents(passage, racine: Path) -> dict:
     """Section agents : rôles Jesse + étapes ; agents chercheurs encore éteints."""
     labo = (passage or {}).get("labo_utile")
     prochaines = (passage or {}).get("prochaines") or []
     confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
+    journal = _journal(racine)
+    robot_prep = (racine / "labo" / "robot" / "config.json").exists()
     return {
         "etat": "pas encore branché",
         "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -264,15 +289,15 @@ def _agents(passage) -> dict:
         ),
         "contrat": "labo/strategies/CONTRAT.md",
         "roles": ROLES_JESSE,
-        "etapes": _etapes_agents(labo, confirmees),
+        "etapes": _etapes_agents(labo, confirmees, journal, robot_prep),
         "labo_utile": labo,
         "prochaines": prochaines,
         "source_horodatage": (passage or {}).get("horodatage"),
     }
 
 
-def _papier(passage) -> dict:
-    """Phase suivante après confirmée : journal vide, live verrouillé, choix dans Décisions."""
+def _papier(passage, racine: Path) -> dict:
+    """Journal papier + live verrouillé. Ouvert seulement après un oui dans Décisions."""
     confirmees = []
     retenues = []
     for v in (passage or {}).get("verdicts", []):
@@ -292,7 +317,22 @@ def _papier(passage) -> dict:
                 "score": v.get("score"),
                 "motif": v.get("motif"),
             })
-    if confirmees:
+    journal = _journal(racine) or {}
+    decision = _suivi_papier(racine) or {}
+    lignes = journal.get("lignes") or []
+    if journal.get("etat") == "ouvert":
+        etat = "ouvert"
+        texte = (
+            f"Journal ouvert pour {journal.get('strategie_id')} "
+            f"({_params_texte(journal.get('params'))}). "
+            "Mode papier. Live verrouillé. Aucun ordre réel."
+        )
+    elif journal.get("etat") == "fermé" or (
+        decision.get("statut") == "prise" and (decision.get("reponse") or "").lower() == "non"
+    ):
+        etat = "fermé"
+        texte = "Kalis a dit non. Le journal reste fermé. Live verrouillé. Aucun ordre."
+    elif confirmees:
         etat = "en attente de décision"
         texte = (
             "Une stratégie a passé le coffre. Kalis choisit dans Décisions "
@@ -306,13 +346,31 @@ def _papier(passage) -> dict:
         "texte": texte,
         "confirmees": confirmees,
         "retenues": retenues,
-        "journal": [],
+        "suivi": {
+            "strategie_id": journal.get("strategie_id") or decision.get("strategie_id"),
+            "params": journal.get("params") or decision.get("params"),
+            "decision_id": decision.get("id") or journal.get("decision_id"),
+            "reponse": decision.get("reponse"),
+        },
+        "journal": lignes,
+        "journal_meta": {
+            "etat": journal.get("etat"),
+            "ouvert_le": journal.get("ouvert_le"),
+            "note": journal.get("note"),
+            "nombre_lignes": len(lignes),
+        },
         "live": {
             "etat": "verrouillé",
             "texte": "pas branché — aucun courtier, aucune clé, aucun ordre",
         },
         "source_horodatage": (passage or {}).get("horodatage"),
     }
+
+
+def _params_texte(params: dict | None) -> str:
+    if not params:
+        return "—"
+    return ", ".join(f"{k} {str(v).replace('.', ',')}" for k, v in params.items())
 
 
 def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None = None) -> list[Path]:
@@ -331,9 +389,9 @@ def ecrire_tout(racine_depot: Path = RACINE_DEPOT, maintenant: datetime | None =
         "strategies": (1, _strategies(familles, passage)),
         "banque": (1, _banque(passage)),
         "couts": (1, _couts(racine, sonde)),
-        "machines": (1, _machines(sonde, donnees, passage)),
-        "papier": (2, _papier(passage)),
-        "agents": (4, _agents(passage)),
+        "machines": (1, _machines(sonde, donnees, passage, racine)),
+        "papier": (2, _papier(passage, racine)),
+        "agents": (4, _agents(passage, racine)),
         "decisions": (1, _decisions(racine)),
     }
     chemins = []

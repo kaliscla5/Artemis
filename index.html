@@ -188,6 +188,15 @@
     }
     .vide { color: var(--muted); margin: 0 0 10px; }
     .lab-liste { max-height: 220px; overflow: auto; }
+    .choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+    .btn-oui, .btn-non, .btn-jeton {
+      border-radius: 6px; padding: 6px 12px; font-size: 12px; letter-spacing: 0.04em;
+      border: 1px solid var(--line); cursor: pointer;
+    }
+    .btn-oui { background: var(--green-dim); color: var(--green); border-color: #2f6a48; }
+    .btn-non { background: #140c0c; color: #e8b4b0; border-color: #5a3535; }
+    .btn-jeton { background: #0c1015; color: #c5ccd4; }
+    .choix-note { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -779,10 +788,20 @@
         papier: function (corps, d) {
           var p = d["papier.json"];
           if (!p) return direEtat(corps, null, "Papier");
-          corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", p.etat === "en attente de décision" ? "" : "no"));
-          corps.appendChild(bloc("Confirmées — prêtes pour un journal"));
+          var tagEtat = p.etat === "ouvert" ? "ok" : (p.etat === "en attente de décision" ? "" : "no");
+          corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", tagEtat));
+          var suivi = p.suivi || {};
+          if (suivi.strategie_id) {
+            corps.appendChild(ligne(
+              "Suivi",
+              [suivi.strategie_id + " · " + params(suivi.params) + ".", "Décision " + (suivi.decision_id || "—") + " : " + (suivi.reponse || "en attente") + "."],
+              suivi.reponse === "oui" ? "oui" : (suivi.reponse || "—"),
+              suivi.reponse === "oui" ? "ok" : ""
+            ));
+          }
+          corps.appendChild(bloc("Confirmées"));
           var conf = p.confirmees || [];
-          if (!conf.length) corps.appendChild(el("p", "vide", "Aucune confirmée. Le journal reste fermé."));
+          if (!conf.length) corps.appendChild(el("p", "vide", "Aucune confirmée."));
           conf.forEach(function (c) {
             var lignes = [params(c.params) + "."];
             if (c.score != null) lignes.push("Score " + nombre(c.score) + " USD" + (c.part_de_hasard != null ? ", hasard " + c.part_de_hasard : "") + ".");
@@ -797,26 +816,80 @@
             });
           }
           corps.appendChild(bloc("Journal papier"));
-          if ((p.journal || []).length) {
+          var meta = p.journal_meta || {};
+          if (meta.etat === "ouvert") {
+            corps.appendChild(ligne("Journal", meta.note || "Ouvert.", "ouvert", "ok"));
+            if ((p.journal || []).length) {
+              p.journal.forEach(function (j) {
+                corps.appendChild(ligne(
+                  j.id || j.entree_t || "trade",
+                  j.texte || ("Résultat " + nombre(j.resultat_usd) + " USD · " + (j.sens === 1 ? "achat" : "vente")),
+                  "ligne"
+                ));
+              });
+            } else {
+              corps.appendChild(el("p", "vide", "Ouvert, encore aucune ligne. Le robot démo écrira les trades ici. Aucun ordre réel."));
+            }
+          } else if (meta.etat === "fermé" || p.etat === "fermé") {
+            corps.appendChild(el("p", "vide", meta.note || "Fermé."));
+          } else if ((p.journal || []).length) {
             p.journal.forEach(function (j) { corps.appendChild(ligne(j.id || "trade", j.texte || JSON.stringify(j), "journal")); });
           } else {
-            corps.appendChild(el("p", "vide", "Vide. Kalis tranche dans Décisions (suivi-papier) avant d’ouvrir l’étape 3."));
+            corps.appendChild(el("p", "vide", "Vide. Tranche oui ou non dans Décisions."));
           }
           var live = p.live || {};
           corps.appendChild(bloc("Live"));
           corps.appendChild(ligne("Live", live.texte || "verrouillé", live.etat || "verrouillé", "no"));
-          corps.appendChild(el("p", "lede", "Aucun ordre, même démo. Le live reste fermé tant que le papier n’a pas tenu."));
+          corps.appendChild(el("p", "lede", "Aucun ordre réel. Live verrouillé. Le stop part avec chaque ordre démo quand le robot tourne."));
         },
         decisions: function (corps, d) {
           var x = d["decisions.json"];
           if (etatVide(x)) return direEtat(corps, x, "Décisions");
+          var statut = el("p", "choix-note", "");
+          statut.id = "decision-statut";
           corps.appendChild(bloc("En attente"));
-          (x.en_attente || []).forEach(function (q) { corps.appendChild(ligne(q.id, [q.question, "Posée le " + jour(q.date) + "."], "à trancher")); });
-          if (!(x.en_attente || []).length) corps.appendChild(el("p", "vide", "Aucune."));
+          var attente = x.en_attente || [];
+          if (!attente.length) corps.appendChild(el("p", "vide", "Aucune."));
+          attente.forEach(function (q) {
+            var r = el("div", "row");
+            r.appendChild(el("b", null, q.id));
+            var corpsQ = el("div");
+            corpsQ.appendChild(el("p", null, q.question));
+            corpsQ.appendChild(el("p", null, "Posée le " + jour(q.date) + "."));
+            if (q.strategie_id) corpsQ.appendChild(el("p", null, q.strategie_id + " · " + params(q.params) + "."));
+            var choix = el("div", "choix");
+            var bOui = el("button", "btn-oui", "Oui");
+            bOui.type = "button";
+            bOui.setAttribute("data-decision", q.id);
+            bOui.setAttribute("data-reponse", "oui");
+            var bNon = el("button", "btn-non", "Non");
+            bNon.type = "button";
+            bNon.setAttribute("data-decision", q.id);
+            bNon.setAttribute("data-reponse", "non");
+            choix.appendChild(bOui);
+            choix.appendChild(bNon);
+            corpsQ.appendChild(choix);
+            corpsQ.appendChild(el("p", "choix-note", "Oui ouvre le journal papier. Non le laisse fermé. Aucun ordre."));
+            r.appendChild(corpsQ);
+            r.appendChild(el("span", "tag", "à trancher"));
+            corps.appendChild(r);
+          });
           corps.appendChild(bloc("Prises"));
-          (x.prises || []).forEach(function (q) { corps.appendChild(ligne(q.id, [q.question, "Réponse : " + (q.reponse || "—") + "."], "prise", "ok")); });
+          (x.prises || []).forEach(function (q) {
+            var detail = ["Réponse : " + (q.reponse || "—") + "."];
+            if (q.strategie_id) detail.push(q.strategie_id + " · " + params(q.params) + ".");
+            corps.appendChild(ligne(q.id, [q.question].concat(detail), "prise", "ok"));
+          });
           if (!(x.prises || []).length) corps.appendChild(el("p", "vide", "Aucune."));
-          corps.appendChild(el("p", "lede", "Une décision s’inscrit par un commit dans labo/decisions. La page ne fait que lire."));
+          var barre = el("div", "choix");
+          var jeton = el("button", "btn-jeton", "Jeton GitHub (session)");
+          jeton.type = "button";
+          jeton.id = "btn-jeton-gh";
+          barre.appendChild(jeton);
+          corps.appendChild(barre);
+          corps.appendChild(statut);
+          corps.appendChild(el("p", "lede", "Oui / Non lance le workflow Actions (ou le déclenche avec un jeton Contents+Actions, gardé seulement dans cette session). Live verrouillé. Barre inchangée."));
+          filerDecisions();
         },
         couts: function (corps, d) {
           var c = d["couts.json"];
@@ -857,9 +930,83 @@
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
           var robot = m.robot || "—";
-          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", "fermé", "no"));
+          var robotTag = robot.indexOf("démo préparée") >= 0 ? "préparé" : "fermé";
+          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", robotTag, "no"));
+          corps.appendChild(ligne("Ordre réel", m.interrupteur_ordre_reel ? "allumé" : "éteint", m.interrupteur_ordre_reel ? "danger" : "éteint", "no"));
         }
       };
+
+      var WORKFLOW_DECISIONS = "https://github.com/kaliscla5/kratos/actions/workflows/decisions.yml";
+      function depotNom() {
+        var hote = location.hostname.toLowerCase();
+        var estGithubPages = hote === "github.io" || hote.endsWith(".github.io");
+        var segment = estGithubPages ? location.pathname.split("/")[1] : "";
+        return segment || "Kratos";
+      }
+      function noterDecision(texte, ok) {
+        var s = document.getElementById("decision-statut");
+        if (!s) return;
+        s.textContent = texte;
+        s.style.color = ok ? "var(--green)" : "var(--gold)";
+      }
+      function filerDecisions() {
+        var jetonBtn = document.getElementById("btn-jeton-gh");
+        if (jetonBtn && !jetonBtn._lie) {
+          jetonBtn._lie = true;
+          jetonBtn.addEventListener("click", function () {
+            var actuel = sessionStorage.getItem("kratos_gh_token") || "";
+            var saisi = window.prompt(
+              "Jeton GitHub (session seulement, jamais dans le dépôt). Droits : Actions + Contents. Laisse vide pour effacer.",
+              actuel ? "••••••••" : ""
+            );
+            if (saisi === null) return;
+            if (!saisi || saisi === "••••••••") {
+              if (!saisi) sessionStorage.removeItem("kratos_gh_token");
+              noterDecision(saisi === "" ? "Jeton effacé." : "Jeton inchangé.", true);
+              return;
+            }
+            sessionStorage.setItem("kratos_gh_token", saisi.trim());
+            noterDecision("Jeton enregistré pour cette session seulement.", true);
+          });
+        }
+        document.querySelectorAll("[data-decision][data-reponse]").forEach(function (btn) {
+          if (btn._lie) return;
+          btn._lie = true;
+          btn.addEventListener("click", function () {
+            var id = btn.getAttribute("data-decision");
+            var reponse = btn.getAttribute("data-reponse");
+            var token = sessionStorage.getItem("kratos_gh_token");
+            if (!token) {
+              window.open(WORKFLOW_DECISIONS, "_blank", "noopener");
+              noterDecision(
+                "Workflow ouvert : choisis « Run workflow », id = " + id + ", réponse = " + reponse +
+                  ". Ou colle un jeton (bouton ci-dessous) pour lancer depuis la salle.",
+                false
+              );
+              return;
+            }
+            noterDecision("Envoi de " + reponse + " pour " + id + "…", true);
+            fetch("https://api.github.com/repos/kaliscla5/" + depotNom() + "/actions/workflows/decisions.yml/dispatches", {
+              method: "POST",
+              headers: {
+                Accept: "application/vnd.github+json",
+                Authorization: "Bearer " + token,
+                "X-GitHub-Api-Version": "2022-11-28"
+              },
+              body: JSON.stringify({ ref: "main", inputs: { id: id, reponse: reponse } })
+            }).then(function (r) {
+              if (r.status === 204 || r.ok) {
+                noterDecision("C’est parti : " + reponse + " pour " + id + ". La page se mettra à jour après le workflow (une minute).", true);
+                return;
+              }
+              return r.text().then(function (t) { throw new Error(r.status + " " + t); });
+            }).catch(function (e) {
+              window.open(WORKFLOW_DECISIONS, "_blank", "noopener");
+              noterDecision("Échec API (" + e.message + "). Workflow ouvert en secours.", false);
+            });
+          });
+        });
+      }
       var FICHIERS = {
         apercu: ["apercu.json"], lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],

@@ -1,0 +1,16 @@
+{
+  "etat": "ouvert",
+  "decision_id": "suivi-papier",
+  "strategie_id": "pausegain-1j",
+  "params": {
+    "pause": 3,
+    "amplitude": 1.6,
+    "tenue": 5
+  },
+  "ouvert_le": "2026-12-02",
+  "mode": "papier",
+  "live": false,
+  "ordre_reel": false,
+  "lignes": [],
+  "note": "Journal ouvert après le oui de Kalis. Aucune ligne encore sauf celles déjà notées. Aucun ordre réel."
+}

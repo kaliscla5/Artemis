@@ -1,0 +1,15 @@
+{
+  "mode": "demo",
+  "symbole": "XAUUSD",
+  "strategie_id": "pausegain-1j",
+  "params": {
+    "pause": 3,
+    "amplitude": 1.6,
+    "tenue": 5
+  },
+  "compte_usd": 10000,
+  "risque_par_trade": 0.01,
+  "live": false,
+  "ordre_reel": false,
+  "note": "Préparé après le oui papier. Aucune clé. Le stop part avec chaque ordre. Live verrouillé."
+}
