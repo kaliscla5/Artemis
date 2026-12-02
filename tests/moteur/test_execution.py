@@ -214,6 +214,19 @@ def test_stop_du_mauvais_cote_refuse():
         simuler(b, Script({0: Entree(-1, stop=95)}), {}, _couts())
 
 
+def test_stop_nan_refuse():
+    b = _bougies([(100, 101, 99, 100)] * 3)
+    for stop in (float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(StrategieSansStop):
+            simuler(b, Script({0: Entree(+1, stop=stop)}), {}, _couts())
+
+
+def test_objectif_nan_refuse():
+    b = _bougies([(100, 101, 99, 100)] * 3)
+    with pytest.raises(StrategieSansStop):
+        simuler(b, Script({0: Entree(+1, stop=95, objectif=float("nan"))}), {}, _couts())
+
+
 def test_stop_egal_a_l_entree_refuse():
     b = _bougies([(100, 101, 99, 100)] * 3)
     with pytest.raises(StrategieSansStop):
@@ -281,6 +294,54 @@ def test_bid_ask_utilises_quand_presents():
     b["ask_c"] = 101.0  # demi-spread 1
     tr = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
     assert tr.prix_entree == pytest.approx(100 + 1 + 0.1)
+
+
+def test_ouverture_utilise_le_spread_connu_avant():
+    b = _bougies([(100, 101, 99, 100)] * 3)
+    b["bid_c"] = [98.0, 99.5, 99.5]  # demi-spread 2 à la clôture 0, 0,5 ensuite
+    b["ask_c"] = [102.0, 100.5, 100.5]
+    tr = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
+    assert tr.prix_entree == pytest.approx(100 + 2 + 0.1)
+    # fermeture en fin de données : cotation de la dernière bougie (0,5) contre modèle (0,2)
+    assert tr.prix_sortie == pytest.approx(100 - 0.5 - 0.1)
+
+
+def test_spread_de_cotation_inferieur_au_modele_ignore():
+    b = _bougies([(100, 101, 99, 100)] * 3)
+    b["bid_c"] = 99.95
+    b["ask_c"] = 100.05  # demi-spread 0,05 < modèle 0,2
+    tr = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
+    assert tr.prix_entree == pytest.approx(100 + 0.2 + 0.1)
+
+
+@pytest.mark.parametrize("bid, ask", [(100.0, 100.0), (101.0, 99.0)])
+def test_spread_nul_ou_negatif_ignore(bid, ask):
+    b = _bougies([(100, 101, 99, 100)] * 3)
+    b["bid_c"] = bid
+    b["ask_c"] = ask
+    tr = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
+    assert tr.prix_entree == pytest.approx(100 + 0.2 + 0.1)
+    assert tr.prix_sortie == pytest.approx(100 - 0.2 - 0.1)
+
+
+def test_stop_intrabarre_utilise_la_cotation_de_la_bougie():
+    # demi-spread de cotation 1 sur la bougie 2 : bas 96 → bid 95, le stop à 95 est touché
+    b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (100, 100.5, 96, 100)])
+    b["bid_c"] = [np.nan, np.nan, 99.0]
+    b["ask_c"] = [np.nan, np.nan, 101.0]
+    tr = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
+    assert tr.sortie_t == b["t"][2]
+    assert tr.prix_sortie == pytest.approx(95 - 0.1)
+
+
+def test_stop_franchi_par_l_ouverture_au_spread_connu_avant():
+    # bas de la bougie 2 au-dessus du stop, mais le bid d'ouverture (cotation précédente, demi-spread 3) est dessous
+    b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (97.5, 98, 97.2, 97.5)])
+    b["bid_c"] = [np.nan, 97.0, np.nan]
+    b["ask_c"] = [np.nan, 103.0, np.nan]
+    tr = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
+    assert tr.sortie_t == b["t"][2]
+    assert tr.prix_sortie == pytest.approx(97.5 - 3 - 0.1)
 
 
 def test_heure_absente_prend_le_spread_maximal():

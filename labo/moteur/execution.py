@@ -1,7 +1,9 @@
 """Simulation pessimiste de l'exécution d'une stratégie (spec § 5.4).
 
 - décision à la clôture de t, exécution à l'ouverture de t+1 ;
-- achat au ask, vente au bid (sans bid/ask : ouverture ± demi-spread de l'heure UTC) ;
+- achat au ask, vente au bid : demi-spread = le plus large du modèle horaire (heure UTC) et de la
+  cotation connue (à l'ouverture : celle de la clôture précédente ; dans la bougie : la sienne) ;
+  une cotation absente, nulle ou inversée est ignorée ;
 - glissement contre soi à chaque exécution ;
 - stop et objectif lus sur le haut et le bas de la bougie, côté du prix de sortie ;
   les deux touchés dans la même bougie : le stop ;
@@ -13,6 +15,7 @@
   distance mesurée depuis la clôture de décision.
 """
 
+import math
 from dataclasses import dataclass
 
 import pandas as pd
@@ -46,15 +49,24 @@ class _Position:
     compte_avant: float
 
 
-def _demi_spread(bougie, couts: Couts) -> float:
-    if pd.notna(bougie.bid_c) and pd.notna(bougie.ask_c):
-        return (bougie.ask_c - bougie.bid_c) / 2
-    return couts.demi_spread(bougie.t)
+def _demi_spread_cote(bougie) -> float:
+    """Demi-spread de la cotation de clôture, 0 si elle est absente, nulle ou inversée."""
+    if bougie is None:
+        return 0.0
+    ecart = bougie.ask_c - bougie.bid_c
+    return ecart / 2 if pd.notna(ecart) and ecart > 0 else 0.0
+
+
+def _demi_spread(t: pd.Timestamp, cotation, couts: Couts) -> float:
+    """Le plus large du modèle horaire à l'instant t et de la cotation donnée."""
+    return max(couts.demi_spread(t), _demi_spread_cote(cotation))
 
 
 def _verifier_stop(entree: Entree, reference: float) -> None:
-    if entree.stop is None:
-        raise StrategieSansStop("entrée sans stop")
+    if entree.stop is None or not math.isfinite(entree.stop):
+        raise StrategieSansStop(f"entrée sans stop valable : {entree.stop}")
+    if entree.objectif is not None and not math.isfinite(entree.objectif):
+        raise StrategieSansStop(f"objectif non valable : {entree.objectif}")
     if entree.sens not in (1, -1):
         raise ValueError(f"sens inconnu : {entree.sens}")
     if entree.sens * (reference - entree.stop) <= 0:
@@ -71,19 +83,28 @@ def _bascules(debut: pd.Timestamp, fin: pd.Timestamp, heure_ny: str) -> int:
     return sum(debut < b <= fin for b in instants)
 
 
-def _sortie_stop_objectif(pos: _Position, bougie, ds: float, g: float) -> float | None:
-    """Prix de sortie si le stop ou l'objectif est touché dans la bougie, sinon None."""
+def _sortie_stop_objectif(
+    pos: _Position, bougie, ds: float, ds_ouverture: float, g: float
+) -> tuple[float, float] | None:
+    """(prix de sortie, demi-spread payé) si le stop ou l'objectif est touché dans la bougie, sinon None.
+
+    `ds` sert dans la bougie ; `ds_ouverture` sert si l'ouverture a déjà franchi le stop.
+    """
     e = pos.entree
     if e.sens == 1:  # on sort au bid
+        if bougie.o - ds_ouverture <= e.stop:
+            return bougie.o - ds_ouverture - g, ds_ouverture
         if bougie.l - ds <= e.stop:
-            return min(e.stop, bougie.o - ds) - g
+            return e.stop - g, ds
         if e.objectif is not None and bougie.h - ds >= e.objectif:
-            return e.objectif - g
+            return e.objectif - g, ds
     else:  # on sort au ask
+        if bougie.o + ds_ouverture >= e.stop:
+            return bougie.o + ds_ouverture + g, ds_ouverture
         if bougie.h + ds >= e.stop:
-            return max(e.stop, bougie.o + ds) + g
+            return e.stop + g, ds
         if e.objectif is not None and bougie.l + ds <= e.objectif:
-            return e.objectif + g
+            return e.objectif + g, ds
     return None
 
 
@@ -115,22 +136,24 @@ def simuler(
         compte += resultat
         position = None
 
+    precedente = None
     for i, bougie in enumerate(bougies.itertuples(index=False)):
-        ds = _demi_spread(bougie, couts)
+        ds_ouverture = _demi_spread(bougie.t, precedente, couts)  # seule cotation connue à l'ouverture
+        ds = _demi_spread(bougie.t, bougie, couts)
 
         if en_attente == SORTIE and position is not None:
-            fermer(bougie.t, bougie.o - position.entree.sens * (ds + g), ds)
+            fermer(bougie.t, bougie.o - position.entree.sens * (ds_ouverture + g), ds_ouverture)
         elif isinstance(en_attente, Entree) and position is None:
             e = en_attente
-            prix = bougie.o + e.sens * (ds + g)
-            onces = risque * compte / (distance + ds + 2 * g)
-            position = _Position(e, bougie.t, prix, onces, ds, compte)
+            prix = bougie.o + e.sens * (ds_ouverture + g)
+            onces = risque * compte / (distance + ds_ouverture + 2 * g)
+            position = _Position(e, bougie.t, prix, onces, ds_ouverture, compte)
         en_attente = None
 
         if position is not None:
-            prix = _sortie_stop_objectif(position, bougie, ds, g)
-            if prix is not None:
-                fermer(bougie.t, prix, ds)
+            sortie = _sortie_stop_objectif(position, bougie, ds, ds_ouverture, g)
+            if sortie is not None:
+                fermer(bougie.t, *sortie)
 
         decision = strategie.decider(bougies.iloc[: i + 1], params, position.entree.sens if position else 0)
         if isinstance(decision, Entree):
@@ -143,9 +166,10 @@ def simuler(
                 en_attente = SORTIE
         elif decision is not None:
             raise ValueError(f"décision inconnue : {decision!r}")
+        precedente = bougie
 
     if position is not None:
         derniere = bougies.iloc[-1]
-        ds = _demi_spread(derniere, couts)
+        ds = _demi_spread(derniere.t, derniere, couts)
         fermer(derniere.t, derniere.c - position.entree.sens * (ds + g), ds)
     return trades
