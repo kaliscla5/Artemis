@@ -1,0 +1,55 @@
+{
+  "horodatage": "2026-12-02T11:08:17.473180+00:00",
+  "etape": 1,
+  "strategies": [
+    {
+      "id": "barre",
+      "description": "Entrer vers le milieu de la fenêtre récente ; stop juste au-delà de son bord.",
+      "unites": {
+        "1j": null,
+        "1h": null,
+        "15min": null
+      },
+      "grille": {
+        "fenetre": [
+          10,
+          20,
+          40
+        ],
+        "tenue": [
+          3,
+          8,
+          13
+        ]
+      }
+    },
+    {
+      "id": "pause",
+      "description": "Entrer dans le sens d'une pause étroite ; stop au côté opposé de la pause.",
+      "unites": {
+        "1j": null,
+        "1h": null,
+        "15min": null
+      },
+      "grille": {
+        "pause": [
+          3,
+          5,
+          10,
+          20
+        ],
+        "amplitude": [
+          0.5,
+          1,
+          1.5
+        ],
+        "tenue": [
+          3,
+          8,
+          13
+        ]
+      }
+    }
+  ],
+  "source_horodatage": null
+}

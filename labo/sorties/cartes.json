@@ -1,0 +1,14 @@
+{
+  "horodatage": "2026-12-02T11:08:17.473180+00:00",
+  "etape": 1,
+  "cartes": [
+    {
+      "id": "barre",
+      "idee": "Quand le prix s'écarte du milieu d'une fenêtre sans en sortir, il tend à y revenir."
+    },
+    {
+      "id": "pause",
+      "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
+    }
+  ]
+}

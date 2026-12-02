@@ -1,0 +1,139 @@
+import json
+from datetime import UTC, datetime
+
+from labo.sorties.ecrire import ecrire_tout
+
+MAINTENANT = datetime(2026, 12, 3, 8, 0, tzinfo=UTC)
+FICHIERS = [
+    "apercu", "recherche", "cartes", "strategies", "banque", "couts", "machines",
+    "papier", "agents", "decisions",
+]
+
+
+def _ecrire(chemin, contenu):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(contenu, ensure_ascii=False), encoding="utf-8")
+
+
+def _lire(racine, nom):
+    return json.loads((racine / "labo" / "sorties" / f"{nom}.json").read_text(encoding="utf-8"))
+
+
+def _verdict(sid, verdict, score, motif="m"):
+    return {
+        "identite": sid + str(score), "strategie_id": sid, "params": {"pause": 3},
+        "barre_version": 1, "verdict": verdict, "motif": motif,
+        "recherche": {"resultat_usd": score}, "validation": {"resultat_usd": score},
+        "score": score, "part_de_hasard": None, "coffre": None, "juge_le": "2026-12-02T10:00:00+00:00",
+    }
+
+
+def _depot_complet(racine):
+    sorties = racine / "labo" / "sorties"
+    _ecrire(sorties / "sonde.json", {
+        "mesure_le": "2026-12-01T06:00:00+00:00", "bid_ask": True,
+        "plus_ancienne": {"1m": "2024-01-01T00:00:00+00:00"},
+        "spread_median_par_heure_utc": {"00": 0.4, "01": 0.6},
+        "verdict_historique_long": "inutile",
+    })
+    _ecrire(sorties / "donnees.json", {
+        "horodatage": "2026-12-02T22:30:00+00:00",
+        "sources": {"tradelocker": {"premier": "2026-11-01", "dernier": "2026-12-01", "jours": 30,
+                                    "bougies": 100, "trous": [], "ecartees": 0}},
+        "dernier_cours": {"t": "2026-12-01T21:59:00+00:00", "c": 2650.5},
+        "texte": "30 jours",
+    })
+    _ecrire(sorties / "dernier_passage.json", {
+        "horodatage": "2026-12-02T23:00:00+00:00", "barre_version": 1,
+        "verdicts": [
+            _verdict("pause-1j", "gardee", 10), _verdict("pause-1j", "confirmee", 50),
+            _verdict("barre-1h", "jetee", -5, "perte trop forte"),
+            _verdict("barre-1h", "retenue", 7),
+        ],
+    })
+    _ecrire(racine / "labo" / "juge" / "barre.json", {"version": 1, "zones": {"recherche": ["a", "b"]}})
+    _ecrire(racine / "labo" / "moteur" / "couts.json", {
+        "spread_par_heure": {}, "glissement": 0.1, "swap_long": -0.5, "swap_court": 0.2, "source": "Kalis",
+    })
+
+
+def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
+    _depot_complet(tmp_path)
+    chemins = ecrire_tout(tmp_path, MAINTENANT)
+    assert sorted(c.stem for c in chemins) == sorted(FICHIERS)
+    for nom in FICHIERS:
+        sortie = _lire(tmp_path, nom)
+        assert sortie["horodatage"] == "2026-12-03T08:00:00+00:00"
+        assert "etape" in sortie
+    assert _lire(tmp_path, "papier")["etape"] == 2 and _lire(tmp_path, "agents")["etape"] == 4
+    assert _lire(tmp_path, "papier")["etat"] == "pas encore branché"
+
+    apercu = _lire(tmp_path, "apercu")
+    assert apercu["interrupteur"] == "éteint"
+    assert apercu["verdicts"] == {"jetee": 1, "gardee": 1, "retenue": 1, "confirmee": 1}
+    assert apercu["source_horodatage"] == "2026-12-02T22:30:00+00:00"
+    assert apercu["strategies"] == 2
+
+    cartes = _lire(tmp_path, "cartes")["cartes"]
+    assert {c["id"] for c in cartes} == {"pause", "barre"} and all(c["idee"] for c in cartes)
+
+    strat = {s["id"]: s for s in _lire(tmp_path, "strategies")["strategies"]}
+    meilleur = strat["pause"]["unites"]["1j"]
+    assert meilleur["verdict"] == "confirmee" and meilleur["score"] == 50
+    assert strat["pause"]["unites"]["1h"] is None
+    assert strat["pause"]["grille"] and strat["pause"]["description"]
+
+    banque = _lire(tmp_path, "banque")
+    assert [e["strategie_id"] for e in banque["confirmees"]] == ["pause-1j"]
+    assert banque["jetees"][0]["motif"] == "perte trop forte"
+    assert len(banque["retenues"]) == len(banque["gardees"]) == 1
+
+    couts = _lire(tmp_path, "couts")
+    assert couts["etat"] == "complet"
+    assert couts["spread_par_heure"]["origine"] == "sonde"
+    assert couts["glissement"]["origine"] == "couts.json"
+
+    machines = _lire(tmp_path, "machines")
+    assert machines["workflows"]["donnees"]["dernier_succes"] == "2026-12-02T22:30:00+00:00"
+    assert machines["workflows"]["juge"]["dernier_succes"] == "2026-12-02T23:00:00+00:00"
+    assert machines["workflows"]["sonde"]["dernier_succes"] == "2026-12-01T06:00:00+00:00"
+    assert machines["courtier"] == "TradeLocker démo, lecture seule"
+    assert machines["robot"] == "pas encore branché, étape 2"
+
+    recherche = _lire(tmp_path, "recherche")
+    assert recherche["sources"]["tradelocker"]["etat"]
+    assert recherche["comparaison"]
+
+
+def test_source_manquante_donne_pas_encore_produit(tmp_path):
+    ecrire_tout(tmp_path, MAINTENANT)
+    for nom in ("recherche", "banque", "couts"):
+        assert _lire(tmp_path, nom)["etat"] == "pas encore produit"
+    assert _lire(tmp_path, "apercu")["verdicts"] is None
+    assert _lire(tmp_path, "apercu")["donnees"]["etat"] == "pas encore produit"
+    assert _lire(tmp_path, "machines")["workflows"]["juge"]["dernier_succes"] is None
+    strat = _lire(tmp_path, "strategies")["strategies"]
+    assert all(u is None for s in strat for u in s["unites"].values())
+
+
+def test_couts_incomplets_montrent_les_valeurs_brutes(tmp_path):
+    _depot_complet(tmp_path)
+    _ecrire(tmp_path / "labo" / "moteur" / "couts.json", {
+        "spread_par_heure": {}, "glissement": None, "swap_long": None, "swap_court": None, "source": "x",
+    })
+    _ecrire(tmp_path / "labo" / "sorties" / "sonde.json", {"mesure_le": "2026-12-01T06:00:00+00:00"})
+    ecrire_tout(tmp_path, MAINTENANT)
+    couts = _lire(tmp_path, "couts")
+    assert couts["etat"] == "incomplet" and "coût inconnu" in couts["erreur"]
+    assert couts["valeurs"]["glissement"] is None
+
+
+def test_decisions_en_attente_et_prises(tmp_path):
+    dossier = tmp_path / "labo" / "decisions"
+    _ecrire(dossier / "a.json", {"id": "a", "question": "Q ?", "statut": "en_attente", "reponse": None, "date": "2026-12-02"})
+    _ecrire(dossier / "b.json", {"id": "b", "question": "R ?", "statut": "prise", "reponse": "oui", "date": "2026-12-01"})
+    ecrire_tout(tmp_path, MAINTENANT)
+    d = _lire(tmp_path, "decisions")
+    assert [x["id"] for x in d["en_attente"]] == ["a"]
+    assert [x["id"] for x in d["prises"]] == ["b"] and d["prises"][0]["reponse"] == "oui"
+    assert d["etape"] == 1

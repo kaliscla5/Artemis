@@ -44,6 +44,7 @@ jobs:
       - name: Juger
         run: |
           python -m labo.juge.passage juger
+          python -m labo.sorties.ecrire
           git add labo/sorties labo/juge/ancres.json
           if git diff --staged --quiet; then
             echo "rien de neuf"
