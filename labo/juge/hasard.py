@@ -58,6 +58,29 @@ def _meilleur_sur_serie(graine, essais_registre, bougies_par_zone, couts, barre,
     return meilleur
 
 
+def meilleurs_par_serie(
+    essais_registre: list[dict],
+    bougies_par_zone: dict,
+    couts: Couts,
+    barre: dict,
+    *,
+    racine: Path = DOSSIER_REGISTRE,
+    cal: dict | None = None,
+    processus: int | None = None,
+) -> list[float]:
+    """Meilleur score du registre sur chacune des `series_controle` séries (-inf si aucun gardé)."""
+    cal = cal if cal is not None else charger_calendrier()
+    series = int(barre["series_controle"])
+    graines = range(1, series + 1)
+    arguments = (essais_registre, bougies_par_zone, couts, barre, Path(racine), cal)
+    if processus == 1:
+        return [_meilleur_sur_serie(g, *arguments) for g in graines]
+    with ProcessPoolExecutor(
+        max_workers=processus or os.cpu_count(), mp_context=multiprocessing.get_context("spawn")
+    ) as pool:
+        return list(pool.map(_meilleur_sur_serie, graines, *(([a] * series) for a in arguments)))
+
+
 def part_de_hasard(
     score: float,
     essais_registre: list[dict],
@@ -70,15 +93,7 @@ def part_de_hasard(
     processus: int | None = None,
 ) -> tuple[int, int]:
     """(séries dont le meilleur essai du registre fait au moins `score`, nombre de séries)."""
-    cal = cal if cal is not None else charger_calendrier()
-    series = int(barre["series_controle"])
-    graines = range(1, series + 1)
-    arguments = (essais_registre, bougies_par_zone, couts, barre, Path(racine), cal)
-    if processus == 1:
-        meilleurs = [_meilleur_sur_serie(g, *arguments) for g in graines]
-    else:
-        with ProcessPoolExecutor(
-            max_workers=processus or os.cpu_count(), mp_context=multiprocessing.get_context("spawn")
-        ) as pool:
-            meilleurs = list(pool.map(_meilleur_sur_serie, graines, *(([a] * series) for a in arguments)))
-    return sum(m >= score for m in meilleurs), series
+    meilleurs = meilleurs_par_serie(
+        essais_registre, bougies_par_zone, couts, barre, racine=racine, cal=cal, processus=processus
+    )
+    return sum(m >= score for m in meilleurs), len(meilleurs)

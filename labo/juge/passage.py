@@ -1,0 +1,213 @@
+"""Passage complet du juge (spec § 5.5).
+
+`python -m labo.juge.passage enregistrer` écrit les essais au registre (le workflow les committe) ;
+`python -m labo.juge.passage juger` vérifie le registre committé et les ancres, juge chaque essai,
+mesure la part de hasard des gardés, ouvre le coffre de ceux qui la passent et écrit
+`labo/sorties/dernier_passage.json`.
+
+Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'unité de chaque essai
+(le test du hasard construit ses séries de contrôle sur ces mêmes minutes).
+"""
+
+import itertools
+import json
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from labo.donnees.calendrier import charger_calendrier
+from labo.donnees.stockage import lire
+from labo.donnees.unites import reechantillonner
+from labo.juge import ancres, coffre, registre
+from labo.juge.barre import charger_barre
+from labo.juge.hasard import meilleurs_par_serie
+from labo.juge.zones import ZONES_JUGEES, juger_essai
+from labo.moteur.couts import Couts
+from labo.strategies.catalogue import catalogue
+
+RACINE_DEPOT = Path(__file__).resolve().parents[2]
+
+
+class _Chemins:
+    def __init__(self, racine: Path):
+        self.racine = Path(racine)
+        self.barre = self.racine / "labo" / "juge" / "barre.json"
+        self.ancres = self.racine / "labo" / "juge" / "ancres.json"
+        self.couts = self.racine / "labo" / "moteur" / "couts.json"
+        self.sorties = self.racine / "labo" / "sorties"
+        self.sonde = self.sorties / "sonde.json"
+        self.registre = self.sorties / "registre"
+        self.coffre = self.registre / "coffre.json"
+        self.dernier_passage = self.sorties / "dernier_passage.json"
+        self.donnees = self.racine / "donnees"
+
+    def registre_version(self, barre: dict) -> Path:
+        return self.registre / f"v{barre['version']}.json"
+
+
+def construire_essais(barre: dict) -> list[dict]:
+    """Chaque stratégie du catalogue × chaque point de sa grille (clés triées), sur la source jugée."""
+    essais = []
+    for strategie in catalogue():
+        cles = sorted(strategie.grille)
+        for valeurs in itertools.product(*(strategie.grille[k] for k in cles)):
+            essais.append({
+                "strategie": strategie,
+                "params": dict(zip(cles, valeurs)),
+                "source": barre["source_recherche_validation"],
+            })
+    return essais
+
+
+def enregistrer_essais(racine_depot: Path = RACINE_DEPOT) -> int:
+    """Écrit les essais du passage au registre de la barre en vigueur ; rend leur nombre."""
+    chemins = _Chemins(racine_depot)
+    barre = charger_barre(chemins.barre)
+    return len(registre.enregistrer(construire_essais(barre), barre, chemins.registre_version(barre)))
+
+
+def _verifier_commit(chemins: _Chemins, chemin: Path) -> None:
+    relatif = chemin.relative_to(chemins.racine).as_posix()
+    commit = subprocess.run(
+        ["git", "-C", str(chemins.racine), "show", f"HEAD:{relatif}"], capture_output=True, check=False
+    )
+    if commit.returncode != 0 or not chemin.exists() or commit.stdout != chemin.read_bytes():
+        raise SystemExit("registre non committé")
+
+
+def _couts(chemins: _Chemins) -> Couts:
+    sonde = json.loads(chemins.sonde.read_text(encoding="utf-8")) if chemins.sonde.exists() else {}
+    try:
+        return Couts.depuis_sonde(sonde, chemins.couts)
+    except ValueError as erreur:
+        raise SystemExit(str(erreur)) from erreur
+
+
+def _bougies_zone(chemins: _Chemins, barre: dict, zone: str) -> pd.DataFrame:
+    source = barre["source_coffre"] if zone == "coffre" else barre["source_recherche_validation"]
+    debut, fin = (pd.Timestamp(d, tz="UTC") for d in barre["zones"][zone])
+    bougies = lire(chemins.donnees, source, debut, fin)
+    if bougies.empty:
+        raise SystemExit(f"zone {zone} vide")
+    return bougies
+
+
+def _seuil(x: float) -> str:
+    return f"{x:g}".replace(".", ",")
+
+
+def _pluriel(n: int, mot: str) -> str:
+    return f"{n} {mot}{'s' if n > 1 else ''}"
+
+
+def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True, processus: int | None = None) -> dict:
+    chemins = _Chemins(racine_depot)
+    barre = charger_barre(chemins.barre)
+    couts = _couts(chemins)
+    essais = construire_essais(barre)
+
+    chemin_registre = chemins.registre_version(barre)
+    if verifier_commit:
+        _verifier_commit(chemins, chemin_registre)
+    registre.verifier(essais, chemin_registre)
+    tout_le_registre = json.loads(chemin_registre.read_text(encoding="utf-8"))
+    par_identite = {e["identite"]: e for e in tout_le_registre}
+    entrees = [
+        par_identite[registre.identite(e["strategie"], e["params"], e["source"])] for e in essais
+    ]
+
+    cal = charger_calendrier()
+    minutes = {zone: _bougies_zone(chemins, barre, zone) for zone in (*ZONES_JUGEES, "coffre")}
+
+    contenu_ancres = ancres.charger(chemins.ancres)
+    if contenu_ancres["ecrites"]:
+        ancres.verifier(contenu_ancres, chemins.donnees, chemins.registre, cal)
+    else:
+        ancres.ecrire(entrees, barre, couts, chemins.donnees, chemins.registre, cal, chemins.ancres)
+
+    par_unite: dict[str, dict] = {}
+    familles = {}  # identité -> classe de la stratégie, pour une instance neuve au coffre
+    verdicts = []
+    for essai, entree in zip(essais, entrees):
+        unite = entree["unite"]
+        if unite not in par_unite:
+            par_unite[unite] = {z: reechantillonner(b, unite, cal) for z, b in minutes.items()}
+        familles[entree["identite"]] = type(essai["strategie"])
+        strategie = familles[entree["identite"]](unite)  # instance neuve par essai
+        juge = juger_essai(par_unite[unite], strategie, essai["params"], couts, barre)
+        verdicts.append({
+            "identite": entree["identite"],
+            "strategie": entree["strategie_id"],
+            "unite": unite,
+            "params": essai["params"],
+            "verdict": "gardee" if juge["garde"] else "jetee",
+            "motif": juge["motif"],
+            "score": juge["score"],
+            "recherche": juge["recherche"],
+            "validation": juge["validation"],
+            "part_de_hasard": None,
+            "coffre": None,
+        })
+
+    gardes = [v for v in verdicts if v["verdict"] == "gardee"]
+    if gardes:
+        meilleurs = meilleurs_par_serie(
+            tout_le_registre, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
+            racine=chemins.registre, cal=cal, processus=processus,
+        )
+        for v in sorted(gardes, key=lambda v: v["score"], reverse=True):
+            a, b = sum(m >= v["score"] for m in meilleurs), len(meilleurs)
+            v["part_de_hasard"] = f"{a}/{b}"
+            if a / b > barre["hasard_max"]:
+                v["motif"] = f"part de hasard {a}/{b} > {_seuil(barre['hasard_max'])}"
+                continue
+            v["verdict"] = "retenue"
+            resultat = coffre.ouvrir(
+                v["identite"], par_unite[v["unite"]]["coffre"], familles[v["identite"]](v["unite"]),
+                v["params"], couts, barre, chemin=chemins.coffre,
+            )
+            if resultat is None:
+                v["motif"] = coffre.MOTIF_DEJA_OUVERT
+                continue
+            v["coffre"] = resultat
+            v["motif"] = resultat["motif"]
+            if resultat["passe"]:
+                v["verdict"] = "confirmee"
+
+    compte = {k: sum(v["verdict"] == k for v in verdicts) for k in ("jetee", "gardee", "retenue", "confirmee")}
+    sortie = {
+        "horodatage": datetime.now(UTC).isoformat(timespec="seconds"),
+        "barre_version": barre["version"],
+        "essais": len(verdicts),
+        "gardes": compte["gardee"],
+        "retenus": compte["retenue"],
+        "confirmes": compte["confirmee"],
+        "jetes": compte["jetee"],
+        "verdicts": verdicts,
+        "texte": (
+            f"{_pluriel(len(verdicts), 'essai')} sur la barre v{barre['version']} : "
+            f"{_pluriel(compte['confirmee'], 'confirmée')}, {_pluriel(compte['retenue'], 'retenue')}, "
+            f"{_pluriel(compte['gardee'], 'gardée')}, {_pluriel(compte['jetee'], 'jetée')}."
+        ),
+    }
+    registre._ecrire_atomique(
+        chemins.dernier_passage, json.dumps(sortie, ensure_ascii=False, indent=2) + "\n"
+    )
+    return sortie
+
+
+def main(argv: list[str] | None = None) -> None:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv == ["enregistrer"]:
+        print(f"essais enregistrés : {enregistrer_essais()}")
+    elif argv == ["juger"]:
+        print(executer()["texte"])
+    else:
+        raise SystemExit("usage : python -m labo.juge.passage enregistrer|juger")
+
+
+if __name__ == "__main__":
+    main()
