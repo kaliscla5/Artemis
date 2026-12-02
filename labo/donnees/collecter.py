@@ -1,0 +1,115 @@
+"""Collecte quotidienne : lit les jours UTC clos, contrôle, écrit. Jamais d'ordre, jamais de réécriture."""
+
+import json
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+
+from labo.donnees.calendrier import charger_calendrier, minutes_ouvertes
+from labo.donnees.integrite import controler
+from labo.donnees.stockage import ecrire_jour, jours_stockes, lire
+
+RACINE_DEPOT = Path(__file__).resolve().parents[2]
+SORTIE = RACINE_DEPOT / "labo" / "sorties" / "donnees.json"
+NOM_SOURCE = "tradelocker"
+JOURS_DEPART = 30
+
+
+def _debut_jour(jour: date) -> pd.Timestamp:
+    return pd.Timestamp(jour, tz="UTC")
+
+
+def collecter(source, racine: Path, nom_source: str, maintenant: datetime, cal: dict, depuis: date) -> dict:
+    """Collecte chaque jour UTC entièrement clos, non encore stocké, depuis `depuis`.
+
+    Tout est lu et contrôlé avant la moindre écriture : si la source échoue, rien n'est écrit.
+    Un jour sans aucune bougie est signalé (trou) mais pas écrit, pour qu'une collecte
+    ultérieure puisse le remplir. Un jour sans minute ouverte (samedi) est ignoré.
+    Rapport : {"jours": [{"jour", "bougies", "trous", "ecartees", "ecrit"}]}.
+    """
+    maint = pd.Timestamp(maintenant)
+    maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
+    deja = set(jours_stockes(racine, nom_source))
+    a_ecrire = []
+    jour = depuis
+    while _debut_jour(jour) + pd.Timedelta(days=1) <= maint:
+        debut, fin = _debut_jour(jour), _debut_jour(jour) + pd.Timedelta(days=1)
+        if jour not in deja and len(minutes_ouvertes(debut, fin, cal)):
+            bougies = source.bougies(debut, fin)
+            retenues, rapport = controler(bougies, maint, cal, debut=debut)
+            a_ecrire.append((jour, retenues, rapport))
+        jour += timedelta(days=1)
+
+    jours = []
+    for jour, retenues, rapport in a_ecrire:
+        ecrit = bool(len(retenues)) and ecrire_jour(racine, nom_source, jour, retenues)
+        jours.append(
+            {
+                "jour": jour.isoformat(),
+                "bougies": int(len(retenues)),
+                "trous": rapport["trous"],
+                "ecartees": rapport["ecartees"],
+                "ecrit": ecrit,
+            }
+        )
+    return {"jours": jours}
+
+
+def resumer(racine: Path, nom_source: str, rapport: dict, precedent: dict | None, maintenant: datetime) -> dict:
+    """Contenu de donnees.json : agrégat sur tous les jours stockés, trous et écartées cumulés."""
+    stockes = jours_stockes(racine, nom_source)
+    ancien = ((precedent or {}).get("sources") or {}).get(nom_source, {})
+    trous = list(ancien.get("trous", []))
+    for j in rapport["jours"]:
+        trous += [t for t in j["trous"] if t not in trous]
+    ecartees = int(ancien.get("ecartees", 0)) + sum(len(j["ecartees"]) for j in rapport["jours"])
+
+    bougies = 0
+    dernier = None
+    if stockes:
+        tout = lire(racine, nom_source, _debut_jour(stockes[0]), _debut_jour(stockes[-1]) + pd.Timedelta(days=1))
+        bougies = int(len(tout))
+        if bougies:
+            derniere = tout.iloc[-1]
+            dernier = {"t": derniere["t"].isoformat(), "c": float(derniere["c"])}
+    source = {
+        "premier": stockes[0].isoformat() if stockes else None,
+        "dernier": stockes[-1].isoformat() if stockes else None,
+        "jours": len(stockes),
+        "bougies": bougies,
+        "trous": trous,
+        "ecartees": ecartees,
+    }
+    if stockes:
+        texte = f"{len(stockes)} jours de bougies minute, du {source['premier']} au {source['dernier']} ; {len(trous)} trous signalés."
+    else:
+        texte = "Aucune bougie stockée pour l'instant."
+    maint = pd.Timestamp(maintenant)
+    maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
+    return {
+        "horodatage": maint.isoformat(),
+        "sources": {nom_source: source},
+        "dernier_cours": dernier,
+        "texte": texte,
+    }
+
+
+def principal() -> None:
+    from labo.donnees.tradelocker_source import SourceTradeLocker, client_depuis_environnement
+
+    racine = RACINE_DEPOT / "donnees"
+    maintenant = datetime.now(timezone.utc)
+    stockes = jours_stockes(racine, NOM_SOURCE)
+    depuis = stockes[-1] + timedelta(days=1) if stockes else (maintenant - timedelta(days=JOURS_DEPART)).date()
+    source = SourceTradeLocker(client_depuis_environnement())
+    rapport = collecter(source, racine, NOM_SOURCE, maintenant, charger_calendrier(), depuis)
+    precedent = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else None
+    resume = resumer(racine, NOM_SOURCE, rapport, precedent, maintenant)
+    SORTIE.parent.mkdir(parents=True, exist_ok=True)
+    SORTIE.write_text(json.dumps(resume, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(resume["texte"])
+
+
+if __name__ == "__main__":
+    principal()

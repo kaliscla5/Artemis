@@ -1,0 +1,80 @@
+import json
+from datetime import date, datetime, timezone
+
+import pytest
+
+from labo.donnees.calendrier import charger_calendrier
+from labo.donnees.collecter import collecter, resumer
+from labo.donnees.stockage import jours_stockes, lire
+from labo.donnees.tradelocker_source import SourceTradeLocker
+from tests.donnees.faux_client import FauxClient
+
+UTC = timezone.utc
+CAL = charger_calendrier()
+
+
+def _fichiers(racine):
+    return sorted((str(f.relative_to(racine)), f.read_bytes()) for f in racine.rglob("*") if f.is_file())
+
+
+def test_jour_non_clos_pas_ecrit(tmp_path):
+    source = SourceTradeLocker(FauxClient())
+    # Mercredi 8 janvier 2025 à midi : le 8 n'est pas clos, le 7 l'est.
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 8, 12, 0, tzinfo=UTC), CAL, date(2025, 1, 7))
+    assert jours_stockes(tmp_path, "tl") == [date(2025, 1, 7)]
+    assert [j["jour"] for j in rapport["jours"]] == ["2025-01-07"]
+    assert rapport["jours"][0]["bougies"] > 1000
+
+
+def test_relance_ne_duplique_rien(tmp_path):
+    source = SourceTradeLocker(FauxClient())
+    maintenant = datetime(2025, 1, 9, 1, 0, tzinfo=UTC)
+    premier = collecter(source, tmp_path, "tl", maintenant, CAL, date(2025, 1, 6))
+    avant = _fichiers(tmp_path)
+    second = collecter(source, tmp_path, "tl", maintenant, CAL, date(2025, 1, 6))
+    assert _fichiers(tmp_path) == avant
+    assert len(premier["jours"]) == 3 and second["jours"] == []
+    total = len(lire(tmp_path, "tl", datetime(2025, 1, 6, tzinfo=UTC), maintenant))
+    assert total == sum(j["bougies"] for j in premier["jours"])
+
+
+def test_echec_source_ne_modifie_rien(tmp_path):
+    client = FauxClient()
+    source = SourceTradeLocker(client)
+    appels = []
+    vrai = client.get_price_history
+
+    def capricieux(*a, **k):
+        appels.append(1)
+        if len(appels) > 3:  # le premier jour passe, le second échoue
+            raise RuntimeError("réseau coupé")
+        return vrai(*a, **k)
+
+    client.get_price_history = capricieux
+    with pytest.raises(RuntimeError):
+        collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 6))
+    assert _fichiers(tmp_path) == []
+
+
+def test_samedi_ignore_et_jour_vide_signale_sans_ecrire(tmp_path):
+    source = SourceTradeLocker(FauxClient(premiere_bougie="2025-01-07"))
+    # Vendredi 3 au lundi 6 : le vendredi est vide à la source, le samedi est fermé.
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 5, 12, 0, tzinfo=UTC), CAL, date(2025, 1, 3))
+    assert jours_stockes(tmp_path, "tl") == []
+    assert [(j["jour"], j["bougies"], j["ecrit"]) for j in rapport["jours"]] == [("2025-01-03", 0, False)]
+    assert rapport["jours"][0]["trous"][0]["minutes"] > 0
+
+
+def test_resume_cumule(tmp_path):
+    source = SourceTradeLocker(FauxClient())
+    maintenant = datetime(2025, 1, 8, 1, 0, tzinfo=UTC)
+    rapport = collecter(source, tmp_path, "tl", maintenant, CAL, date(2025, 1, 6))
+    precedent = {"sources": {"tl": {"trous": [{"debut": "x", "fin": "y", "minutes": 2}], "ecartees": 4}}}
+    res = resumer(tmp_path, "tl", rapport, precedent, maintenant)
+    s = res["sources"]["tl"]
+    assert (s["premier"], s["dernier"], s["jours"]) == ("2025-01-06", "2025-01-07", 2)
+    assert s["bougies"] == len(lire(tmp_path, "tl", datetime(2025, 1, 6, tzinfo=UTC), maintenant))
+    assert s["trous"][0] == {"debut": "x", "fin": "y", "minutes": 2} and s["ecartees"] == 4
+    assert res["dernier_cours"]["t"].startswith("2025-01-07T23:59")
+    assert isinstance(res["texte"], str) and res["horodatage"]
+    json.dumps(res)
