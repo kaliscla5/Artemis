@@ -1,10 +1,14 @@
 {
   "version": 1,
   "ecrite_le": "2026-12-02",
-  "motif": "Barre initiale, copiée de la spec ; zones à fixer après la sonde.",
+  "motif": "Zones des 26 jours collectés, jours entiers : 16 recherche, 5 validation, 5 coffre, le plus proche de 60/20/20.",
   "source_recherche_validation": "tradelocker",
   "source_coffre": "tradelocker",
-  "zones": null,
+  "zones": {
+    "recherche": ["2026-11-02", "2026-11-20"],
+    "validation": ["2026-11-20", "2026-11-26"],
+    "coffre": ["2026-11-26", "2026-12-02"]
+  },
   "compte": 10000,
   "risque": 0.01,
   "perte_max_pct": 10,
