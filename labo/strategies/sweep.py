@@ -15,6 +15,8 @@ précèdent la bougie d'impulsion, plafonné à `objectif_r_max` fois la distanc
 clôture–stop. Breakeven demandé au moteur dès `breakeven_r` fois ce risque.
 
 État tenu sur l'instance. Un appel qui ne prolonge pas la série déjà vue recommence.
+Les H4 et OB sont mis en cache et avancés barre par barre (le moteur envoie le préfixe
+croissant) pour éviter de réagréger toute l'histoire à chaque décision.
 """
 
 import math
@@ -137,6 +139,10 @@ def _obs(h4: pd.DataFrame, impulsion: float, corps_ref: int, haut_ref: int) -> l
     return valides
 
 
+def _ligne_h4(debut: pd.Timestamp, o: float, h: float, l: float, c: float, bid_c: float, ask_c: float) -> dict:
+    return {"t": debut, "o": o, "h": h, "l": l, "c": c, "bid_c": bid_c, "ask_c": ask_c}
+
+
 class Sweep(Strategie):
     description = (
         "Balayage d'un order block H4 : mèche hors zone puis clôture dedans, "
@@ -163,6 +169,81 @@ class Sweep(Strategie):
         self.id = f"sweep-{unite}"
         self._precedent: pd.Timestamp | None = None
         self._pris: set[tuple] = set()
+        self._n = 0
+        self._h4_lignes: list[dict] = []
+        self._cur: dict | None = None
+        self._obs_cache: list[dict] | None = None
+        self._obs_cle: tuple | None = None
+
+    def _vider_cache(self) -> None:
+        self._n = 0
+        self._h4_lignes = []
+        self._cur = None
+        self._obs_cache = None
+        self._obs_cle = None
+
+    def _h4_df(self) -> pd.DataFrame:
+        if not self._h4_lignes:
+            return pd.DataFrame(columns=COLONNES)
+        return pd.DataFrame(self._h4_lignes, columns=COLONNES)
+
+    def _pousser_h4(self, ligne: dict) -> None:
+        self._h4_lignes.append(ligne)
+        self._obs_cache = None
+
+    def _repartir(self, bougies: pd.DataFrame) -> None:
+        """Recalcule le cache depuis zéro (reprise hors séquence)."""
+        pas = PAS[self.unite]
+        h4 = _h4(bougies, self.unite)
+        self._h4_lignes = h4.to_dict(orient="records") if not h4.empty else []
+        self._n = len(bougies)
+        self._obs_cache = None
+        self._obs_cle = None
+        instant = pd.Timestamp(bougies["t"].iloc[-1]).tz_convert("UTC")
+        debut = instant.floor("4h")
+        if debut + H4 <= instant + pas:
+            self._cur = None
+            return
+        t = pd.to_datetime(bougies["t"], utc=True)
+        part = bougies.loc[t.dt.floor("4h") == debut]
+        self._cur = _ligne_h4(
+            debut,
+            float(part["o"].iloc[0]),
+            float(part["h"].max()),
+            float(part["l"].min()),
+            float(part["c"].iloc[-1]),
+            float(part["bid_c"].iloc[-1]) if "bid_c" in part.columns else float("nan"),
+            float(part["ask_c"].iloc[-1]) if "ask_c" in part.columns else float("nan"),
+        )
+
+    def _avancer_une(self, derniere) -> None:
+        """Intègre la dernière bougie dans le cache H4 (série prolongée d'une barre)."""
+        pas = PAS[self.unite]
+        instant = pd.Timestamp(derniere["t"]).tz_convert("UTC")
+        debut = instant.floor("4h")
+        o, h, l, c = (float(derniere[k]) for k in ("o", "h", "l", "c"))
+        bid = float(derniere["bid_c"]) if "bid_c" in derniere.index and pd.notna(derniere["bid_c"]) else float("nan")
+        ask = float(derniere["ask_c"]) if "ask_c" in derniere.index and pd.notna(derniere["ask_c"]) else float("nan")
+        if self._cur is None or self._cur["t"] != debut:
+            self._cur = _ligne_h4(debut, o, h, l, c, bid, ask)
+        else:
+            self._cur["h"] = max(self._cur["h"], h)
+            self._cur["l"] = min(self._cur["l"], l)
+            self._cur["c"] = c
+            self._cur["bid_c"] = bid
+            self._cur["ask_c"] = ask
+        if debut + H4 <= instant + pas:
+            self._pousser_h4(self._cur)
+            self._cur = None
+        self._n += 1
+
+    def _obs_courants(self, impulsion: float, corps_ref: int, haut_ref: int) -> list[dict]:
+        cle = (len(self._h4_lignes), impulsion, corps_ref, haut_ref)
+        if self._obs_cache is not None and self._obs_cle == cle:
+            return self._obs_cache
+        self._obs_cache = _obs(self._h4_df(), impulsion, corps_ref, haut_ref)
+        self._obs_cle = cle
+        return self._obs_cache
 
     def decider(self, bougies: pd.DataFrame, params: dict, en_position: int):
         impulsion, corps_ref, objectif_r_max, breakeven_r, haut_ref = _params(params)
@@ -177,17 +258,32 @@ class Sweep(Strategie):
         if instant.tzinfo is None:
             raise ValueError(f"bougie sans fuseau : {derniere['t']}")
         instant = instant.tz_convert("UTC")
-        # Reprise depuis zéro si la série ne prolonge pas l'appel précédent.
+
+        continue_serie = False
         if self._precedent is not None and len(bougies) >= 2:
             avant = pd.Timestamp(bougies["t"].iloc[-2]).tz_convert("UTC")
             if avant != self._precedent:
                 self._pris = set()
+                self._vider_cache()
+            elif len(bougies) == self._n + 1:
+                continue_serie = True
+            else:
+                self._vider_cache()
         elif self._precedent is not None and len(bougies) < 2:
             self._pris = set()
-        self._precedent = instant
+            self._vider_cache()
+        elif self._n == 0:
+            pass
+        elif len(bougies) != self._n + 1:
+            self._vider_cache()
 
-        h4 = _h4(bougies, self.unite)
-        obs = _obs(h4, impulsion, corps_ref, haut_ref)
+        if continue_serie:
+            self._avancer_une(derniere)
+        elif self._n != len(bougies):
+            self._repartir(bougies)
+
+        self._precedent = instant
+        obs = self._obs_courants(impulsion, corps_ref, haut_ref)
         if not obs:
             return None
         o, h, l, c = (float(derniere[k]) for k in ("o", "h", "l", "c"))
@@ -225,5 +321,3 @@ class Sweep(Strategie):
             self._pris.add(cle)
             return Entree(-1, stop, cible, breakeven_r)
         return None
-
-# Relance du juge après annulation du run #8.

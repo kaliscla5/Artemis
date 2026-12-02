@@ -115,6 +115,41 @@ def test_parametre_manquant_arrete():
         Sweep("1h").decider(_df(_plat(40)), {"impulsion": 1.5}, 0)
 
 
+def test_cache_incremental_meme_decision_que_recalcul():
+    """Le cache barre-à-barre doit coller au recalcul complet à chaque préfixe."""
+    rows = _plat(12, 2000, 1.0)
+    rows += [
+        (2000, 2001, 1988, 1989),
+        (1989, 1990, 1987, 1988),
+        (1988, 1989, 1986, 1987),
+        (1987, 1988, 1985, 1986),
+    ]
+    rows += [
+        (1986, 2010, 1985, 2008),
+        (2008, 2012, 2007, 2011),
+        (2011, 2013, 2010, 2012),
+        (2012, 2014, 2011, 2013),
+    ]
+    rows += [
+        (2013, 2014, 2000, 2005),
+        (2005, 2006, 1980, 1990),
+        (1990, 1992, 1988, 1991),
+    ]
+    df = _df(rows)
+    rapide = Sweep("1h")
+    for i in range(len(df)):
+        prefixe = df.iloc[: i + 1]
+        got = rapide.decider(prefixe, PARAMS, 0)
+        froid = Sweep("1h").decider(prefixe, PARAMS, 0)
+        if got is None and froid is None:
+            continue
+        assert isinstance(got, Entree) and isinstance(froid, Entree)
+        assert got.sens == froid.sens
+        assert got.stop == froid.stop
+        assert got.objectif == froid.objectif
+        assert got.breakeven_a_r == froid.breakeven_a_r
+
+
 def test_breakeven_moteur_sur_sweep():
     """Le stop remonte au prix d'entrée après +1R, puis sort sur ce niveau."""
     # Script plus simple via Entree.breakeven_a_r directement dans test_execution ;
