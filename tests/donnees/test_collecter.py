@@ -4,7 +4,7 @@ from datetime import date, datetime, timezone
 import pytest
 
 from labo.donnees.calendrier import charger_calendrier
-from labo.donnees.collecter import collecter, resumer
+from labo.donnees.collecter import choisir_depuis, collecter, resumer
 from labo.donnees.stockage import jours_stockes, lire
 from labo.donnees.tradelocker_source import SourceTradeLocker
 from tests.donnees.faux_client import FauxClient
@@ -53,7 +53,15 @@ def test_echec_source_ne_modifie_rien(tmp_path):
     client.get_price_history = capricieux
     with pytest.raises(RuntimeError):
         collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 6))
-    assert _fichiers(tmp_path) == []
+    assert jours_stockes(tmp_path, "tl") == [date(2025, 1, 6)]
+
+
+def test_depuis_remonte_au_plancher_de_la_sonde():
+    maintenant = datetime(2026, 12, 2, 12, tzinfo=UTC)
+    stockes = [date(2026, 11, 2), date(2026, 12, 1)]
+    assert choisir_depuis(stockes, maintenant, date(2023, 3, 2)) == date(2023, 3, 2)
+    assert choisir_depuis(stockes, maintenant, None) == date(2026, 12, 2)
+    assert choisir_depuis([], maintenant, None) == date(2026, 11, 2)
 
 
 def test_samedi_ignore_et_jour_vide_signale_sans_ecrire(tmp_path):

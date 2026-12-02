@@ -23,37 +23,43 @@ def _debut_jour(jour: date) -> pd.Timestamp:
 def collecter(source, racine: Path, nom_source: str, maintenant: datetime, cal: dict, depuis: date) -> dict:
     """Collecte chaque jour UTC entièrement clos, non encore stocké, depuis `depuis`.
 
-    Tout est lu et contrôlé avant la moindre écriture : si la source échoue, rien n'est écrit.
-    Un jour sans aucune bougie est signalé (trou) mais pas écrit, pour qu'une collecte
-    ultérieure puisse le remplir. Un jour sans minute ouverte (samedi) est ignoré.
+    Chaque jour est écrit dès qu'il est lu et contrôlé. Si la source échoue, ce jour
+    n'est pas écrit ; les jours déjà écrits restent. Un jour sans bougie est signalé
+    mais pas écrit, pour qu'une collecte ultérieure puisse le remplir.
+    Un jour sans minute ouverte (samedi) est ignoré.
     Rapport : {"jours": [{"jour", "bougies", "trous", "ecartees", "ecrit"}]}.
     """
     maint = pd.Timestamp(maintenant)
     maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
     deja = set(jours_stockes(racine, nom_source))
-    a_ecrire = []
+    jours = []
     jour = depuis
     while _debut_jour(jour) + pd.Timedelta(days=1) <= maint:
         debut, fin = _debut_jour(jour), _debut_jour(jour) + pd.Timedelta(days=1)
         if jour not in deja and len(minutes_ouvertes(debut, fin, cal)):
             bougies = source.bougies(debut, fin)
             retenues, rapport = controler(bougies, min(maint, fin), cal, debut=debut)
-            a_ecrire.append((jour, retenues, rapport))
+            ecrit = bool(len(retenues)) and ecrire_jour(racine, nom_source, jour, retenues)
+            jours.append(
+                {
+                    "jour": jour.isoformat(),
+                    "bougies": int(len(retenues)),
+                    "trous": rapport["trous"],
+                    "ecartees": rapport["ecartees"],
+                    "ecrit": ecrit,
+                }
+            )
         jour += timedelta(days=1)
-
-    jours = []
-    for jour, retenues, rapport in a_ecrire:
-        ecrit = bool(len(retenues)) and ecrire_jour(racine, nom_source, jour, retenues)
-        jours.append(
-            {
-                "jour": jour.isoformat(),
-                "bougies": int(len(retenues)),
-                "trous": rapport["trous"],
-                "ecartees": rapport["ecartees"],
-                "ecrit": ecrit,
-            }
-        )
     return {"jours": jours}
+
+
+def choisir_depuis(stockes: list[date], maintenant: datetime, plancher: date | None) -> date:
+    """Premier jour à demander. Le plancher de la sonde remplit le passé manquant."""
+    if plancher is not None and (not stockes or plancher < stockes[0]):
+        return plancher
+    if stockes:
+        return stockes[-1] + timedelta(days=1)
+    return (pd.Timestamp(maintenant).tz_convert("UTC") - pd.Timedelta(days=JOURS_DEPART)).date()
 
 
 def resumer(racine: Path, nom_source: str, rapport: dict, precedent: dict | None, maintenant: datetime) -> dict:
@@ -95,13 +101,23 @@ def resumer(racine: Path, nom_source: str, rapport: dict, precedent: dict | None
     }
 
 
+def _plancher_sonde(chemin: Path) -> date | None:
+    """Jour UTC de la plus ancienne bougie minute mesurée, s'il est écrit."""
+    if not chemin.exists():
+        return None
+    plus = (json.loads(chemin.read_text(encoding="utf-8")).get("plus_ancienne") or {}).get("1m")
+    if not plus:
+        return None
+    return pd.Timestamp(plus).tz_convert("UTC").date()
+
+
 def principal() -> None:
     from labo.donnees.tradelocker_source import SourceTradeLocker, client_depuis_environnement
 
     racine = RACINE_DEPOT / "donnees"
     maintenant = datetime.now(timezone.utc)
     stockes = jours_stockes(racine, NOM_SOURCE)
-    depuis = stockes[-1] + timedelta(days=1) if stockes else (maintenant - timedelta(days=JOURS_DEPART)).date()
+    depuis = choisir_depuis(stockes, maintenant, _plancher_sonde(RACINE_DEPOT / "labo" / "sorties" / "sonde.json"))
     source = SourceTradeLocker(client_depuis_environnement())
     rapport = collecter(source, racine, NOM_SOURCE, maintenant, charger_calendrier(), depuis)
     precedent = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else None
