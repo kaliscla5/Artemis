@@ -1,0 +1,17 @@
+{
+  "horodatage": "2026-12-02T11:08:17.473180+00:00",
+  "etape": 1,
+  "workflows": {
+    "donnees": {
+      "dernier_succes": null
+    },
+    "juge": {
+      "dernier_succes": null
+    },
+    "sonde": {
+      "dernier_succes": null
+    }
+  },
+  "courtier": "TradeLocker démo, lecture seule",
+  "robot": "pas encore branché, étape 2"
+}

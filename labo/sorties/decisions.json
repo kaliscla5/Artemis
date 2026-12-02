@@ -1,0 +1,14 @@
+{
+  "horodatage": "2026-12-02T11:08:17.473180+00:00",
+  "etape": 1,
+  "en_attente": [
+    {
+      "id": "suivi-papier",
+      "question": "Quelle stratégie confirmée suivre en papier à l'étape 3 ?",
+      "statut": "en_attente",
+      "reponse": null,
+      "date": "2026-12-02"
+    }
+  ],
+  "prises": []
+}
