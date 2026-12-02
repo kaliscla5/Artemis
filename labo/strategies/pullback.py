@@ -9,6 +9,10 @@ tendance. Stop = swing (5 bougies) ± 0,5 × ATR(14) ; si la distance au stop d�
 2 × ATR, pas de trade. Objectif = 2R. Pas de stop mobile, pas de seconde sortie.
 
 Grille d'un seul point, écrite avant le juge. Pas de calendrier d'annonces.
+
+Les heures et les EMA 1h sont avancées barre à barre (cache), comme sweep — le moteur
+envoie le préfixe croissant ; on ne réagrège pas toute l'histoire à chaque décision.
+# déclenche le juge (concurrency cancel-in-progress)
 """
 
 import math
@@ -75,7 +79,7 @@ def _dans_fenetre(instant: pd.Timestamp) -> bool:
 
 
 def _h1(bougies: pd.DataFrame) -> pd.DataFrame:
-    """Agrège les 15 minutes en heures finies."""
+    """Agrège les 15 minutes en heures finies (tests / reprise hors séquence)."""
     if bougies.empty:
         return bougies.iloc[0:0].copy()
     t = pd.to_datetime(bougies["t"], utc=True)
@@ -130,13 +134,17 @@ class Pullback(Strategie):
         self._ema21: float | None = None
         self._trs: list[float] = []
         self._prev_c: float | None = None
-        self._h1_n = 0
         self._ema50: float | None = None
         self._ema200: float | None = None
         self._h1_c: float | None = None
+        self._h1_n = 0
+        self._cur_h1: dict | None = None
+        self._lows: list[float] = []
+        self._highs: list[float] = []
         self._jour_pris = None
+        self._span: tuple[int, int] | None = None
 
-    def _avancer_15m(self, o: float, h: float, l: float, c: float, ema_pullback: int, atr_n: int) -> float | None:
+    def _maj_15m(self, o: float, h: float, l: float, c: float, ema_pullback: int, atr_n: int, swing: int) -> float | None:
         self._ema21 = _accumuler(self._ema21, c, ema_pullback)
         tr = h - l
         if self._prev_c is not None:
@@ -145,27 +153,49 @@ class Pullback(Strategie):
         self._trs.append(float(tr))
         if len(self._trs) > atr_n:
             self._trs = self._trs[-atr_n:]
+        self._lows.append(l)
+        self._highs.append(h)
+        if len(self._lows) > swing:
+            self._lows = self._lows[-swing:]
+            self._highs = self._highs[-swing:]
         if len(self._trs) < atr_n:
             return None
         return sum(self._trs) / atr_n
 
-    def _rejouer_h1(self, bougies: pd.DataFrame, ema_lente: int, ema_rapide: int) -> None:
-        h1 = _h1(bougies)
-        if len(h1) == self._h1_n:
-            return
-        # La série a changé de longueur d'heures : on recalcule depuis le début
-        # seulement si on a sauté des heures (reprise / non préfixe).
-        if len(h1) < self._h1_n:
-            self._ema50 = None
-            self._ema200 = None
-            self._h1_n = 0
-            self._h1_c = None
-        for i in range(self._h1_n, len(h1)):
-            c = float(h1["c"].iloc[i])
-            self._ema50 = _accumuler(self._ema50, c, ema_rapide)
-            self._ema200 = _accumuler(self._ema200, c, ema_lente)
-            self._h1_c = c
-        self._h1_n = len(h1)
+    def _fermer_heure(self, cur: dict, ema_lente: int, ema_rapide: int) -> None:
+        c = float(cur["c"])
+        self._ema50 = _accumuler(self._ema50, c, ema_rapide)
+        self._ema200 = _accumuler(self._ema200, c, ema_lente)
+        self._h1_c = c
+        self._h1_n += 1
+
+    def _pousser_h1(self, instant: pd.Timestamp, o: float, h: float, l: float, c: float,
+                    ema_lente: int, ema_rapide: int) -> None:
+        debut = instant.floor("1h")
+        if self._cur_h1 is None or self._cur_h1["t"] != debut:
+            self._cur_h1 = {"t": debut, "o": o, "h": h, "l": l, "c": c}
+        else:
+            self._cur_h1["h"] = max(self._cur_h1["h"], h)
+            self._cur_h1["l"] = min(self._cur_h1["l"], l)
+            self._cur_h1["c"] = c
+        if debut + HEURE <= instant + PAS:
+            self._fermer_heure(self._cur_h1, ema_lente, ema_rapide)
+            self._cur_h1 = None
+
+    def _repartir(self, bougies: pd.DataFrame, ema_lente: int, ema_rapide: int,
+                  ema_pullback: int, atr_n: int, swing: int) -> float | None:
+        """Recalcule le cache depuis zéro (reprise hors séquence) — une seule passe."""
+        self._raz()
+        atr = None
+        for i in range(len(bougies)):
+            row = bougies.iloc[i]
+            instant = _instant(row["t"])
+            o, h, l, c = float(row["o"]), float(row["h"]), float(row["l"]), float(row["c"])
+            atr = self._maj_15m(o, h, l, c, ema_pullback, atr_n, swing)
+            self._pousser_h1(instant, o, h, l, c, ema_lente, ema_rapide)
+            self._n += 1
+            self._precedent = instant
+        return atr
 
     def _tendance(self) -> int:
         if None in (self._ema50, self._ema200, self._h1_c):
@@ -186,33 +216,36 @@ class Pullback(Strategie):
         if bougies.empty:
             return None
 
-        t = _instant(bougies["t"].iloc[-1])
-        if self._precedent is not None:
-            attendu = self._precedent + PAS
-            if t != attendu:
-                # Série non prolongée : tout recommencer.
-                self._raz()
-        # Avancer barre par barre uniquement sur le préfixe croissant du moteur.
-        if self._n == 0 or t == (self._precedent + PAS if self._precedent is not None else t):
-            if self._n == 0 and len(bougies) > 1:
-                # Premier appel avec déjà une histoire : rejouer le préfixe.
-                self._raz()
-                for i in range(len(bougies) - 1):
-                    row = bougies.iloc[i]
-                    self._avancer_15m(
-                        float(row["o"]), float(row["h"]), float(row["l"]), float(row["c"]),
-                        ema_pullback, atr_n,
-                    )
-                    self._n += 1
-                    self._precedent = _instant(row["t"])
-                self._rejouer_h1(bougies.iloc[:-1], ema_lente, ema_rapide)
+        spans = (ema_lente, ema_rapide)
+        if self._span is not None and self._span != spans:
+            self._raz()
+        self._span = spans
 
-        row = bougies.iloc[-1]
-        o, h, l, c = float(row["o"]), float(row["h"]), float(row["l"]), float(row["c"])
-        atr = self._avancer_15m(o, h, l, c, ema_pullback, atr_n)
-        self._n += 1
-        self._precedent = t
-        self._rejouer_h1(bougies, ema_lente, ema_rapide)
+        derniere = bougies.iloc[-1]
+        t = _instant(derniere["t"])
+        o, h, l, c = (float(derniere[k]) for k in ("o", "h", "l", "c"))
+
+        continue_serie = False
+        if self._precedent is not None and len(bougies) >= 2:
+            avant = _instant(bougies["t"].iloc[-2])
+            if avant != self._precedent:
+                self._raz()
+            elif len(bougies) == self._n + 1:
+                continue_serie = True
+            else:
+                self._raz()
+        elif self._n != 0 and len(bougies) != self._n + 1:
+            self._raz()
+
+        if continue_serie:
+            atr = self._maj_15m(o, h, l, c, ema_pullback, atr_n, swing)
+            self._pousser_h1(t, o, h, l, c, ema_lente, ema_rapide)
+            self._n += 1
+            self._precedent = t
+        elif self._n != len(bougies):
+            atr = self._repartir(bougies, ema_lente, ema_rapide, ema_pullback, atr_n, swing)
+        else:
+            atr = sum(self._trs) / atr_n if len(self._trs) >= atr_n else None
 
         if en_position != 0:
             return None  # stop / objectif gérés par le moteur ; pas de 2ᵉ sortie
@@ -236,13 +269,10 @@ class Pullback(Strategie):
             if not (h >= ema21 and c < ema21):
                 return None
 
-        fenetre = bougies.iloc[-min(swing, len(bougies)) :]
         if tendance == 1:
-            swing_prix = float(fenetre["l"].min())
-            stop = swing_prix - buffer_atr * atr
+            stop = min(self._lows) - buffer_atr * atr
         else:
-            swing_prix = float(fenetre["h"].max())
-            stop = swing_prix + buffer_atr * atr
+            stop = max(self._highs) + buffer_atr * atr
 
         distance = abs(c - stop)
         if distance <= 0 or not math.isfinite(distance):
