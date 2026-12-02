@@ -1,0 +1,23 @@
+{
+  "etat": "en_marche",
+  "mode": "demo",
+  "ordre_reel": false,
+  "live": false,
+  "interrupteur": false,
+  "strategie_id": "pausegain-1j",
+  "params": {
+    "pause": 3,
+    "amplitude": 1.6,
+    "tenue": 5
+  },
+  "dernier_prix_labo": 3595.13,
+  "stop": 3559.1787,
+  "onces": 2.7815,
+  "ordre": {
+    "statut": "refusé",
+    "motif": "interrupteur éteint : aucun ordre envoyé"
+  },
+  "garde_fou": "ok",
+  "horodatage": "2026-12-02T20:52:18.924878+00:00",
+  "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
+}

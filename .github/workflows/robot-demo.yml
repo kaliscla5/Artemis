@@ -1,0 +1,41 @@
+name: Robot démo
+
+on:
+  schedule:
+    # Toutes les heures, jours de cotation approximatifs (UTC).
+    - cron: "7 * * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kratos-robot-demo
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer
+        run: pip install -r requirements.txt
+      - name: Tourner en démo (aucun ordre réel)
+        run: |
+          python -m labo.robot.tourner
+          python -m labo.sorties.ecrire
+      - name: Publier le battement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add labo/robot/config.json labo/sorties
+          if git diff --staged --quiet; then
+            echo "rien de neuf"
+          else
+            git commit -m "Battement robot démo (aucun ordre réel)."
+            git pull --rebase --autostash
+            git push
+          fi

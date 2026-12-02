@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T20:42:38.240983+00:00",
+  "horodatage": "2026-12-02T20:52:19.202742+00:00",
   "etape": 1,
   "workflows": {
     "donnees": {
@@ -10,9 +10,21 @@
     },
     "sonde": {
       "dernier_succes": "2026-12-02T12:07:24.202452+00:00"
+    },
+    "robot_demo": {
+      "dernier_succes": "2026-12-02T20:52:18.924878+00:00"
     }
   },
   "courtier": "TradeLocker démo, lecture seule",
-  "robot": "démo préparée (garde-fou + stop avec l'ordre), interrupteur éteint — étape 2",
-  "interrupteur_ordre_reel": false
+  "robot": "démo en marche (garde-fou + stop avec l'ordre), interrupteur éteint — étape 2",
+  "interrupteur_ordre_reel": false,
+  "robot_detail": {
+    "etat": "en_marche",
+    "strategie_id": "pausegain-1j",
+    "ordre": {
+      "statut": "refusé",
+      "motif": "interrupteur éteint : aucun ordre envoyé"
+    },
+    "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
+  }
 }
