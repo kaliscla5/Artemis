@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Artémis</title>
+  <title>Kratos</title>
   <style>
     :root {
       --bg: #050607;
@@ -201,7 +201,7 @@
     <aside class="sidebar">
       <div class="brand">
         <button class="plus" type="button" id="plus" aria-label="Nouveau, rien à créer ici">+</button>
-        <span class="word">Artémis</span>
+        <span class="word">Kratos</span>
       </div>
       <nav class="nav" aria-label="Sections">
         <p class="group">Aperçu</p>
@@ -577,12 +577,19 @@
         detailEl.textContent = "Ouverture " + nombre(seance.o) + " · haut " + nombre(seance.h) + " · bas " + nombre(seance.l) + " · clôture " + nombre(seance.c) + ". " + etat + " Papier. Interrupteur éteint.";
       }
       var collecteVue = false;
+      // Le nom du dépôt vient de l'adresse de la page (kaliscla5.github.io/<dépôt>/),
+      // pour survivre au renommage Artemis -> Kratos.
+      function apiDepot(fichier) {
+        var segment = location.hostname.endsWith("github.io") ? location.pathname.split("/")[1] : "";
+        var depot = segment || "Kratos";
+        return "https://api.github.com/repos/kaliscla5/" + depot + "/contents/" + fichier;
+      }
       var lectureEnCours = false;
       function chargerCollecte(silencieux) {
         if (lectureEnCours) return;
         lectureEnCours = true;
         if (!silencieux) detailEl.textContent = "Lecture de la collecte.";
-        var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/collecte.json";
+        var api = apiDepot("collecte.json");
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
             if (!reponse.ok) throw new Error("api " + reponse.status);
@@ -622,7 +629,7 @@
         var detail = document.getElementById("setups-detail");
         var liste = document.getElementById("setups-liste");
         if (!silencieux) detail.textContent = "Lecture des setups.";
-        var api = "https://api.github.com/repos/kaliscla5/Artemis/contents/setups.json";
+        var api = apiDepot("setups.json");
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
             if (!reponse.ok) throw new Error("api " + reponse.status);

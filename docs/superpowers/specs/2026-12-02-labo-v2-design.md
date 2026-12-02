@@ -1,10 +1,10 @@
-# Labo v2 d'Artémis — conception
+# Labo v2 de Kratos — conception
 
 Date : 2 décembre 2026. Statut : chiffres de la barre fixés par Kalis ; conception à valider.
 
 ## 1. Intention
 
-Kalis construit Artémis, un système qui trade **l'or seul (XAUUSD)** de façon autonome.
+Kalis construit Kratos (anciennement Artémis, renommé pour ne pas se confondre avec un autre projet de Kalis), un système qui trade **l'or seul (XAUUSD)** de façon autonome.
 À terme, des agents IA cherchent et testent des stratégies, un robot les exécute,
 un agent IA supervise. Tout passe d'abord en papier (compte démo), puis en réel
 seulement si les résultats papier tiennent, sur décision de Kalis.
@@ -67,7 +67,7 @@ Rien de l'ancien labo ne se transpose tel quel. On garde la philosophie, on refa
 
 ## 3. Contraintes
 
-- **Le dépôt GitHub `kaliscla5/Artemis` est la seule référence.** Ce qui n'y est pas n'existe pas
+- **Le dépôt GitHub `kaliscla5/Kratos` (aujourd'hui encore `kaliscla5/Artemis`, à renommer par Kalis) est la seule référence.** Ce qui n'y est pas n'existe pas
   pour le système (leçon : les dossiers `agents/`, `live/`, `demo-xauusd/` cités par la page vivaient
   seulement dans un agent cloud Cursor et sont perdus).
 - Python 3.12, comme aujourd'hui.
