@@ -448,6 +448,7 @@
         <section class="view" id="view-papier" hidden>
           <div class="sheet">
             <div class="sheet-head"><div><h1>Papier</h1><p>Journal du run. Le live reste fermé. Aucun ordre.</p></div></div>
+            <div id="suivi-live"></div>
             <div class="row"><b>Règle main</b><div><p>21 allers-retours sur la moitié vue, aucun sur la moitié jamais vue. IS +297,00, OOS 0,00. Coût total 42 USD. Ne passe pas.</p></div><span class="tag no">noté</span></div>
             <div class="row"><b>Premier trade</b><div><p>9 déc. 2024, vente, −22,80 USD après coûts.</p></div><span class="tag">vu</span></div>
             <div class="row"><b>Dernier trade</b><div><p>19 sept. 2025, achat, +193,50 USD après coûts. Puis plus rien jusqu’à la coupure, et rien après.</p></div><span class="tag">vu</span></div>
@@ -661,6 +662,27 @@
               liste.appendChild(row);
             });
             detail.textContent = data.motif + " Papier. Interrupteur éteint.";
+            var bloc = document.getElementById("suivi-live");
+            if (bloc) {
+              bloc.textContent = "";
+              if (data.suivi && data.suivi.texte) {
+                var ligne = document.createElement("div");
+                ligne.className = "row";
+                var nom = document.createElement("b");
+                nom.textContent = "Suivi";
+                var corps = document.createElement("div");
+                var phrase = document.createElement("p");
+                phrase.textContent = data.suivi.texte;
+                corps.appendChild(phrase);
+                var tag = document.createElement("span");
+                tag.className = "tag no";
+                tag.textContent = data.suivi.ordre === false ? "papier" : "refusé";
+                ligne.appendChild(nom);
+                ligne.appendChild(corps);
+                ligne.appendChild(tag);
+                bloc.appendChild(ligne);
+              }
+            }
           })
           .catch(function () {
             detail.textContent = "Les setups ne sont pas arrivés dans le labo.";

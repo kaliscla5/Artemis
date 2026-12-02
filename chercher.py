@@ -115,18 +115,158 @@ def seances_yahoo(horodatage):
 
 
 def serie_a_juger(base, nouvelles):
-    """Assemble la série close. Refuse une série impaire. N'écrit rien."""
+    """Ajoute les séances closes. Si le compte est impair, retire la plus ancienne.
+
+    La séance ouverte n'est pas dans nouvelles. Les ancres restent vérifiées
+    sur les 502 d'origine, avant cet assemblage.
+    """
     if len(base) != 502:
         abandon("les ancres ne sont pas sur 502 séances")
     serie = list(base) + list(nouvelles)
-    if len(serie) % 2 != 0:
-        abandon(
-            "série impaire (" + str(len(serie)) + " séances closes). "
-            "Aucun résultat écrit."
-        )
+    retirees = []
+    while len(serie) % 2 != 0:
+        retirees.append(serie.pop(0))
     if len(serie) < 502:
         abandon("série plus courte que le labo")
-    return serie
+    return serie, retirees
+
+
+def trades_pause(bars, pause, amplitude, tenue, cout):
+    trades = []
+    i = pause - 1
+    n = len(bars)
+    while i < n - 1:
+        fenetre = bars[i - pause + 1:i + 1]
+        haut = max(b["h"] for b in fenetre)
+        bas = min(b["l"] for b in fenetre)
+        if haut - bas > amplitude:
+            i += 1
+            continue
+        sens = fenetre[-1]["c"] - fenetre[0]["o"]
+        if sens == 0:
+            i += 1
+            continue
+        direction = 1 if sens > 0 else -1
+        entree_i = i + 1
+        entree = bars[entree_i]["o"]
+        dernier = min(n - 1, entree_i + tenue - 1)
+        sortie_i = dernier
+        for j in range(entree_i, dernier + 1):
+            cloture = bars[j]["c"]
+            if direction == 1 and cloture < entree:
+                sortie_i = j
+                break
+            if direction == -1 and cloture > entree:
+                sortie_i = j
+                break
+        pnl = direction * (bars[sortie_i]["c"] - entree) - cout
+        trades.append({
+            "entree_i": entree_i,
+            "sortie_i": sortie_i,
+            "entree": bars[entree_i]["t"],
+            "sortie": bars[sortie_i]["t"],
+            "sens": "achat" if direction == 1 else "vente",
+            "pnl": round(pnl, 2),
+        })
+        i = sortie_i + 1
+    return trades
+
+
+def trades_barre(bars, fenetre, tenue, cout):
+    trades = []
+    i = fenetre
+    n = len(bars)
+    while i < n:
+        passe = bars[i - fenetre:i]
+        haut = max(b["h"] for b in passe)
+        bas = min(b["l"] for b in passe)
+        milieu = (haut + bas) / 2
+        cloture = passe[-1]["c"]
+        if not (bas < cloture < haut) or cloture == milieu:
+            i += 1
+            continue
+        direction = 1 if cloture < milieu else -1
+        entree_i = i
+        entree = bars[entree_i]["o"]
+        dernier = min(n - 1, entree_i + tenue - 1)
+        sortie_i = dernier
+        for j in range(entree_i, dernier + 1):
+            if bars[j]["c"] < bas or bars[j]["c"] > haut:
+                sortie_i = j
+                break
+        pnl = direction * (bars[sortie_i]["c"] - entree) - cout
+        trades.append({
+            "entree_i": entree_i,
+            "sortie_i": sortie_i,
+            "entree": bars[entree_i]["t"],
+            "sortie": bars[sortie_i]["t"],
+            "sens": "achat" if direction == 1 else "vente",
+            "pnl": round(pnl, 2),
+        })
+        i = sortie_i + 1
+    return trades
+
+
+def passage(bars, famille, params):
+    """Rejoue le moteur et vérifie que le journal retrouve sa somme."""
+    if famille == "pause":
+        officiel = float(moteur.pnl_pause(
+            bars, params["pause"], params["amplitude"], params["tenue"], COUT
+        ))
+        trades = trades_pause(bars, params["pause"], params["amplitude"], params["tenue"], COUT)
+    else:
+        officiel = float(moteur.pnl_barre(bars, params["fenetre"], params["tenue"], COUT))
+        trades = trades_barre(bars, params["fenetre"], params["tenue"], COUT)
+    somme = sum(t["pnl"] for t in trades)
+    if abs(somme - officiel) > 0.05:
+        abandon("le passage ne retrouve pas le moteur")
+    return round(officiel, 2), trades
+
+
+def suivi_de(bars, nouvelles, retirees, vu):
+    """La séance close nouvelle passe dans le moteur. Papier seulement."""
+    if not vu:
+        return {
+            "papier": True,
+            "ordre": False,
+            "dans_le_moteur": False,
+            "texte": "Aucun setup à suivre. Le moteur n'a pas de ligne.",
+        }
+    officiel, trades = passage(bars, vu["famille"], vu["params"])
+    derniere = len(bars) - 1
+    touches = []
+    for trade in trades:
+        if trade["entree_i"] <= derniere <= trade["sortie_i"] and nouvelles:
+            propre = {k: v for k, v in trade.items() if k not in ("entree_i", "sortie_i")}
+            touches.append(propre)
+    seance = nouvelles[-1] if nouvelles else None
+    if not nouvelles:
+        texte = "Filtre rejoué. Aucune séance close nouvelle à faire passer."
+    elif touches:
+        trade = touches[-1]
+        texte = (
+            "Séance du " + seance["t"][:10] + " dans le moteur, setup " + vu["id"]
+            + ", " + trade["sens"] + ", " + str(trade["pnl"]) + " USD après coûts. Papier."
+        )
+    else:
+        texte = (
+            "Séance du " + seance["t"][:10]
+            + " lue par le moteur pour " + vu["id"]
+            + ". Aucun aller-retour ne la touche. Papier."
+        )
+    if retirees:
+        texte += " La plus ancienne séance a été retirée pour garder une série paire."
+    return {
+        "papier": True,
+        "ordre": False,
+        "dans_le_moteur": True,
+        "setup": vu["id"],
+        "somme_moteur": officiel,
+        "seance": seance,
+        "retirees": [{"t": b["t"]} for b in retirees],
+        "trades": touches,
+        "texte": texte,
+    }
 
 
 def grille():
@@ -235,7 +375,7 @@ def main():
     closes, en_cours = seances_yahoo(horodatage)
     dernier = base[-1]["t"]
     nouvelles = [b for b in closes if b["t"] > dernier]
-    bars = serie_a_juger(base, nouvelles)
+    bars, retirees = serie_a_juger(base, nouvelles)
     dans, hors = moteur.moitie(bars)
     essais = grille()
     if len(essais) != 216:
@@ -280,7 +420,8 @@ def main():
         entree = "Aucune séance close nouvelle. "
     if en_cours:
         entree += "La séance du jour reste ouverte, elle n'entre pas. "
-    motif = entree + motif
+    suivi = suivi_de(bars, nouvelles, retirees, vu)
+    motif = entree + motif + " " + suivi["texte"]
     rapport = {
         "role": "filtre",
         "fait": "decide",
@@ -309,6 +450,7 @@ def main():
         "hasard_max": HASARD_MAX,
         "verdict": verdict,
         "motif": motif,
+        "suivi": suivi,
         "vu": vu,
         "choisi": choisi,
         "gardes": gardes,
