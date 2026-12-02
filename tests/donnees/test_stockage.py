@@ -80,3 +80,24 @@ def test_lire_source_vide_rend_un_tableau_vide(tmp_path):
     lu = lire(tmp_path, "tl", datetime(2026, 3, 2, tzinfo=timezone.utc), datetime(2026, 3, 3, tzinfo=timezone.utc))
     assert list(lu.columns) == COLONNES
     assert len(lu) == 0
+
+
+def test_ecriture_interrompue_ne_laisse_aucun_fichier_et_permet_de_reessayer(tmp_path, monkeypatch):
+    jour = date(2026, 3, 2)
+    bougies = _bougies(jour, [0, 1])
+    vrai_to_parquet = pd.DataFrame.to_parquet
+
+    def casse(self, chemin, *args, **kwargs):
+        with open(chemin, "wb") as f:
+            f.write(b"PAR1 tronque")
+        raise OSError("disque plein")
+
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", casse)
+    with pytest.raises(OSError):
+        ecrire_jour(tmp_path, "tl", jour, bougies)
+    assert list(tmp_path.rglob("*.parquet")) == []
+    assert jours_stockes(tmp_path, "tl") == []
+
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", vrai_to_parquet)
+    assert ecrire_jour(tmp_path, "tl", jour, bougies) is True
+    assert jours_stockes(tmp_path, "tl") == [jour]

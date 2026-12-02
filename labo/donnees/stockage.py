@@ -1,5 +1,6 @@
 """Stockage des bougies minute XAUUSD : un fichier parquet par jour UTC, jamais réécrit."""
 
+import os
 from datetime import date, datetime
 from pathlib import Path
 
@@ -29,7 +30,13 @@ def ecrire_jour(racine: Path, source: str, jour: date, bougies: pd.DataFrame) ->
     donnees = bougies.copy()
     donnees["t"] = t.astype("datetime64[ns, UTC]")
     fichier.parent.mkdir(parents=True, exist_ok=True)
-    donnees.to_parquet(fichier, index=False)
+    temporaire = fichier.with_suffix(".parquet.tmp")
+    try:
+        donnees.to_parquet(temporaire, index=False)
+        os.replace(temporaire, fichier)
+    except BaseException:
+        temporaire.unlink(missing_ok=True)
+        raise
     return True
 
 
