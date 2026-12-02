@@ -1,14 +1,80 @@
 {
-  "horodatage": "2026-12-02T12:20:11.116625+00:00",
+  "horodatage": "2026-12-02T12:38:33.254202+00:00",
   "etape": 1,
   "strategies": [
     {
       "id": "barre",
       "description": "Entrer vers le milieu de la fenêtre récente ; stop juste au-delà de son bord.",
       "unites": {
-        "1j": null,
-        "1h": null,
-        "15min": null
+        "1j": {
+          "params": {
+            "fenetre": 10,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 2,
+            "resultat_usd": -129.7851442632868,
+            "resultat_pct": -1.297851442632868,
+            "perte_max_pct": 1.2978514426328729,
+            "gagnants_pct": 0.0
+          },
+          "validation": {
+            "trades": 0,
+            "resultat_usd": 0.0,
+            "resultat_pct": 0.0,
+            "perte_max_pct": 0.0,
+            "gagnants_pct": 0.0
+          },
+          "motif": "moins de 30 trades en recherche"
+        },
+        "1h": {
+          "params": {
+            "fenetre": 10,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 105,
+            "resultat_usd": -960.9489538717911,
+            "resultat_pct": -9.609489538717911,
+            "perte_max_pct": 14.21943450277471,
+            "gagnants_pct": 40.0
+          },
+          "validation": {
+            "trades": 30,
+            "resultat_usd": -852.4084489608498,
+            "resultat_pct": -8.524084489608498,
+            "perte_max_pct": 10.725275066462576,
+            "gagnants_pct": 30.0
+          },
+          "motif": "recherche en perte"
+        },
+        "15min": {
+          "params": {
+            "fenetre": 10,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 430,
+            "resultat_usd": -2068.63705752319,
+            "resultat_pct": -20.686370575231898,
+            "perte_max_pct": 24.09546261711106,
+            "gagnants_pct": 38.372093023255815
+          },
+          "validation": {
+            "trades": 116,
+            "resultat_usd": 462.4720883826958,
+            "resultat_pct": 4.624720883826957,
+            "perte_max_pct": 10.285284486627635,
+            "gagnants_pct": 37.93103448275862
+          },
+          "motif": "recherche en perte"
+        }
       },
       "grille": {
         "fenetre": [
@@ -27,9 +93,78 @@
       "id": "pause",
       "description": "Entrer dans le sens d'une pause étroite ; stop au côté opposé de la pause.",
       "unites": {
-        "1j": null,
-        "1h": null,
-        "15min": null
+        "1j": {
+          "params": {
+            "amplitude": 0.5,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 0,
+            "resultat_usd": 0.0,
+            "resultat_pct": 0.0,
+            "perte_max_pct": 0.0,
+            "gagnants_pct": 0.0
+          },
+          "validation": {
+            "trades": 0,
+            "resultat_usd": 0.0,
+            "resultat_pct": 0.0,
+            "perte_max_pct": 0.0,
+            "gagnants_pct": 0.0
+          },
+          "motif": "moins de 30 trades en recherche"
+        },
+        "1h": {
+          "params": {
+            "amplitude": 0.5,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 0,
+            "resultat_usd": 0.0,
+            "resultat_pct": 0.0,
+            "perte_max_pct": 0.0,
+            "gagnants_pct": 0.0
+          },
+          "validation": {
+            "trades": 0,
+            "resultat_usd": 0.0,
+            "resultat_pct": 0.0,
+            "perte_max_pct": 0.0,
+            "gagnants_pct": 0.0
+          },
+          "motif": "moins de 30 trades en recherche"
+        },
+        "15min": {
+          "params": {
+            "amplitude": 0.5,
+            "pause": 3,
+            "tenue": 3
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 3,
+            "resultat_usd": -165.70063047285862,
+            "resultat_pct": -1.6570063047285861,
+            "perte_max_pct": 1.9899999999999727,
+            "gagnants_pct": 33.33333333333333
+          },
+          "validation": {
+            "trades": 1,
+            "resultat_usd": -4.953998584576919,
+            "resultat_pct": -0.049539985845769186,
+            "perte_max_pct": 0.04953998584576766,
+            "gagnants_pct": 0.0
+          },
+          "motif": "moins de 30 trades en recherche"
+        }
       },
       "grille": {
         "pause": [
@@ -51,5 +186,5 @@
       }
     }
   ],
-  "source_horodatage": null
+  "source_horodatage": "2026-12-02T12:38:32+00:00"
 }
