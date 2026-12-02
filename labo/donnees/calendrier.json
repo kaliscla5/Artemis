@@ -1,0 +1,7 @@
+{
+  "fuseau": "America/New_York",
+  "ouverture_semaine": "dimanche 18:00",
+  "fermeture_semaine": "vendredi 17:00",
+  "pause_quotidienne": ["17:00", "18:00"],
+  "source": "défaut, à corriger par la sonde"
+}
