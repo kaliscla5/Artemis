@@ -10,7 +10,11 @@ from labo.moteur.execution import simuler
 from labo.strategies.base import Strategie
 from labo.strategies.catalogue import catalogue
 
-UNITES_FAMILLES = {"pause": ("1j", "1h", "15min"), "barre": ("1j", "1h", "15min")}
+UNITES_FAMILLES = {
+    "pause": ("1j", "1h", "15min"),
+    "barre": ("1j", "1h", "15min"),
+    "londres": ("15min",),
+}
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 
 
