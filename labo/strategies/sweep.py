@@ -17,6 +17,7 @@ clôture–stop. Breakeven demandé au moteur dès `breakeven_r` fois ce risque.
 État tenu sur l'instance. Un appel qui ne prolonge pas la série déjà vue recommence.
 Les H4 et OB sont mis en cache et avancés barre par barre (le moteur envoie le préfixe
 croissant) pour éviter de réagréger toute l'histoire à chaque décision.
+# déclenche le juge (concurrency cancel-in-progress)
 """
 
 import math
