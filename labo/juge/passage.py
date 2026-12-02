@@ -8,8 +8,10 @@ mesure la part de hasard des gardés, ouvre le coffre de ceux qui la passent et 
 Un verdict rendu ne change plus (spec § 5.5) : il est gardé dans `labo/sorties/registre/verdicts.json`
 (une entrée par identité et version de barre, on ne fait qu'ajouter) et repris tel quel aux passages
 suivants de la même version ; seuls les essais sans verdict sur cette version sont jugés, mais le test
-du hasard rejoue toujours tout le registre de la version. Le coffre, lui, ne s'ouvre qu'une fois par
-identité : une ouverture déjà enregistrée dans `coffre.json` est reprise telle quelle.
+du hasard rejoue les essais **actifs du passage** (catalogue courant) sur les **mêmes unités** que
+les gardés — pas les vieilles copies orphelines du registre ni les autres timeframes (juge rapide).
+Le coffre, lui, ne s'ouvre qu'une fois par identité : une ouverture déjà enregistrée dans
+`coffre.json` est reprise telle quelle.
 
 Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'unité de chaque essai
 (le test du hasard construit ses séries de contrôle sur ces mêmes minutes).
@@ -174,8 +176,12 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
 
     gardes = [v for v in verdicts if v["identite"] in nouveaux and v["verdict"] == "gardee"]
     if gardes:
+        # Hasard rapide : catalogue courant seulement, mêmes unités que les gardés
+        # (évite de rejouer sweep/pullback 15m quand le gardé est du 1j).
+        unites_hasard = {nouveaux[v["identite"]][1] for v in gardes}
+        essais_hasard = [e for e in entrees if e["unite"] in unites_hasard]
         meilleurs = meilleurs_par_serie(
-            tout_le_registre, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
+            essais_hasard, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
             racine=chemins.registre, cal=cal, processus=processus,
         )
         ouverts = {o["identite"]: o["resultat"] for o in coffre.ouvertures(chemins.coffre)}

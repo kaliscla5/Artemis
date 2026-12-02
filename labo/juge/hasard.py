@@ -1,4 +1,7 @@
-"""Test du hasard : chaque setup face au meilleur de tout le registre sur des séries de contrôle (spec § 5.5).
+"""Test du hasard : chaque setup face au meilleur des essais fournis sur des séries de contrôle (spec § 5.5).
+
+Le passage fournit en pratique les essais **actifs du catalogue** sur les unités des gardés
+(juge rapide : pas les orphelins ni les autres timeframes).
 
 Une série de contrôle reprend l'ancien `placebo` : le signe de chaque variation de clôture est tiré
 à pile ou face ; les mèches et le spread de chaque bougie sont gardés. Elle est construite une fois

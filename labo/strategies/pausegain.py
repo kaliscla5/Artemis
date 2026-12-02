@@ -3,6 +3,7 @@
 Le point `pause=3, amplitude=1.5, tenue=3` était jeté pour DD 10,6 % (barre 10 %).
 Ici on allonge un peu la tenue et on élargit légèrement l'amplitude pour tenir la
 perte max tout en cherchant le meilleur gain sous la barre — grille courte, 1j seul.
+# déclenche le juge (concurrency cancel-in-progress)
 """
 
 from labo.strategies.pause import Pause
