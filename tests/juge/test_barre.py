@@ -14,7 +14,11 @@ def test_barre_initiale_copiee_de_la_spec():
     assert contenu["trades_min"] == 30
     assert contenu["series_controle"] == 100
     assert contenu["hasard_max"] == 0.25
-    assert contenu["zones"] is None
+    assert contenu["zones"] == {
+        "recherche": ["2026-11-02", "2026-11-20"],
+        "validation": ["2026-11-20", "2026-11-26"],
+        "coffre": ["2026-11-26", "2026-12-02"],
+    }
     for champ in ("ecrite_le", "motif", "source_recherche_validation", "source_coffre"):
         assert contenu[champ]
 

@@ -76,14 +76,15 @@ def _verifier_stop(entree: Entree, reference: float) -> None:
 
 
 def _pas_serie(bougies: pd.DataFrame) -> pd.Timedelta:
-    """Durée d'une bougie, lue sur la série. Inconnue : le calcul s'arrête."""
+    """Durée d'une bougie : le plus petit écart positif. Un trou est plus long, il ne compte pas.
+
+    Une seule bougie : la durée est inconnue, le calcul s'arrête.
+    """
     ecarts = bougies["t"].diff().dropna()
-    if ecarts.empty:
+    positifs = ecarts[ecarts > pd.Timedelta(0)]
+    if positifs.empty:
         raise SystemExit("durée de bougie inconnue : une seule bougie, le calcul s'arrête")
-    pas = ecarts.iloc[0]
-    if pas <= pd.Timedelta(0) or not bool((ecarts == pas).all()):
-        raise SystemExit("durée de bougie inconnue : pas irrégulier, le calcul s'arrête")
-    return pas
+    return positifs.min()
 
 
 def _bascules(debut: pd.Timestamp, fin: pd.Timestamp, heure_ny: str) -> int:

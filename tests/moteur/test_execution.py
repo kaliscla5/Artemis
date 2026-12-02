@@ -155,6 +155,13 @@ def test_swap_preleve_a_la_bascule():
     assert avec.couts_usd == pytest.approx(sans.couts_usd + 0.5 * avec.onces)
 
 
+def test_trou_ne_change_pas_la_fin_de_la_bougie_de_sortie():
+    b = _bougies([(100, 101, 99, 100)] * 4, debut="2025-01-07 12:00")
+    b = pd.concat([b.iloc[:2], b.iloc[3:]], ignore_index=True)  # un trou d'une heure
+    tr = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
+    assert tr.sortie_t == b["t"].iloc[-1] + pd.Timedelta(hours=1)
+
+
 def test_swap_compte_la_bascule_tombee_dans_la_bougie_de_sortie():
     # hiver : 17:00 NY = 22:00 UTC. La bougie de 21:00 contient cette heure.
     # Entrée à 20:00, stop touché dans la bougie de 21:00 : la sortie est à 22:00.
@@ -412,10 +419,12 @@ def test_depuis_sonde_refuse_un_cout_inconnu(tmp_path, manquant):
         Couts.depuis_sonde({}, chemin)
 
 
-def test_fichier_couts_versionne_vide():
+def test_fichier_couts_versionne_vient_de_la_fiche():
     from labo.moteur.couts import CHEMIN_COUTS
 
     contenu = json.loads(CHEMIN_COUTS.read_text(encoding="utf-8"))
-    assert contenu["spread_par_heure"] == {}
-    assert contenu["glissement"] is None and contenu["swap_long"] is None and contenu["swap_court"] is None
-    assert contenu["source"]
+    assert set(contenu["spread_par_heure"]) == {str(h) for h in range(24)}
+    assert set(contenu["spread_par_heure"].values()) == {0.11}
+    assert contenu["glissement"] == 0.055
+    assert contenu["swap_long"] == -0.6369 and contenu["swap_court"] == 0.2561
+    assert "fiche" in contenu["source"].lower()
