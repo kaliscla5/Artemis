@@ -34,7 +34,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add donnees/ labo/sorties
+          if [ -d donnees ]; then
+            git add -A -- donnees labo/sorties
+          else
+            git add -A -- labo/sorties
+          fi
           if git diff --staged --quiet; then
             echo "rien de neuf"
           else
