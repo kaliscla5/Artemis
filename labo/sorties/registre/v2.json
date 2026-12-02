@@ -2035,5 +2035,24 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T17:24:18+00:00"
+  },
+  {
+    "identite": "bf3a057e24ab2d97d98d7f28ccc1615b1d55a40c06e816e5259a6ccfaeaceb99",
+    "strategie_id": "pullback-15min",
+    "famille": "Pullback",
+    "module_source": "sources/3577d779c25d3bd805d8f7a53afb40e969ac7ab0533f24ba25d698a800bc9833.py",
+    "unite": "15min",
+    "params": {
+      "atr": 14,
+      "buffer_atr": 0.5,
+      "cap_atr": 2.0,
+      "ema_lente": 200,
+      "ema_pullback": 21,
+      "ema_rapide": 50,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T17:58:05+00:00"
   }
 ]
