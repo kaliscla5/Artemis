@@ -1,20 +1,20 @@
 {
-  "horodatage": "2026-12-02T12:38:33.254202+00:00",
+  "horodatage": "2026-12-02T13:11:12.039234+00:00",
   "etape": 1,
   "donnees": {
-    "derniere_mise_a_jour": "2026-12-02T12:19:14.052267+00:00",
+    "derniere_mise_a_jour": "2026-12-02T12:43:24.420409+00:00",
     "dernier_cours": {
       "t": "2026-12-01T23:59:00+00:00",
       "c": 3595.13
     },
     "periode": {
-      "premier": "2026-11-02",
+      "premier": "2023-03-02",
       "dernier": "2026-12-01"
     },
-    "jours": 26,
-    "bougies": 30305
+    "jours": 1168,
+    "bougies": 1329688
   },
-  "source_horodatage": "2026-12-02T12:19:14.052267+00:00",
+  "source_horodatage": "2026-12-02T12:43:24.420409+00:00",
   "strategies": 2,
   "verdicts": {
     "jetee": 135,
