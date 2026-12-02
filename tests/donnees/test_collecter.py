@@ -78,3 +78,16 @@ def test_resume_cumule(tmp_path):
     assert res["dernier_cours"]["t"].startswith("2025-01-07T23:59")
     assert isinstance(res["texte"], str) and res["horodatage"]
     json.dumps(res)
+
+
+def test_jour_complet_sans_trou_meme_si_collecte_plus_tard(tmp_path):
+    source = SourceTradeLocker(FauxClient())
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 6))
+    assert [j["trous"] for j in rapport["jours"]] == [[], [], []]
+
+
+def test_heure_manquante_dans_un_jour_est_signalee(tmp_path):
+    source = SourceTradeLocker(FauxClient(trou_heure_ny=10))
+    rapport = collecter(source, tmp_path, "tl", datetime(2025, 1, 9, 1, 0, tzinfo=UTC), CAL, date(2025, 1, 7))
+    trous = [t for j in rapport["jours"] for t in j["trous"]]
+    assert [t["minutes"] for t in trous] == [60, 60]

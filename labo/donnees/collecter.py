@@ -37,7 +37,7 @@ def collecter(source, racine: Path, nom_source: str, maintenant: datetime, cal: 
         debut, fin = _debut_jour(jour), _debut_jour(jour) + pd.Timedelta(days=1)
         if jour not in deja and len(minutes_ouvertes(debut, fin, cal)):
             bougies = source.bougies(debut, fin)
-            retenues, rapport = controler(bougies, maint, cal, debut=debut)
+            retenues, rapport = controler(bougies, min(maint, fin), cal, debut=debut)
             a_ecrire.append((jour, retenues, rapport))
         jour += timedelta(days=1)
 
