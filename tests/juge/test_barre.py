@@ -1,0 +1,39 @@
+import json
+
+import pytest
+
+from labo.juge import barre
+
+
+def test_barre_initiale_copiee_de_la_spec():
+    contenu = json.loads(barre.CHEMIN_BARRE.read_text(encoding="utf-8"))
+    assert contenu["version"] == 1
+    assert contenu["compte"] == 10_000
+    assert contenu["risque"] == 0.01
+    assert contenu["perte_max_pct"] == 10
+    assert contenu["trades_min"] == 30
+    assert contenu["series_controle"] == 100
+    assert contenu["hasard_max"] == 0.25
+    assert contenu["zones"] is None
+    for champ in ("ecrite_le", "motif", "source_recherche_validation", "source_coffre"):
+        assert contenu[champ]
+
+
+def test_barre_sans_zones_arrete_le_passage(tmp_path):
+    chemin = tmp_path / "barre.json"
+    chemin.write_text(json.dumps({"version": 1, "zones": None}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="barre non écrite : zones absentes"):
+        barre.charger_barre(chemin)
+    ecrite = {"version": 2, "zones": {"recherche": ["2024-01-01", "2024-06-30"]}}
+    chemin.write_text(json.dumps(ecrite), encoding="utf-8")
+    assert barre.charger_barre(chemin) == ecrite
+
+
+def test_archiver_ne_reecrit_jamais_une_version(tmp_path):
+    v1 = {"version": 1, "zones": None}
+    chemin = barre.archiver(v1, tmp_path)
+    assert chemin == tmp_path / "v1.json"
+    assert json.loads(chemin.read_text(encoding="utf-8")) == v1
+    with pytest.raises(FileExistsError):
+        barre.archiver({"version": 1, "zones": {}}, tmp_path)
+    assert json.loads(chemin.read_text(encoding="utf-8")) == v1
