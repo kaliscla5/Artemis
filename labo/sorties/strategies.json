@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T13:11:12.039234+00:00",
+  "horodatage": "2026-12-02T13:26:06.645619+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -14,20 +14,20 @@
           "verdict": "jetee",
           "score": null,
           "recherche": {
-            "trades": 2,
-            "resultat_usd": -129.7851442632868,
-            "resultat_pct": -1.297851442632868,
-            "perte_max_pct": 1.2978514426328729,
-            "gagnants_pct": 0.0
+            "trades": 208,
+            "resultat_usd": -3037.330722740615,
+            "resultat_pct": -30.373307227406148,
+            "perte_max_pct": 34.196273973896595,
+            "gagnants_pct": 34.61538461538461
           },
           "validation": {
-            "trades": 0,
-            "resultat_usd": 0.0,
-            "resultat_pct": 0.0,
-            "perte_max_pct": 0.0,
-            "gagnants_pct": 0.0
+            "trades": 73,
+            "resultat_usd": -908.7312150768626,
+            "resultat_pct": -9.087312150768625,
+            "perte_max_pct": 22.65899879185078,
+            "gagnants_pct": 28.767123287671232
           },
-          "motif": "moins de 30 trades en recherche"
+          "motif": "recherche en perte"
         },
         "1h": {
           "params": {
@@ -37,18 +37,18 @@
           "verdict": "jetee",
           "score": null,
           "recherche": {
-            "trades": 105,
-            "resultat_usd": -960.9489538717911,
-            "resultat_pct": -9.609489538717911,
-            "perte_max_pct": 14.21943450277471,
-            "gagnants_pct": 40.0
+            "trades": 4529,
+            "resultat_usd": -9316.877932417932,
+            "resultat_pct": -93.16877932417931,
+            "perte_max_pct": 93.53861123173941,
+            "gagnants_pct": 38.68403621108412
           },
           "validation": {
-            "trades": 30,
-            "resultat_usd": -852.4084489608498,
-            "resultat_pct": -8.524084489608498,
-            "perte_max_pct": 10.725275066462576,
-            "gagnants_pct": 30.0
+            "trades": 1500,
+            "resultat_usd": -5476.939054376935,
+            "resultat_pct": -54.76939054376935,
+            "perte_max_pct": 66.56051002271018,
+            "gagnants_pct": 38.0
           },
           "motif": "recherche en perte"
         },
@@ -60,18 +60,18 @@
           "verdict": "jetee",
           "score": null,
           "recherche": {
-            "trades": 430,
-            "resultat_usd": -2068.63705752319,
-            "resultat_pct": -20.686370575231898,
-            "perte_max_pct": 24.09546261711106,
-            "gagnants_pct": 38.372093023255815
+            "trades": 17994,
+            "resultat_usd": -9999.999990086246,
+            "resultat_pct": -99.99999990086246,
+            "perte_max_pct": 99.99999990259096,
+            "gagnants_pct": 37.39024119150828
           },
           "validation": {
-            "trades": 116,
-            "resultat_usd": 462.4720883826958,
-            "resultat_pct": 4.624720883826957,
-            "perte_max_pct": 10.285284486627635,
-            "gagnants_pct": 37.93103448275862
+            "trades": 5906,
+            "resultat_usd": -9320.06820165894,
+            "resultat_pct": -93.2006820165894,
+            "perte_max_pct": 93.43238508558848,
+            "gagnants_pct": 40.6027768371148
           },
           "motif": "recherche en perte"
         }
@@ -126,20 +126,20 @@
           "verdict": "jetee",
           "score": null,
           "recherche": {
-            "trades": 0,
-            "resultat_usd": 0.0,
-            "resultat_pct": 0.0,
-            "perte_max_pct": 0.0,
-            "gagnants_pct": 0.0
+            "trades": 129,
+            "resultat_usd": -1977.1844525461372,
+            "resultat_pct": -19.771844525461372,
+            "perte_max_pct": 27.341391020469985,
+            "gagnants_pct": 21.705426356589147
           },
           "validation": {
-            "trades": 0,
-            "resultat_usd": 0.0,
-            "resultat_pct": 0.0,
-            "perte_max_pct": 0.0,
-            "gagnants_pct": 0.0
+            "trades": 9,
+            "resultat_usd": -514.3870198292723,
+            "resultat_pct": -5.143870198292723,
+            "perte_max_pct": 6.579650390553669,
+            "gagnants_pct": 11.11111111111111
           },
-          "motif": "moins de 30 trades en recherche"
+          "motif": "recherche en perte"
         },
         "15min": {
           "params": {
@@ -150,20 +150,20 @@
           "verdict": "jetee",
           "score": null,
           "recherche": {
-            "trades": 3,
-            "resultat_usd": -165.70063047285862,
-            "resultat_pct": -1.6570063047285861,
-            "perte_max_pct": 1.9899999999999727,
-            "gagnants_pct": 33.33333333333333
+            "trades": 517,
+            "resultat_usd": -5707.3104344546655,
+            "resultat_pct": -57.07310434454666,
+            "perte_max_pct": 63.57711533603989,
+            "gagnants_pct": 24.177949709864606
           },
           "validation": {
-            "trades": 1,
-            "resultat_usd": -4.953998584576919,
-            "resultat_pct": -0.049539985845769186,
-            "perte_max_pct": 0.04953998584576766,
-            "gagnants_pct": 0.0
+            "trades": 83,
+            "resultat_usd": -1263.3824222558735,
+            "resultat_pct": -12.633824222558735,
+            "perte_max_pct": 25.09485040131676,
+            "gagnants_pct": 25.301204819277107
           },
-          "motif": "moins de 30 trades en recherche"
+          "motif": "recherche en perte"
         }
       },
       "grille": {
@@ -186,5 +186,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-02T12:38:32+00:00"
+  "source_horodatage": "2026-12-02T13:26:06+00:00"
 }
