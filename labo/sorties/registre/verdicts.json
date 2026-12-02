@@ -8044,5 +8044,35 @@
     "part_de_hasard": null,
     "coffre": null,
     "juge_le": "2026-12-02T13:26:06+00:00"
+  },
+  {
+    "identite": "516e8dffa7ac9852ac8085173967324914f5ee2414002aa72e2614577736a121",
+    "strategie_id": "londres-15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "barre_version": 2,
+    "verdict": "jetee",
+    "motif": "recherche en perte",
+    "recherche": {
+      "trades": 219,
+      "resultat_usd": -1095.1343516738343,
+      "resultat_pct": -10.951343516738344,
+      "perte_max_pct": 23.507598682612112,
+      "gagnants_pct": 39.726027397260275
+    },
+    "validation": {
+      "trades": 51,
+      "resultat_usd": 321.7759491280449,
+      "resultat_pct": 3.217759491280449,
+      "perte_max_pct": 6.0494079077883995,
+      "gagnants_pct": 45.09803921568628
+    },
+    "score": null,
+    "part_de_hasard": null,
+    "coffre": null,
+    "juge_le": "2026-12-02T14:28:50+00:00"
   }
 ]
