@@ -104,7 +104,10 @@ def _strategies(familles, passage) -> dict:
     meilleurs: dict[str, dict] = {}
     for v in (passage or {}).get("verdicts", []):
         courant = meilleurs.get(v["strategie_id"])
-        if courant is None or v["score"] > courant["score"]:
+        score = v.get("score")
+        if courant is None:
+            meilleurs[v["strategie_id"]] = v
+        elif score is not None and (courant.get("score") is None or score > courant["score"]):
             meilleurs[v["strategie_id"]] = v
     sortie = []
     for nom, instances in familles.items():

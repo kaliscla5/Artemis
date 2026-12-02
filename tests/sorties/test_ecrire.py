@@ -1,7 +1,7 @@
 import json
 from datetime import UTC, datetime
 
-from labo.sorties.ecrire import ecrire_tout
+from labo.sorties.ecrire import _familles, _strategies, ecrire_tout
 
 MAINTENANT = datetime(2026, 12, 3, 8, 0, tzinfo=UTC)
 FICHIERS = [
@@ -103,6 +103,17 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     recherche = _lire(tmp_path, "recherche")
     assert recherche["sources"]["tradelocker"]["etat"]
     assert recherche["comparaison"]
+
+
+def test_verdict_jete_sans_score_ne_casse_pas_le_meilleur():
+    jete = _verdict("pause-1j", "jetee", 0, "sous la barre")
+    jete["score"] = None
+    note = _verdict("pause-1j", "gardee", 4)
+    for verdicts in ((jete, note), (note, jete)):
+        strategies = _strategies(_familles(), {"verdicts": list(verdicts), "horodatage": "t"})
+        pause = next(s for s in strategies["strategies"] if s["id"] == "pause")
+        assert pause["unites"]["1j"]["verdict"] == "gardee"
+        assert pause["unites"]["1j"]["score"] == 4
 
 
 def test_source_manquante_donne_pas_encore_produit(tmp_path):
