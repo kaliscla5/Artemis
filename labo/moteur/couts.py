@@ -1,0 +1,56 @@
+"""Coûts d'exécution : spread par heure UTC, glissement, frais de nuit.
+
+Aucun coût n'est inventé : une valeur absente arrête le calcul.
+"""
+
+import json
+import statistics
+from dataclasses import dataclass
+from pathlib import Path
+
+import pandas as pd
+
+CHEMIN_COUTS = Path(__file__).with_name("couts.json")
+
+
+@dataclass
+class Couts:
+    spread_par_heure: dict[int, float]  # heure UTC -> spread en USD par once
+    glissement: float  # USD par once, à chaque exécution, contre soi
+    swap_long: float  # USD par once et par nuit (négatif = coût)
+    swap_court: float
+    heure_bascule_ny: str = "17:00"
+
+    def demi_spread(self, t: pd.Timestamp) -> float:
+        """Demi-spread de l'heure UTC de t ; heure absente : le spread le plus large connu."""
+        if not self.spread_par_heure:
+            raise ValueError("spread inconnu")
+        spread = self.spread_par_heure.get(t.tz_convert("UTC").hour, max(self.spread_par_heure.values()))
+        return spread / 2
+
+    @classmethod
+    def depuis_sonde(cls, sonde: dict, chemin: Path | None = None) -> "Couts":
+        """Spread de la sonde s'il est mesuré, sinon de couts.json ; swaps de la sonde ou de couts.json."""
+        fichier = json.loads(Path(chemin or CHEMIN_COUTS).read_text(encoding="utf-8"))
+        spread = (
+            sonde.get("spread_median_par_heure")
+            or sonde.get("spread_median_par_heure_utc")
+            or fichier.get("spread_par_heure")
+        )
+        if not spread:
+            raise ValueError("coût inconnu : spread_par_heure")
+        spread_par_heure = {int(h): float(v) for h, v in spread.items()}
+
+        valeurs = {}
+        for champ in ("swap_long", "swap_court"):
+            valeur = sonde.get(champ)
+            if valeur is None:
+                valeur = fichier.get(champ)
+            if valeur is None:
+                raise ValueError(f"coût inconnu : {champ}")
+            valeurs[champ] = float(valeur)
+
+        glissement = fichier.get("glissement")
+        if glissement is None:
+            glissement = statistics.median(spread_par_heure.values()) / 2
+        return cls(spread_par_heure, float(glissement), **valeurs)

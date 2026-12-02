@@ -1,0 +1,149 @@
+"""Simulation pessimiste de l'exécution d'une stratégie (spec § 5.4).
+
+- décision à la clôture de t, exécution à l'ouverture de t+1 ;
+- achat au ask, vente au bid (sans bid/ask : ouverture ± demi-spread de l'heure UTC) ;
+- glissement contre soi à chaque exécution ;
+- stop et objectif lus sur le haut et le bas de la bougie, côté du prix de sortie ;
+  les deux touchés dans la même bougie : le stop ;
+- stop franchi dès l'ouverture : sortie à l'ouverture, si c'est pire que le stop ;
+- frais de nuit à chaque bascule de New York passée en position ;
+- une position à la fois ; position ouverte en fin de données fermée à la dernière clôture ;
+- taille : risque × compte du moment / (distance au stop + coûts aller-retour par once).
+"""
+
+from dataclasses import dataclass
+
+import pandas as pd
+
+from labo.moteur.couts import Couts
+from labo.strategies.base import SORTIE, Entree, Strategie, StrategieSansStop
+
+FUSEAU_NY = "America/New_York"
+
+
+@dataclass
+class Trade:
+    entree_t: pd.Timestamp
+    sortie_t: pd.Timestamp
+    sens: int
+    prix_entree: float
+    prix_sortie: float
+    onces: float
+    couts_usd: float  # spread + glissement + frais de nuit, en USD (positif = coût)
+    resultat_usd: float  # net de tous les coûts
+    compte_avant: float
+
+
+@dataclass
+class _Position:
+    entree: Entree
+    entree_t: pd.Timestamp
+    prix_entree: float
+    onces: float
+    demi_spread_entree: float
+    compte_avant: float
+
+
+def _demi_spread(bougie, couts: Couts) -> float:
+    if pd.notna(bougie.bid_c) and pd.notna(bougie.ask_c):
+        return (bougie.ask_c - bougie.bid_c) / 2
+    return couts.demi_spread(bougie.t)
+
+
+def _verifier_stop(entree: Entree, reference: float) -> None:
+    if entree.stop is None:
+        raise StrategieSansStop("entrée sans stop")
+    if entree.sens not in (1, -1):
+        raise ValueError(f"sens inconnu : {entree.sens}")
+    if entree.sens * (reference - entree.stop) <= 0:
+        raise StrategieSansStop(f"stop {entree.stop} du mauvais côté ou à distance nulle de {reference}")
+
+
+def _bascules(debut: pd.Timestamp, fin: pd.Timestamp, heure_ny: str) -> int:
+    """Nombre de passages de l'heure de bascule de New York dans ]debut, fin]."""
+    if fin <= debut:
+        return 0
+    h, m = (int(x) for x in heure_ny.split(":"))
+    jours = pd.date_range(debut.tz_convert(FUSEAU_NY).date(), fin.tz_convert(FUSEAU_NY).date(), freq="D")
+    instants = [pd.Timestamp(j.year, j.month, j.day, h, m, tz=FUSEAU_NY) for j in jours]
+    return sum(debut < b <= fin for b in instants)
+
+
+def _sortie_stop_objectif(pos: _Position, bougie, ds: float, g: float) -> float | None:
+    """Prix de sortie si le stop ou l'objectif est touché dans la bougie, sinon None."""
+    e = pos.entree
+    if e.sens == 1:  # on sort au bid
+        if bougie.l - ds <= e.stop:
+            return min(e.stop, bougie.o - ds) - g
+        if e.objectif is not None and bougie.h - ds >= e.objectif:
+            return e.objectif - g
+    else:  # on sort au ask
+        if bougie.h + ds >= e.stop:
+            return max(e.stop, bougie.o + ds) + g
+        if e.objectif is not None and bougie.l + ds <= e.objectif:
+            return e.objectif + g
+    return None
+
+
+def simuler(
+    bougies: pd.DataFrame,
+    strategie: Strategie,
+    params: dict,
+    couts: Couts,
+    compte_initial: float = 10_000,
+    risque: float = 0.01,
+) -> list[Trade]:
+    bougies = bougies.reset_index(drop=True)
+    g = couts.glissement
+    compte = compte_initial
+    trades: list[Trade] = []
+    position: _Position | None = None
+    en_attente = None  # Entree ou SORTIE décidée à la clôture précédente
+
+    def fermer(t: pd.Timestamp, prix: float, ds_sortie: float) -> None:
+        nonlocal compte, position
+        p = position
+        sens = p.entree.sens
+        nuits = _bascules(p.entree_t, t, couts.heure_bascule_ny)
+        swap = nuits * p.onces * (couts.swap_long if sens == 1 else couts.swap_court)
+        couts_usd = p.onces * (p.demi_spread_entree + ds_sortie + 2 * g) - swap
+        resultat = sens * (prix - p.prix_entree) * p.onces + swap
+        trades.append(Trade(p.entree_t, t, sens, p.prix_entree, prix, p.onces, couts_usd, resultat, p.compte_avant))
+        compte += resultat
+        position = None
+
+    for i, bougie in enumerate(bougies.itertuples(index=False)):
+        ds = _demi_spread(bougie, couts)
+
+        if en_attente == SORTIE and position is not None:
+            fermer(bougie.t, bougie.o - position.entree.sens * (ds + g), ds)
+        elif isinstance(en_attente, Entree) and position is None:
+            e = en_attente
+            prix = bougie.o + e.sens * (ds + g)
+            distance = e.sens * (bougie.o - e.stop)
+            if distance > 0:  # stop déjà franchi par l'ouverture : l'ordre est annulé
+                onces = risque * compte / (distance + ds + 2 * g)
+                position = _Position(e, bougie.t, prix, onces, ds, compte)
+        en_attente = None
+
+        if position is not None:
+            prix = _sortie_stop_objectif(position, bougie, ds, g)
+            if prix is not None:
+                fermer(bougie.t, prix, ds)
+
+        decision = strategie.decider(bougies.iloc[: i + 1], params, position.entree.sens if position else 0)
+        if isinstance(decision, Entree):
+            _verifier_stop(decision, bougie.c)
+            if position is None:
+                en_attente = decision
+        elif decision == SORTIE:
+            if position is not None:
+                en_attente = SORTIE
+        elif decision is not None:
+            raise ValueError(f"décision inconnue : {decision!r}")
+
+    if position is not None:
+        derniere = bougies.iloc[-1]
+        ds = _demi_spread(derniere, couts)
+        fermer(derniere.t, derniere.c - position.entree.sens * (ds + g), ds)
+    return trades
