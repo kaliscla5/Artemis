@@ -52,3 +52,17 @@ jobs:
             git pull --rebase
             git push
           fi
+      - name: Garder la trace des coffres ouverts
+        if: always()
+        run: |
+          git add labo/sorties/registre/coffre.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "Garder la trace des coffres ouverts."
+          fi
+          # Pousse aussi un commit resté local si le push d'une étape précédente a échoué.
+          if [ -n "$(git rev-list "origin/${GITHUB_REF_NAME}..HEAD")" ]; then
+            git pull --rebase
+            git push
+          else
+            echo "aucun coffre ouvert à garder"
+          fi

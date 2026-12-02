@@ -264,3 +264,54 @@ def test_nouvel_essai_seul_est_juge(depot, monkeypatch):
     assert rejuge["juge_le"] == deuxieme["horodatage"]
     autres = [v for v in deuxieme["verdicts"] if v["strategie_id"] != "perd-1h"]
     assert autres == [v for v in premier["verdicts"] if v["strategie_id"] != "perd-1h"]
+
+
+def test_nouvelle_version_de_barre_rejuge(depot):
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    coffre = depot / "labo" / "sorties" / "registre" / "coffre.json"
+    avant = coffre.read_bytes()
+
+    barre_v2 = {**BARRE, "version": 2, "motif": "Barre de test, version 2."}
+    (depot / "labo" / "juge" / "barre.json").write_text(json.dumps(barre_v2), encoding="utf-8")
+    assert passage.enregistrer_essais(depot) == 4
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+
+    assert deuxieme["barre_version"] == 2
+    for v in deuxieme["verdicts"]:
+        assert v["barre_version"] == 2
+        assert v["juge_le"] == deuxieme["horodatage"]
+    # Même identités, mêmes données : mêmes verdicts ; le coffre n'est pas rouvert, son résultat est repris.
+    assert [v["verdict"] for v in deuxieme["verdicts"]] == [v["verdict"] for v in premier["verdicts"]]
+    assert coffre.read_bytes() == avant
+    rendus = _lire(depot / "labo" / "sorties" / "registre" / "verdicts.json")
+    assert sorted(r["barre_version"] for r in rendus) == [1] * 4 + [2] * 4
+
+
+def test_coffre_deja_ouvert_reprend_le_resultat_enregistre(depot):
+    passage.enregistrer_essais(depot)
+    passage.executer(depot, verifier_commit=False, processus=1)
+    chemin_verdicts = depot / "labo" / "sorties" / "registre" / "verdicts.json"
+    coffre = depot / "labo" / "sorties" / "registre" / "coffre.json"
+
+    # Passage interrompu après l'ouverture du coffre : verdicts.json n'a pas l'entrée.
+    chemin_verdicts.unlink()
+    avant = coffre.read_bytes()
+    resultat = passage.executer(depot, verifier_commit=False, processus=1)
+    tendance = next(v for v in resultat["verdicts"] if v["strategie_id"] == "tendance-1h")
+    assert tendance["verdict"] == "confirmee"
+    assert tendance["coffre"] == next(o["resultat"] for o in _lire(coffre) if o["identite"] == tendance["identite"])
+    assert coffre.read_bytes() == avant
+
+    # Un résultat enregistré qui échoue donne « retenue » avec son motif, sans rouvrir.
+    chemin_verdicts.unlink()
+    ouverts = _lire(coffre)
+    for o in ouverts:
+        if o["identite"] == tendance["identite"]:
+            o["resultat"] = {"passe": False, "mesures": None, "motif": "coffre en perte"}
+    coffre.write_text(json.dumps(ouverts), encoding="utf-8")
+    avant = coffre.read_bytes()
+    resultat = passage.executer(depot, verifier_commit=False, processus=1)
+    tendance = next(v for v in resultat["verdicts"] if v["strategie_id"] == "tendance-1h")
+    assert (tendance["verdict"], tendance["motif"]) == ("retenue", "coffre en perte")
+    assert coffre.read_bytes() == avant

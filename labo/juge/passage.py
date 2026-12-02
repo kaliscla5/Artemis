@@ -6,8 +6,10 @@ mesure la part de hasard des gardés, ouvre le coffre de ceux qui la passent et 
 `labo/sorties/dernier_passage.json`.
 
 Un verdict rendu ne change plus (spec § 5.5) : il est gardé dans `labo/sorties/registre/verdicts.json`
-(une entrée par identité, on ne fait qu'ajouter) et repris tel quel aux passages suivants ; seuls les
-essais nouveaux sont jugés, mais le test du hasard rejoue toujours tout le registre de la version.
+(une entrée par identité et version de barre, on ne fait qu'ajouter) et repris tel quel aux passages
+suivants de la même version ; seuls les essais sans verdict sur cette version sont jugés, mais le test
+du hasard rejoue toujours tout le registre de la version. Le coffre, lui, ne s'ouvre qu'une fois par
+identité : une ouverture déjà enregistrée dans `coffre.json` est reprise telle quelle.
 
 Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'unité de chaque essai
 (le test du hasard construit ses séries de contrôle sur ces mêmes minutes).
@@ -137,7 +139,9 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     else:
         ancres.ecrire(entrees, barre, couts, chemins.donnees, chemins.registre, cal, chemins.ancres)
 
-    rendus = {r["identite"]: r for r in _lire_liste(chemins.verdicts)}
+    rendus = {  # un verdict ne vaut que pour la version de barre qui l'a rendu
+        r["identite"]: r for r in _lire_liste(chemins.verdicts) if r["barre_version"] == barre["version"]
+    }
     par_unite: dict[str, dict] = {}
     nouveaux: dict[str, tuple] = {}  # identité -> (classe de la stratégie, unité) des essais à juger
     verdicts = []
@@ -172,6 +176,7 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
             tout_le_registre, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
             racine=chemins.registre, cal=cal, processus=processus,
         )
+        ouverts = {o["identite"]: o["resultat"] for o in coffre.ouvertures(chemins.coffre)}
         for v in sorted(gardes, key=lambda v: v["score"], reverse=True):
             a, b = sum(m >= v["score"] for m in meilleurs), len(meilleurs)
             v["part_de_hasard"] = f"{a}/{b}"
@@ -179,14 +184,15 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
                 v["motif"] = f"part de hasard {a}/{b} > {_seuil(barre['hasard_max'])}"
                 continue
             v["verdict"] = "retenue"
-            famille, unite = nouveaux[v["identite"]]
-            resultat = coffre.ouvrir(
-                v["identite"], par_unite[unite]["coffre"], famille(unite), v["params"], couts, barre,
-                chemin=chemins.coffre,
-            )
+            # Le coffre ne s'ouvre qu'une fois par identité, toutes versions confondues :
+            # une ouverture déjà enregistrée donne son résultat, sans rouvrir.
+            resultat = ouverts.get(v["identite"])
             if resultat is None:
-                v["motif"] = coffre.MOTIF_DEJA_OUVERT
-                continue
+                famille, unite = nouveaux[v["identite"]]
+                resultat = coffre.ouvrir(
+                    v["identite"], par_unite[unite]["coffre"], famille(unite), v["params"], couts, barre,
+                    chemin=chemins.coffre,
+                )
             v["coffre"] = resultat
             v["motif"] = resultat["motif"]
             if resultat["passe"]:
