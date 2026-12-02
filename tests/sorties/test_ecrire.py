@@ -72,10 +72,12 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert apercu["interrupteur"] == "éteint"
     assert apercu["verdicts"] == {"jetee": 1, "gardee": 1, "retenue": 1, "confirmee": 1}
     assert apercu["source_horodatage"] == "2026-12-02T22:30:00+00:00"
-    assert apercu["strategies"] == 3
+    assert apercu["strategies"] == 4
 
     cartes = _lire(tmp_path, "cartes")["cartes"]
-    assert {c["id"] for c in cartes} == {"pause", "barre", "londres"} and all(c["idee"] for c in cartes)
+    assert {c["id"] for c in cartes} == {"pause", "barre", "londres", "newyork"} and all(
+        c["idee"] for c in cartes
+    )
 
     strat = {s["id"]: s for s in _lire(tmp_path, "strategies")["strategies"]}
     meilleur = strat["pause"]["unites"]["1j"]
