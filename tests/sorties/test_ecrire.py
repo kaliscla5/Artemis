@@ -67,17 +67,23 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
         assert "etape" in sortie
     assert _lire(tmp_path, "papier")["etape"] == 2 and _lire(tmp_path, "agents")["etape"] == 4
     assert _lire(tmp_path, "papier")["etat"] == "pas encore branché"
+    agents = _lire(tmp_path, "agents")
+    assert agents["etat"] == "pas encore branché"
+    assert agents["contrat"] == "labo/strategies/CONTRAT.md"
+    assert [e["id"] for e in agents["etapes"]] == [1, 2, 3, 4]
+    assert agents["etapes"][0]["nom"] == "labo_utile"
+    assert agents["etapes"][-1]["nom"] == "agents_recherche"
 
     apercu = _lire(tmp_path, "apercu")
     assert apercu["interrupteur"] == "éteint"
     assert apercu["verdicts"] == {"jetee": 1, "gardee": 1, "retenue": 1, "confirmee": 1}
     assert apercu["source_horodatage"] == "2026-12-02T22:30:00+00:00"
-    assert apercu["strategies"] == 7
+    assert apercu["strategies"] == 8
 
     cartes = _lire(tmp_path, "cartes")["cartes"]
-    assert {c["id"] for c in cartes} == {"pause", "barre", "londres", "newyork", "sweep", "tjr", "orc"} and all(
-        c["idee"] for c in cartes
-    )
+    assert {c["id"] for c in cartes} == {
+        "pause", "barre", "londres", "newyork", "sweep", "tjr", "orc", "pullback",
+    } and all(c["idee"] for c in cartes)
 
     strat = {s["id"]: s for s in _lire(tmp_path, "strategies")["strategies"]}
     meilleur = strat["pause"]["unites"]["1j"]

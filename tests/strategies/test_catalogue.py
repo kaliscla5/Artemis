@@ -18,6 +18,7 @@ UNITES_FAMILLES = {
     "sweep": ("15min", "1h"),
     "tjr": ("15min",),
     "orc": ("15min",),
+    "pullback": ("15min",),
 }
 PAS = {"1j": "1D", "1h": "1h", "15min": "15min"}
 

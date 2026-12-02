@@ -30,6 +30,8 @@ from labo.donnees.unites import reechantillonner
 from labo.juge import ancres, coffre, registre
 from labo.juge.barre import charger_barre
 from labo.juge.hasard import meilleurs_par_serie
+from labo.juge.iteration import prochaines, resume_utile
+from labo.juge.proximite import proximite
 from labo.juge.zones import ZONES_JUGEES, juger_essai
 from labo.moteur.couts import Couts
 from labo.strategies.catalogue import catalogue
@@ -202,7 +204,25 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     neufs = [v for v in verdicts if v["identite"] in nouveaux]
     for v in neufs:
         v["juge_le"] = horodatage
+    # Proximité / itération : feedback pour apprendre, sans toucher à la barre ni aux motifs.
+    proximites = {
+        v["identite"]: proximite(
+            {
+                "garde": v["verdict"] != "jetee",
+                "motif": v.get("motif") or "",
+                "recherche": v.get("recherche"),
+                "validation": v.get("validation"),
+            },
+            barre,
+        )
+        for v in verdicts
+    }
+    for v in verdicts:
+        v["proximite"] = proximites[v["identite"]]
+    prochaines_liste = prochaines(verdicts, proximites)
+    labo = resume_utile(verdicts, proximites, prochaines_liste)
     compte = {k: sum(v["verdict"] == k for v in verdicts) for k in ("jetee", "gardee", "retenue", "confirmee")}
+    rangs = labo["par_rang"]
     sortie = {
         "horodatage": horodatage,
         "barre_version": barre["version"],
@@ -212,10 +232,14 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
         "confirmes": compte["confirmee"],
         "jetes": compte["jetee"],
         "verdicts": verdicts,
+        "prochaines": prochaines_liste,
+        "labo_utile": labo,
         "texte": (
             f"{_pluriel(len(verdicts), 'essai')} sur la barre v{barre['version']} : "
             f"{_pluriel(compte['confirmee'], 'confirmée')}, {_pluriel(compte['retenue'], 'retenue')}, "
-            f"{_pluriel(compte['gardee'], 'gardée')}, {_pluriel(compte['jetee'], 'jetée')}."
+            f"{_pluriel(compte['gardee'], 'gardée')}, {_pluriel(compte['jetee'], 'jetée')} "
+            f"(proches {rangs.get('proche', 0)}, loin {rangs.get('loin', 0)}, "
+            f"morts {rangs.get('mort', 0)})."
         ),
     }
     # Écrits seulement une fois tout le passage réussi : les verdicts d'abord, puis le résumé.
