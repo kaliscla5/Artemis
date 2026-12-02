@@ -2082,5 +2082,33 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T18:05:29+00:00"
+  },
+  {
+    "identite": "12fbbae568a15a5c4c3f723d5aa6b0ab8adca96e42cc66f14141bb86418d39c2",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/2eae46fc382665c3c922832099553779adf1f16360adbbf354c253c381dba0e4.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.6,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T20:01:43+00:00"
+  },
+  {
+    "identite": "d4cc4c0e5f52288ff2168847d0f7e7d894315fd04b605e870a641023b3560170",
+    "strategie_id": "pausegain-1j",
+    "famille": "Pausegain",
+    "module_source": "sources/2eae46fc382665c3c922832099553779adf1f16360adbbf354c253c381dba0e4.py",
+    "unite": "1j",
+    "params": {
+      "amplitude": 1.8,
+      "pause": 3,
+      "tenue": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T20:01:43+00:00"
   }
 ]
