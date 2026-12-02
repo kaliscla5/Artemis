@@ -1,13 +1,47 @@
 {
-  "horodatage": "2026-12-02T12:20:11.116625+00:00",
+  "horodatage": "2026-12-02T12:31:09.661235+00:00",
   "etape": 1,
-  "etat": "incomplet",
-  "erreur": "coût inconnu : spread_par_heure",
-  "valeurs": {
-    "spread_par_heure": {},
-    "glissement": null,
-    "swap_long": null,
-    "swap_court": null
+  "etat": "complet",
+  "spread_par_heure": {
+    "valeurs": {
+      "00": 0.11,
+      "01": 0.11,
+      "02": 0.11,
+      "03": 0.11,
+      "04": 0.11,
+      "05": 0.11,
+      "06": 0.11,
+      "07": 0.11,
+      "08": 0.11,
+      "09": 0.11,
+      "10": 0.11,
+      "11": 0.11,
+      "12": 0.11,
+      "13": 0.11,
+      "14": 0.11,
+      "15": 0.11,
+      "16": 0.11,
+      "17": 0.11,
+      "18": 0.11,
+      "19": 0.11,
+      "20": 0.11,
+      "21": 0.11,
+      "22": 0.11,
+      "23": 0.11
+    },
+    "origine": "couts.json"
+  },
+  "glissement": {
+    "valeur": 0.055,
+    "origine": "couts.json"
+  },
+  "swap_long": {
+    "valeur": -0.6369,
+    "origine": "couts.json"
+  },
+  "swap_court": {
+    "valeur": 0.2561,
+    "origine": "couts.json"
   },
   "source_horodatage": "2026-12-02T12:07:24.202452+00:00"
 }

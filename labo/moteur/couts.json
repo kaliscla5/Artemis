@@ -1,7 +1,13 @@
 {
-  "spread_par_heure": {},
-  "glissement": null,
-  "swap_long": null,
-  "swap_court": null,
-  "source": "à remplir par Kalis ou par la sonde"
+  "spread_par_heure": {
+    "0": 0.11, "1": 0.11, "2": 0.11, "3": 0.11, "4": 0.11, "5": 0.11,
+    "6": 0.11, "7": 0.11, "8": 0.11, "9": 0.11, "10": 0.11, "11": 0.11,
+    "12": 0.11, "13": 0.11, "14": 0.11, "15": 0.11, "16": 0.11, "17": 0.11,
+    "18": 0.11, "19": 0.11, "20": 0.11, "21": 0.11, "22": 0.11, "23": 0.11
+  },
+  "glissement": 0.055,
+  "swap_long": -0.6369,
+  "swap_court": 0.2561,
+  "frais_ouverture_par_once": 0.04,
+  "source": "Fiche TradeLocker XAUUSD, 2 déc. 2026, 13:29 Paris. Offre 3637,56, demande 3637,67, écart 11 = 0,11 USD par once. Une seule lecture, recopiée sur chaque heure. Lot de 100 onces : swap achat -63,69 USD et swap vente 25,61 USD, ramenés à l'once. Glissement = demi-écart, règle déjà écrite. Frais d'ouverture 4 USD par lot = 0,04 par once : noté, pas encore prélevé par le moteur."
 }
