@@ -401,7 +401,7 @@
       tickClock();
       setInterval(tickClock, 1000);
 
-      // Cours or (spot public) ~10 s — affichage partout ; le labo garde la close TradeLocker.
+      // Cours or (spot public) ~1 s — affichage partout ; le labo garde la close TradeLocker.
       var coursEtat = { prix: null, iso: null, source: null, ok: false };
       function formaterCours(n) {
         if (n === null || n === undefined || isNaN(Number(n))) return "—";
@@ -430,11 +430,14 @@
         });
         document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
           n.textContent = coursEtat.ok
-            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot public, maj ~10 s — close labo TradeLocker à part")
+            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot public, maj ~1 s — close labo TradeLocker à part")
             : "Cours XAUUSD en cours de lecture…";
         });
       }
+      var coursEnVol = false;
       function lireCoursSpot() {
+        if (coursEnVol) return Promise.resolve();
+        coursEnVol = true;
         return fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
           .then(function (j) {
@@ -443,10 +446,12 @@
               return;
             }
             throw new Error("réponse vide");
-          });
+          })
+          .finally(function () { coursEnVol = false; });
       }
       function boucleCours() {
         lireCoursSpot().catch(function () {
+          coursEnVol = false;
           document.querySelectorAll("[data-cours-prix]").forEach(function (n) {
             if (!coursEtat.ok) n.textContent = "—";
             n.classList.add("stale");
@@ -460,7 +465,7 @@
         });
       }
       boucleCours();
-      setInterval(boucleCours, 10 * 1000);
+      setInterval(boucleCours, 1000);
 
       document.getElementById("par-resultat").addEventListener("click", function () {
         document.body.classList.add("par-result");
@@ -683,7 +688,7 @@
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Spot public rafraîchi ~10 s sur toute la salle. Méthode Jessie. Rien n’est envoyé.");
+          phrases.push("Spot public rafraîchi ~1 s sur toute la salle. Méthode Jessie. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
         },
@@ -777,7 +782,7 @@
           corps.appendChild(bandeauR);
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var s = r.sources || {};
-          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~10 s sur la salle (affichage).", "cours", "ok"));
+          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~1 s sur la salle (affichage).", "cours", "ok"));
           corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
           corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
@@ -1040,7 +1045,7 @@
           var detail = m.robot_detail || {};
           if (detail.texte) corps.appendChild(ligne("Battement", detail.texte, detail.etat || "", detail.etat === "en_marche" ? "ok" : "no"));
           corps.appendChild(ligne("Ordre réel", m.interrupteur_ordre_reel ? "allumé" : "éteint", m.interrupteur_ordre_reel ? "danger" : "éteint", "no"));
-          corps.appendChild(el("p", "lede", "Live réel verrouillé. Spot public ~10 s en haut de page. Aucune clé dans le dépôt."));
+          corps.appendChild(el("p", "lede", "Live réel verrouillé. Spot public ~1 s en haut de page. Aucune clé dans le dépôt."));
         }
       };
 
