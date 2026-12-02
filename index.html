@@ -589,14 +589,14 @@
         if (lectureEnCours) return;
         lectureEnCours = true;
         if (!silencieux) detailEl.textContent = "Lecture de la collecte.";
-        var api = apiDepot("collecte.json");
+        var api = apiDepot("ancien/collecte.json");
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
             if (!reponse.ok) throw new Error("api " + reponse.status);
             return reponse.json();
           })
           .catch(function () {
-            return fetch("collecte.json", { cache: "no-store" }).then(function (reponse) {
+            return fetch("ancien/collecte.json", { cache: "no-store" }).then(function (reponse) {
               if (!reponse.ok) throw new Error("fichier " + reponse.status);
               return reponse.json();
             });
@@ -629,14 +629,14 @@
         var detail = document.getElementById("setups-detail");
         var liste = document.getElementById("setups-liste");
         if (!silencieux) detail.textContent = "Lecture des setups.";
-        var api = apiDepot("setups.json");
+        var api = apiDepot("ancien/setups.json");
         fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
           .then(function (reponse) {
             if (!reponse.ok) throw new Error("api " + reponse.status);
             return reponse.json();
           })
           .catch(function () {
-            return fetch("setups.json", { cache: "no-store" }).then(function (reponse) {
+            return fetch("ancien/setups.json", { cache: "no-store" }).then(function (reponse) {
               if (!reponse.ok) throw new Error("fichier " + reponse.status);
               return reponse.json();
             });
