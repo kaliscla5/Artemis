@@ -1875,5 +1875,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T14:28:31+00:00"
+  },
+  {
+    "identite": "4f11b8e9f93d2b144dff4614d0cfd063ba166240331bc4d03d4f8670b02504fd",
+    "strategie_id": "newyork-15min",
+    "famille": "Newyork",
+    "module_source": "sources/b152bcb08fb342989432f37426abb52efdde100441f2b725003231c356b11381.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T14:45:50+00:00"
   }
 ]
