@@ -1985,5 +1985,36 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T17:05:47+00:00"
+  },
+  {
+    "identite": "81d4741318c42681b29ac28801dba4f2e902b8905376505ddf880a1037d73724",
+    "strategie_id": "orc-15min",
+    "famille": "Orc",
+    "module_source": "sources/69df43682ebf1648e4730854ae062abeb17e37b717116f521051c939b407b91f.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 2.0
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T17:14:25+00:00"
+  },
+  {
+    "identite": "2673d17166e3f9a6c2f8b39e04d11d6c91b4756ac8a6541230b66243f4b7369d",
+    "strategie_id": "tjr-15min",
+    "famille": "Tjr",
+    "module_source": "sources/fb94e0c02d0438fc53694f19aa427292cfb9f43c7382578cf0e83a6daea01896.py",
+    "unite": "15min",
+    "params": {
+      "breakeven_r": 1.0,
+      "heure_sortie": 22,
+      "mss_barres": 8,
+      "objectif_r": 2.0,
+      "swing": 5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T17:14:25+00:00"
   }
 ]
