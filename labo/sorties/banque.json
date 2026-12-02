@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T14:28:51.025202+00:00",
+  "horodatage": "2026-12-02T14:46:12.797053+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -274,6 +274,17 @@
     },
     {
       "strategie_id": "londres-15min",
+      "params": {
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "newyork-15min",
       "params": {
         "ema": 200,
         "heure_sortie": 22,
@@ -1475,5 +1486,5 @@
   "gardees": [],
   "retenues": [],
   "confirmees": [],
-  "source_horodatage": "2026-12-02T14:28:50+00:00"
+  "source_horodatage": "2026-12-02T14:46:12+00:00"
 }

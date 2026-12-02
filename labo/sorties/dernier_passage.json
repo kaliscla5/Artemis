@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-02T14:28:50+00:00",
+  "horodatage": "2026-12-02T14:46:12+00:00",
   "barre_version": 2,
-  "essais": 136,
+  "essais": 137,
   "gardes": 0,
   "retenus": 0,
   "confirmes": 0,
-  "jetes": 136,
+  "jetes": 137,
   "verdicts": [
     {
       "identite": "616bd54c8cce8f395322c6592e013872bb1c78f36649eaf8b66f57ba5596269f",
@@ -819,6 +819,36 @@
       "part_de_hasard": null,
       "coffre": null,
       "juge_le": "2026-12-02T14:28:50+00:00"
+    },
+    {
+      "identite": "4f11b8e9f93d2b144dff4614d0cfd063ba166240331bc4d03d4f8670b02504fd",
+      "strategie_id": "newyork-15min",
+      "params": {
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 1.5
+      },
+      "barre_version": 2,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 391,
+        "resultat_usd": -2464.072003441944,
+        "resultat_pct": -24.64072003441944,
+        "perte_max_pct": 35.27186315884015,
+        "gagnants_pct": 41.432225063938624
+      },
+      "validation": {
+        "trades": 100,
+        "resultat_usd": 674.6067846860558,
+        "resultat_pct": 6.746067846860558,
+        "perte_max_pct": 5.919964734062749,
+        "gagnants_pct": 50.0
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-02T14:46:12+00:00"
     },
     {
       "identite": "d2025496372ac205af9b4316c8f44633489422d06c6a3979c30b3534fb44d045",
@@ -4061,5 +4091,5 @@
       "juge_le": "2026-12-02T13:26:06+00:00"
     }
   ],
-  "texte": "136 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 136 jetées."
+  "texte": "137 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 137 jetées."
 }
