@@ -5,6 +5,10 @@
 mesure la part de hasard des gardés, ouvre le coffre de ceux qui la passent et écrit
 `labo/sorties/dernier_passage.json`.
 
+Un verdict rendu ne change plus (spec § 5.5) : il est gardé dans `labo/sorties/registre/verdicts.json`
+(une entrée par identité, on ne fait qu'ajouter) et repris tel quel aux passages suivants ; seuls les
+essais nouveaux sont jugés, mais le test du hasard rejoue toujours tout le registre de la version.
+
 Les bougies de chaque zone sont lues en minutes, puis rééchantillonnées à l'unité de chaque essai
 (le test du hasard construit ses séries de contrôle sur ces mêmes minutes).
 """
@@ -41,6 +45,7 @@ class _Chemins:
         self.sonde = self.sorties / "sonde.json"
         self.registre = self.sorties / "registre"
         self.coffre = self.registre / "coffre.json"
+        self.verdicts = self.registre / "verdicts.json"
         self.dernier_passage = self.sorties / "dernier_passage.json"
         self.donnees = self.racine / "donnees"
 
@@ -95,6 +100,10 @@ def _bougies_zone(chemins: _Chemins, barre: dict, zone: str) -> pd.DataFrame:
     return bougies
 
 
+def _lire_liste(chemin: Path) -> list[dict]:
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else []
+
+
 def _seuil(x: float) -> str:
     return f"{x:g}".replace(".", ",")
 
@@ -128,31 +137,36 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
     else:
         ancres.ecrire(entrees, barre, couts, chemins.donnees, chemins.registre, cal, chemins.ancres)
 
+    rendus = {r["identite"]: r for r in _lire_liste(chemins.verdicts)}
     par_unite: dict[str, dict] = {}
-    familles = {}  # identité -> classe de la stratégie, pour une instance neuve au coffre
+    nouveaux: dict[str, tuple] = {}  # identité -> (classe de la stratégie, unité) des essais à juger
     verdicts = []
     for essai, entree in zip(essais, entrees):
+        if entree["identite"] in rendus:  # un verdict rendu ne change plus
+            verdicts.append(rendus[entree["identite"]])
+            continue
         unite = entree["unite"]
         if unite not in par_unite:
             par_unite[unite] = {z: reechantillonner(b, unite, cal) for z, b in minutes.items()}
-        familles[entree["identite"]] = type(essai["strategie"])
-        strategie = familles[entree["identite"]](unite)  # instance neuve par essai
-        juge = juger_essai(par_unite[unite], strategie, essai["params"], couts, barre)
+        famille = type(essai["strategie"])
+        nouveaux[entree["identite"]] = (famille, unite)
+        juge = juger_essai(par_unite[unite], famille(unite), essai["params"], couts, barre)  # instance neuve
         verdicts.append({
             "identite": entree["identite"],
-            "strategie": entree["strategie_id"],
-            "unite": unite,
+            "strategie_id": entree["strategie_id"],
             "params": essai["params"],
+            "barre_version": barre["version"],
             "verdict": "gardee" if juge["garde"] else "jetee",
             "motif": juge["motif"],
-            "score": juge["score"],
             "recherche": juge["recherche"],
             "validation": juge["validation"],
+            "score": juge["score"],
             "part_de_hasard": None,
             "coffre": None,
+            "juge_le": None,
         })
 
-    gardes = [v for v in verdicts if v["verdict"] == "gardee"]
+    gardes = [v for v in verdicts if v["identite"] in nouveaux and v["verdict"] == "gardee"]
     if gardes:
         meilleurs = meilleurs_par_serie(
             tout_le_registre, {z: minutes[z] for z in ZONES_JUGEES}, couts, barre,
@@ -165,9 +179,10 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
                 v["motif"] = f"part de hasard {a}/{b} > {_seuil(barre['hasard_max'])}"
                 continue
             v["verdict"] = "retenue"
+            famille, unite = nouveaux[v["identite"]]
             resultat = coffre.ouvrir(
-                v["identite"], par_unite[v["unite"]]["coffre"], familles[v["identite"]](v["unite"]),
-                v["params"], couts, barre, chemin=chemins.coffre,
+                v["identite"], par_unite[unite]["coffre"], famille(unite), v["params"], couts, barre,
+                chemin=chemins.coffre,
             )
             if resultat is None:
                 v["motif"] = coffre.MOTIF_DEJA_OUVERT
@@ -177,9 +192,13 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
             if resultat["passe"]:
                 v["verdict"] = "confirmee"
 
+    horodatage = datetime.now(UTC).isoformat(timespec="seconds")
+    neufs = [v for v in verdicts if v["identite"] in nouveaux]
+    for v in neufs:
+        v["juge_le"] = horodatage
     compte = {k: sum(v["verdict"] == k for v in verdicts) for k in ("jetee", "gardee", "retenue", "confirmee")}
     sortie = {
-        "horodatage": datetime.now(UTC).isoformat(timespec="seconds"),
+        "horodatage": horodatage,
         "barre_version": barre["version"],
         "essais": len(verdicts),
         "gardes": compte["gardee"],
@@ -193,6 +212,10 @@ def executer(racine_depot: Path = RACINE_DEPOT, *, verifier_commit: bool = True,
             f"{_pluriel(compte['gardee'], 'gardée')}, {_pluriel(compte['jetee'], 'jetée')}."
         ),
     }
+    # Écrits seulement une fois tout le passage réussi : les verdicts d'abord, puis le résumé.
+    if neufs:
+        tous = _lire_liste(chemins.verdicts) + neufs
+        registre._ecrire_atomique(chemins.verdicts, json.dumps(tous, ensure_ascii=False, indent=2) + "\n")
     registre._ecrire_atomique(
         chemins.dernier_passage, json.dumps(sortie, ensure_ascii=False, indent=2) + "\n"
     )

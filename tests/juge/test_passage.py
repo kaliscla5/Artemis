@@ -135,7 +135,7 @@ def test_passage_complet_sur_donnees_synthetiques(depot):
     for v in resultat["verdicts"]:
         assert v["verdict"] in {"jetee", "gardee", "retenue", "confirmee"}
         assert v["motif"]
-    verdicts = {(v["strategie"], json.dumps(v["params"])): v for v in resultat["verdicts"]}
+    verdicts = {(v["strategie_id"], json.dumps(v["params"])): v for v in resultat["verdicts"]}
     assert verdicts[("perd-1h", "{}")]["verdict"] == "jetee"
     assert verdicts[("gagne-1h", '{"objectif": 1}')]["verdict"] == "gardee"
     assert verdicts[("gagne-1h", '{"objectif": 1}')]["part_de_hasard"] == "3/3"
@@ -153,12 +153,10 @@ def test_passage_complet_sur_donnees_synthetiques(depot):
     assert {o["identite"] for o in ouverts} == confirmees
     assert len(ouverts) == 2
 
-    # Second passage : les ancres reviennent, le coffre ne s'ouvre plus pour le même essai.
-    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
-    tendance = next(v for v in deuxieme["verdicts"] if v["strategie"] == "tendance-1h")
-    assert tendance["verdict"] == "retenue"
-    assert tendance["motif"] == "coffre déjà ouvert pour cet essai"
-    assert len(_lire(depot / "labo" / "sorties" / "registre" / "coffre.json")) == 2
+    rendus = _lire(depot / "labo" / "sorties" / "registre" / "verdicts.json")
+    assert rendus == resultat["verdicts"]
+    for v in rendus:
+        assert v["barre_version"] == 1 and v["juge_le"] == resultat["horodatage"]
 
 
 def test_ancre_qui_ne_revient_pas_arrete_sans_ecrire(depot):
@@ -213,3 +211,56 @@ def test_registre_committe_laisse_passer(depot):
     subprocess.run([*git, "add", "labo/sorties/registre"], check=True)
     subprocess.run([*git, "commit", "-q", "-m", "registre"], check=True)
     assert passage.executer(depot, processus=1)["essais"] == 4
+
+
+def _remplacer_validation_par_une_baisse(depot):
+    for jour in (date(2025, 1, 8), date(2025, 1, 9)):
+        (depot / "donnees" / "xauusd" / "tradelocker" / "2025" / f"{jour.isoformat()}.parquet").unlink()
+        n = 1440
+        c = 5000 - 0.5 * np.arange(1, n + 1) - (jour.day - 8) * 720
+        df = pd.DataFrame({
+            "t": pd.date_range(pd.Timestamp(jour, tz="UTC"), periods=n, freq="1min"),
+            "o": c + 0.5, "h": c + 0.5, "l": c, "c": c, "bid_c": c - 0.05, "ask_c": c + 0.05,
+        })
+        assert ecrire_jour(depot / "donnees", "tradelocker", jour, df[COLONNES])
+
+
+def test_verdict_deja_rendu_n_est_pas_recalcule(depot):
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    chemin_verdicts = depot / "labo" / "sorties" / "registre" / "verdicts.json"
+    avant = chemin_verdicts.read_bytes()
+
+    _remplacer_validation_par_une_baisse(depot)  # rejugé, tout serait en perte en validation
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+
+    assert deuxieme["verdicts"] == premier["verdicts"]
+    assert chemin_verdicts.read_bytes() == avant
+
+
+def test_confirmee_reste_confirmee(depot):
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+    for resultat in (premier, deuxieme):
+        tendance = next(v for v in resultat["verdicts"] if v["strategie_id"] == "tendance-1h")
+        assert tendance["verdict"] == "confirmee"
+        assert tendance["coffre"]["passe"] is True
+    assert deuxieme["confirmes"] == 2
+    assert len(_lire(depot / "labo" / "sorties" / "registre" / "coffre.json")) == 2
+
+
+def test_nouvel_essai_seul_est_juge(depot, monkeypatch):
+    passage.enregistrer_essais(depot)
+    premier = passage.executer(depot, verifier_commit=False, processus=1)
+    rendus = _lire(depot / "labo" / "sorties" / "registre" / "verdicts.json")
+    # Un essai disparaît du fichier des verdicts : il est rejugé, les autres sont repris tels quels.
+    perd = next(v for v in rendus if v["strategie_id"] == "perd-1h")
+    (depot / "labo" / "sorties" / "registre" / "verdicts.json").write_text(
+        json.dumps([v for v in rendus if v is not perd]), encoding="utf-8")
+    deuxieme = passage.executer(depot, verifier_commit=False, processus=1)
+    rejuge = next(v for v in deuxieme["verdicts"] if v["strategie_id"] == "perd-1h")
+    assert rejuge["verdict"] == "jetee"
+    assert rejuge["juge_le"] == deuxieme["horodatage"]
+    autres = [v for v in deuxieme["verdicts"] if v["strategie_id"] != "perd-1h"]
+    assert autres == [v for v in premier["verdicts"] if v["strategie_id"] != "perd-1h"]
