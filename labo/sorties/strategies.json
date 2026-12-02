@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:09:22.884034+00:00",
+  "horodatage": "2026-12-02T17:15:14.371639+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -165,6 +165,51 @@
         ],
         "objectif_r": [
           1.5
+        ],
+        "heure_sortie": [
+          22
+        ]
+      }
+    },
+    {
+      "id": "orc",
+      "description": "Continuation hors de la range d'ouverture New York (08:00–08:30 America/New_York), filtrée par la moyenne horaire. Stop à l'autre bord de l'OR, objectif en R, breakeven, sortie du soir.",
+      "unites": {
+        "15min": {
+          "params": {
+            "breakeven_r": 1.0,
+            "ema": 200,
+            "heure_sortie": 22,
+            "objectif_r": 2.0
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 425,
+            "resultat_usd": -2648.094306768904,
+            "resultat_pct": -26.48094306768904,
+            "perte_max_pct": 33.48497331687795,
+            "gagnants_pct": 32.0
+          },
+          "validation": {
+            "trades": 141,
+            "resultat_usd": 1126.3352616387951,
+            "resultat_pct": 11.263352616387952,
+            "perte_max_pct": 9.767481838271909,
+            "gagnants_pct": 31.914893617021278
+          },
+          "motif": "recherche en perte"
+        }
+      },
+      "grille": {
+        "ema": [
+          200
+        ],
+        "objectif_r": [
+          2.0
+        ],
+        "breakeven_r": [
+          1.0
         ],
         "heure_sortie": [
           22
@@ -341,7 +386,56 @@
           20
         ]
       }
+    },
+    {
+      "id": "tjr",
+      "description": "Balayage du range asiatique en killzone New York, retournement MSS, puis entrée sur retour dans le FVG. Stop sous/sur le balayage, objectif en R, breakeven, sortie du soir.",
+      "unites": {
+        "15min": {
+          "params": {
+            "breakeven_r": 1.0,
+            "heure_sortie": 22,
+            "mss_barres": 8,
+            "objectif_r": 2.0,
+            "swing": 5
+          },
+          "verdict": "jetee",
+          "score": null,
+          "recherche": {
+            "trades": 171,
+            "resultat_usd": -638.5263923693585,
+            "resultat_pct": -6.385263923693585,
+            "perte_max_pct": 14.589111494292284,
+            "gagnants_pct": 33.91812865497076
+          },
+          "validation": {
+            "trades": 46,
+            "resultat_usd": 1147.720825526002,
+            "resultat_pct": 11.47720825526002,
+            "perte_max_pct": 5.575321627413576,
+            "gagnants_pct": 41.30434782608695
+          },
+          "motif": "recherche en perte"
+        }
+      },
+      "grille": {
+        "swing": [
+          5
+        ],
+        "mss_barres": [
+          8
+        ],
+        "objectif_r": [
+          2.0
+        ],
+        "breakeven_r": [
+          1.0
+        ],
+        "heure_sortie": [
+          22
+        ]
+      }
     }
   ],
-  "source_horodatage": "2026-12-02T17:09:22+00:00"
+  "source_horodatage": "2026-12-02T17:15:13+00:00"
 }

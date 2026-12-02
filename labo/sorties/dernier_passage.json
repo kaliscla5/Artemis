@@ -1,11 +1,11 @@
 {
-  "horodatage": "2026-12-02T17:09:22+00:00",
+  "horodatage": "2026-12-02T17:15:13+00:00",
   "barre_version": 2,
-  "essais": 139,
+  "essais": 141,
   "gardes": 0,
   "retenus": 0,
   "confirmes": 0,
-  "jetes": 139,
+  "jetes": 141,
   "verdicts": [
     {
       "identite": "616bd54c8cce8f395322c6592e013872bb1c78f36649eaf8b66f57ba5596269f",
@@ -849,6 +849,37 @@
       "part_de_hasard": null,
       "coffre": null,
       "juge_le": "2026-12-02T14:46:12+00:00"
+    },
+    {
+      "identite": "81d4741318c42681b29ac28801dba4f2e902b8905376505ddf880a1037d73724",
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
+      },
+      "barre_version": 2,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 425,
+        "resultat_usd": -2648.094306768904,
+        "resultat_pct": -26.48094306768904,
+        "perte_max_pct": 33.48497331687795,
+        "gagnants_pct": 32.0
+      },
+      "validation": {
+        "trades": 141,
+        "resultat_usd": 1126.3352616387951,
+        "resultat_pct": 11.263352616387952,
+        "perte_max_pct": 9.767481838271909,
+        "gagnants_pct": 31.914893617021278
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-02T17:15:13+00:00"
     },
     {
       "identite": "d2025496372ac205af9b4316c8f44633489422d06c6a3979c30b3534fb44d045",
@@ -4153,7 +4184,39 @@
       "part_de_hasard": null,
       "coffre": null,
       "juge_le": "2026-12-02T17:09:22+00:00"
+    },
+    {
+      "identite": "2673d17166e3f9a6c2f8b39e04d11d6c91b4756ac8a6541230b66243f4b7369d",
+      "strategie_id": "tjr-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "barre_version": 2,
+      "verdict": "jetee",
+      "motif": "recherche en perte",
+      "recherche": {
+        "trades": 171,
+        "resultat_usd": -638.5263923693585,
+        "resultat_pct": -6.385263923693585,
+        "perte_max_pct": 14.589111494292284,
+        "gagnants_pct": 33.91812865497076
+      },
+      "validation": {
+        "trades": 46,
+        "resultat_usd": 1147.720825526002,
+        "resultat_pct": 11.47720825526002,
+        "perte_max_pct": 5.575321627413576,
+        "gagnants_pct": 41.30434782608695
+      },
+      "score": null,
+      "part_de_hasard": null,
+      "coffre": null,
+      "juge_le": "2026-12-02T17:15:13+00:00"
     }
   ],
-  "texte": "139 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 139 jetées."
+  "texte": "141 essais sur la barre v2 : 0 confirmée, 0 retenue, 0 gardée, 141 jetées."
 }

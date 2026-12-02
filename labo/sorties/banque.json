@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:09:22.884034+00:00",
+  "horodatage": "2026-12-02T17:15:14.371639+00:00",
   "etape": 1,
   "jetees": [
     {
@@ -289,6 +289,18 @@
         "ema": 200,
         "heure_sortie": 22,
         "objectif_r": 1.5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
+    },
+    {
+      "strategie_id": "orc-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "ema": 200,
+        "heure_sortie": 22,
+        "objectif_r": 2.0
       },
       "motif": "recherche en perte",
       "score": null,
@@ -1507,10 +1519,23 @@
       "motif": "recherche en perte",
       "score": null,
       "part_de_hasard": null
+    },
+    {
+      "strategie_id": "tjr-15min",
+      "params": {
+        "breakeven_r": 1.0,
+        "heure_sortie": 22,
+        "mss_barres": 8,
+        "objectif_r": 2.0,
+        "swing": 5
+      },
+      "motif": "recherche en perte",
+      "score": null,
+      "part_de_hasard": null
     }
   ],
   "gardees": [],
   "retenues": [],
   "confirmees": [],
-  "source_horodatage": "2026-12-02T17:09:22+00:00"
+  "source_horodatage": "2026-12-02T17:15:13+00:00"
 }

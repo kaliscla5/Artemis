@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:09:22.884034+00:00",
+  "horodatage": "2026-12-02T17:15:14.371639+00:00",
   "etape": 1,
   "cartes": [
     {
@@ -15,12 +15,20 @@
       "idee": "La cassure du range asiatique, filtrée par la tendance horaire, se joue à l'ouverture de New York et se ferme le soir."
     },
     {
+      "id": "orc",
+      "idee": "La petite range du début de New York, cassée dans le sens de la tendance horaire, porte souvent la continuation de la matinée américaine."
+    },
+    {
       "id": "pause",
       "idee": "Après une pause étroite, le prix poursuit souvent dans le sens qui la précède."
     },
     {
       "id": "sweep",
       "idee": "Un order block de quatre heures balayé puis repris donne souvent le début du vrai mouvement, avec un stop serré sous la mèche et une cible sur l'ancien extrême."
+    },
+    {
+      "id": "tjr",
+      "idee": "Quand la liquidité asiatique est balayée à New York puis le marché bascule, le retour dans le trou d'inefficience donne souvent le vrai départ."
     }
   ]
 }
