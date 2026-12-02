@@ -1861,5 +1861,19 @@
     },
     "source": "tradelocker",
     "enregistre_le": "2026-12-02T13:14:37+00:00"
+  },
+  {
+    "identite": "516e8dffa7ac9852ac8085173967324914f5ee2414002aa72e2614577736a121",
+    "strategie_id": "londres-15min",
+    "famille": "Londres",
+    "module_source": "sources/abb17d51801b97955db004cbdde14697cd6bd8be85a04a3520dfb47ee99862da.py",
+    "unite": "15min",
+    "params": {
+      "ema": 200,
+      "heure_sortie": 22,
+      "objectif_r": 1.5
+    },
+    "source": "tradelocker",
+    "enregistre_le": "2026-12-02T14:28:31+00:00"
   }
 ]
