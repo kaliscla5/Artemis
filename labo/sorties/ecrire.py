@@ -174,6 +174,11 @@ def _robot_etat(racine: Path) -> str:
     data = _lire(config) or {}
     if data.get("ordre_reel") or data.get("live"):
         return "erreur : live/ordre_reel ne doivent pas être allumés"
+    battement = _lire(racine / "labo" / "sorties" / "robot.json") or {}
+    if data.get("etat") == "en_marche" or battement.get("etat") == "en_marche":
+        return (
+            "démo en marche (garde-fou + stop avec l'ordre), interrupteur éteint — étape 2"
+        )
     return (
         "démo préparée (garde-fou + stop avec l'ordre), interrupteur éteint — étape 2"
     )
@@ -183,15 +188,23 @@ def _machines(sonde, donnees, passage, racine: Path) -> dict:
     def succes(h):
         return {"dernier_succes": h}
 
+    robot_json = _lire(racine / "labo" / "sorties" / "robot.json") or {}
     return {
         "workflows": {
             "donnees": succes((donnees or {}).get("horodatage")),
             "juge": succes((passage or {}).get("horodatage")),
             "sonde": succes((sonde or {}).get("mesure_le")),
+            "robot_demo": succes(robot_json.get("horodatage")),
         },
         "courtier": "TradeLocker démo, lecture seule",
         "robot": _robot_etat(racine),
         "interrupteur_ordre_reel": False,
+        "robot_detail": {
+            "etat": robot_json.get("etat") or (_lire(racine / "labo" / "robot" / "config.json") or {}).get("etat"),
+            "strategie_id": robot_json.get("strategie_id"),
+            "ordre": robot_json.get("ordre"),
+            "texte": robot_json.get("texte"),
+        },
     }
 
 
@@ -222,9 +235,15 @@ def _journal(racine: Path) -> dict | None:
     return _lire(racine / "labo" / "papier" / "journal.json")
 
 
-def _etapes_agents(labo_utile, confirmees: list, journal: dict | None, robot_prep: bool) -> list[dict]:
+def _etapes_agents(
+    labo_utile, confirmees: list, journal: dict | None, robot_prep: bool, robot_marche: bool
+) -> list[dict]:
     journal_ouvert = bool(journal and journal.get("etat") == "ouvert")
-    if robot_prep:
+    if robot_marche:
+        robot_etat, robot_fait = "fait", (
+            "Robot démo en marche : stop avec l'ordre, garde-fou, interrupteur réel éteint, live verrouillé."
+        )
+    elif robot_prep:
         robot_etat, robot_fait = "fait", (
             "Robot démo et garde-fous prêts : stop avec l'ordre, interrupteur éteint, live verrouillé."
         )
@@ -280,7 +299,11 @@ def _agents(passage, racine: Path) -> dict:
     prochaines = (passage or {}).get("prochaines") or []
     confirmees = [v for v in (passage or {}).get("verdicts", []) if v.get("verdict") == "confirmee"]
     journal = _journal(racine)
-    robot_prep = (racine / "labo" / "robot" / "config.json").exists()
+    config = _lire(racine / "labo" / "robot" / "config.json") or {}
+    robot_prep = bool(config)
+    robot_marche = config.get("etat") == "en_marche" or (
+        (_lire(racine / "labo" / "sorties" / "robot.json") or {}).get("etat") == "en_marche"
+    )
     return {
         "etat": "pas encore branché",
         "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -289,7 +312,7 @@ def _agents(passage, racine: Path) -> dict:
         ),
         "contrat": "labo/strategies/CONTRAT.md",
         "roles": ROLES_JESSE,
-        "etapes": _etapes_agents(labo, confirmees, journal, robot_prep),
+        "etapes": _etapes_agents(labo, confirmees, journal, robot_prep, robot_marche),
         "labo_utile": labo,
         "prochaines": prochaines,
         "source_horodatage": (passage or {}).get("horodatage"),

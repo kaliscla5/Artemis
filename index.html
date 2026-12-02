@@ -88,6 +88,11 @@
       border: 1px solid #2f6a48; background: var(--green-dim); color: var(--green);
       border-radius: 99px; padding: 3px 8px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
     }
+    #haut-cours { font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
+    #haut-cours.frais { color: var(--green); }
+    #haut-cours.stale { color: var(--gold); }
+    .cours-ligne { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+    .cours-ligne b { color: var(--text); font-variant-numeric: tabular-nums; }
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
     .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
     .view[hidden] { display: none; }
@@ -274,10 +279,13 @@
 
     <main class="main">
       <header class="topbar">
+        <div class="stat"><span>XAUUSD</span><b id="haut-cours" data-cours-prix>…</b></div>
+        <div class="stat"><span>Maj cours</span><b id="haut-cours-heure" data-cours-heure>…</b></div>
         <div class="stat"><span>Ronde</span><b id="haut-ronde">…</b></div>
         <div class="stat"><span>Décisions</span><b id="haut-decisions">…</b></div>
         <div class="clock"><span>Run</span><div id="run-clock">—:—:—</div></div>
         <span class="pill">Papier</span>
+        <span class="pill" id="pill-robot" hidden>Démo</span>
       </header>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
@@ -388,6 +396,67 @@
       }
       tickClock();
       setInterval(tickClock, 1000);
+
+      // Cours or (spot public) ~10 s — affichage partout ; le labo garde la close TradeLocker.
+      var coursEtat = { prix: null, iso: null, source: null, ok: false };
+      function formaterCours(n) {
+        if (n === null || n === undefined || isNaN(Number(n))) return "—";
+        return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function heureCours(iso) {
+        var d = new Date(iso);
+        if (!iso || isNaN(d)) return "—";
+        return new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(d);
+      }
+      function poserCours(prix, iso, source) {
+        coursEtat = { prix: prix, iso: iso, source: source || "spot", ok: prix != null };
+        var frais = iso && (Date.now() - new Date(iso).getTime() < 60000);
+        document.querySelectorAll("[data-cours-prix]").forEach(function (n) {
+          n.textContent = formaterCours(prix);
+          n.classList.toggle("frais", !!frais);
+          n.classList.toggle("stale", !frais);
+        });
+        document.querySelectorAll("[data-cours-heure]").forEach(function (n) {
+          n.textContent = heureCours(iso);
+        });
+        document.querySelectorAll("[data-cours-source]").forEach(function (n) {
+          n.textContent = source || "—";
+        });
+        document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
+          n.textContent = coursEtat.ok
+            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot public, maj ~10 s — close labo TradeLocker à part")
+            : "Cours XAUUSD en cours de lecture…";
+        });
+      }
+      function lireCoursSpot() {
+        return fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+          .then(function (j) {
+            if (j && j.price != null) {
+              poserCours(Number(j.price), j.updatedAt || new Date().toISOString(), "gold-api XAU/USD");
+              return;
+            }
+            throw new Error("réponse vide");
+          });
+      }
+      function boucleCours() {
+        lireCoursSpot().catch(function () {
+          document.querySelectorAll("[data-cours-prix]").forEach(function (n) {
+            if (!coursEtat.ok) n.textContent = "—";
+            n.classList.add("stale");
+            n.classList.remove("frais");
+          });
+          document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
+            n.textContent = coursEtat.ok
+              ? ("Dernier spot " + formaterCours(coursEtat.prix) + " · source indisponible un instant")
+              : "Cours spot indisponible — nouvelle tentative…";
+          });
+        });
+      }
+      boucleCours();
+      setInterval(boucleCours, 10 * 1000);
 
       document.getElementById("par-resultat").addEventListener("click", function () {
         document.body.classList.add("par-result");
@@ -584,13 +653,19 @@
           var don = a.donnees || {};
           var verdicts = a.verdicts;
           var total = verdicts ? Object.keys(verdicts).reduce(function (s, k) { return s + verdicts[k]; }, 0) : null;
-          corps.appendChild(tuiles([
+          var bandeau = el("p", "cours-ligne");
+          bandeau.setAttribute("data-cours-bandeau", "");
+          bandeau.textContent = "Cours XAUUSD en cours de lecture…";
+          corps.appendChild(bandeau);
+          var t = tuiles([
+            ["XAUUSD spot", coursEtat.ok ? formaterCours(coursEtat.prix) : "…"],
+            ["Close labo", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"],
             ["Jours de données", don.etat || nombre(don.jours, 0)],
-            ["Dernier cours clos", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"],
-            ["Stratégies", nombre(a.strategies, 0)],
             ["Confirmées", verdicts ? nombre(verdicts.confirmee || 0, 0) : "—"],
             ["Interrupteur", a.interrupteur || "—"]
-          ]));
+          ]);
+          t.children[0].querySelector("strong").setAttribute("data-cours-prix", "");
+          corps.appendChild(t);
           var phrases = [];
           if (don.etat) phrases.push("Données : " + don.etat + ".");
           else phrases.push("XAUUSD TradeLocker démo, du " + jour(don.periode && don.periode.premier) + " au " + jour(don.periode && don.periode.dernier) + ", " + nombre(don.bougies, 0) + " bougies minute.");
@@ -599,8 +674,9 @@
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Méthode Jessie : l’IA propose, le code juge. Première stratégie à la main. Rien n’est envoyé.");
+          phrases.push("Spot public rafraîchi ~10 s sur toute la salle. Méthode Jessie. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
+          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
         },
         lab: function (corps, d) {
           var don = d["donnees.json"], pas = d["dernier_passage.json"];
@@ -609,6 +685,11 @@
           var explain = document.getElementById("lab-explain");
           tiles.textContent = "";
           dessinerCourbes(pas);
+          var bandeauLab = el("p", "cours-ligne");
+          bandeauLab.setAttribute("data-cours-bandeau", "");
+          bandeauLab.textContent = "Cours XAUUSD en cours de lecture…";
+          corps.appendChild(bandeauLab);
+          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var utiles = (pas && pas.labo_utile) || {};
           var rangs = utiles.par_rang || {};
           var confirmees = pas ? (pas.confirmes || 0) : 0;
@@ -620,13 +701,14 @@
             });
           }
           var listeTiles = [
+            ["XAUUSD spot", coursEtat.ok ? formaterCours(coursEtat.prix) : "…"],
             ["Essais jugés", pas ? nombre(pas.essais, 0) : "—"],
             ["Confirmées", nombre(confirmees, 0)],
-            ["Retenues", nombre(retenus, 0)],
             ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ",")],
             ["Proches / morts", (rangs.proche || 0) + " / " + (rangs.mort || 0)]
           ];
           var wrap = tuiles(listeTiles);
+          if (wrap.firstChild) wrap.firstChild.querySelector("strong").setAttribute("data-cours-prix", "");
           while (wrap.firstChild) tiles.appendChild(wrap.firstChild);
 
           if (!pas) {
@@ -673,7 +755,7 @@
             var src = ((don.sources || {}).tradelocker) || {};
             corps.appendChild(ligne("XAUUSD", [
               don.texte || "",
-              "Dernière close : " + quand(don.dernier_cours && don.dernier_cours.t) + ", " + nombre(don.dernier_cours && don.dernier_cours.c) + ".",
+              "Dernière close labo : " + quand(don.dernier_cours && don.dernier_cours.t) + ", " + nombre(don.dernier_cours && don.dernier_cours.c) + ".",
               pluriel(src.jours || 0, "jour") + " stockés, " + pluriel((src.trous || []).length, "trou") + "."
             ], "lu", "ok"));
           }
@@ -681,7 +763,12 @@
         recherche: function (corps, d) {
           var r = d["recherche.json"];
           if (etatVide(r)) return direEtat(corps, r, "Sources");
+          var bandeauR = el("p", "cours-ligne");
+          bandeauR.setAttribute("data-cours-bandeau", "");
+          corps.appendChild(bandeauR);
+          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var s = r.sources || {};
+          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~10 s sur la salle (affichage).", "cours", "ok"));
           corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
           corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
@@ -788,6 +875,10 @@
         papier: function (corps, d) {
           var p = d["papier.json"];
           if (!p) return direEtat(corps, null, "Papier");
+          var bandeauP = el("p", "cours-ligne");
+          bandeauP.setAttribute("data-cours-bandeau", "");
+          corps.appendChild(bandeauP);
+          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var tagEtat = p.etat === "ouvert" ? "ok" : (p.etat === "en attente de décision" ? "" : "no");
           corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", tagEtat));
           var suivi = p.suivi || {};
@@ -922,7 +1013,11 @@
         machines: function (corps, d) {
           var m = d["machines.json"];
           if (etatVide(m)) return direEtat(corps, m, "Machines");
-          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde" };
+          var bandeauM = el("p", "cours-ligne");
+          bandeauM.setAttribute("data-cours-bandeau", "");
+          corps.appendChild(bandeauM);
+          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
+          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo" };
           Object.keys(m.workflows || {}).forEach(function (k) {
             var h = (m.workflows[k] || {}).dernier_succes;
             var vieux = ancienne(h);
@@ -930,9 +1025,13 @@
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
           var robot = m.robot || "—";
-          var robotTag = robot.indexOf("démo préparée") >= 0 ? "préparé" : "fermé";
-          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", robotTag, "no"));
+          var marche = robot.indexOf("en marche") >= 0;
+          var robotTag = marche ? "en marche" : (robot.indexOf("démo préparée") >= 0 ? "préparé" : "fermé");
+          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", robotTag, marche ? "ok" : "no"));
+          var detail = m.robot_detail || {};
+          if (detail.texte) corps.appendChild(ligne("Battement", detail.texte, detail.etat || "", detail.etat === "en_marche" ? "ok" : "no"));
           corps.appendChild(ligne("Ordre réel", m.interrupteur_ordre_reel ? "allumé" : "éteint", m.interrupteur_ordre_reel ? "danger" : "éteint", "no"));
+          corps.appendChild(el("p", "lede", "Live réel verrouillé. Spot public ~10 s en haut de page. Aucune clé dans le dépôt."));
         }
       };
 
@@ -1029,6 +1128,12 @@
           corps.textContent = "";
           corps.appendChild(ligne("Fichier", "Fichier illisible pour la page.", "erreur", "no"));
         }
+        if (!corps.querySelector("[data-cours-bandeau]")) {
+          var b = el("p", "cours-ligne");
+          b.setAttribute("data-cours-bandeau", "");
+          corps.insertBefore(b, corps.firstChild);
+        }
+        if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
       }
       function compteurs(d) {
         var pas = d["dernier_passage.json"];
@@ -1050,6 +1155,11 @@
         document.getElementById("point-recherche").hidden = !(r && !etatVide(r));
         var ag = d["agents.json"];
         document.getElementById("point-agents").hidden = !(ag && (ag.roles || []).length);
+        var m = d["machines.json"];
+        var pill = document.getElementById("pill-robot");
+        var marche = m && m.robot && String(m.robot).indexOf("en marche") >= 0;
+        pill.hidden = !marche;
+        if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
       }
 
       var tous = [];

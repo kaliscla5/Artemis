@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T20:42:38.240983+00:00",
+  "horodatage": "2026-12-02T20:52:19.202742+00:00",
   "etape": 4,
   "etat": "pas encore branché",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -54,7 +54,7 @@
       "id": 2,
       "nom": "robot_demo",
       "etat": "fait",
-      "fait": "Robot démo et garde-fous prêts : stop avec l'ordre, interrupteur éteint, live verrouillé."
+      "fait": "Robot démo en marche : stop avec l'ordre, garde-fou, interrupteur réel éteint, live verrouillé."
     },
     {
       "id": 3,
