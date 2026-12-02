@@ -364,6 +364,14 @@ def test_heure_absente_prend_le_spread_maximal():
     assert c.demi_spread(pd.Timestamp("2025-01-07 10:30", tz="UTC")) == pytest.approx(0.1)
 
 
+def test_spread_negatif_ou_infini_refuse(tmp_path):
+    chemin = _fichier_couts(tmp_path, swap_long=-0.2, swap_court=0.1)
+    with pytest.raises(ValueError, match="coût non valable"):
+        Couts.depuis_sonde({"spread_median_par_heure_utc": {"00": -0.2}}, chemin)
+    with pytest.raises(ValueError, match="coût non valable"):
+        Couts.depuis_sonde({"spread_median_par_heure_utc": {"00": float("inf")}}, chemin)
+
+
 def test_spread_vide_refuse():
     c = Couts({}, 0.1, 0.0, 0.0)
     with pytest.raises(ValueError, match="spread inconnu"):

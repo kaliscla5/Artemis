@@ -40,6 +40,8 @@ class Couts:
         if not spread:
             raise ValueError("coût inconnu : spread_par_heure")
         spread_par_heure = {int(h): float(v) for h, v in spread.items()}
+        for heure, valeur in spread_par_heure.items():
+            _rejeter_si_negatif_ou_infini(f"spread heure {heure}", valeur)
 
         valeurs = {}
         for champ in ("swap_long", "swap_court"):
@@ -53,4 +55,11 @@ class Couts:
         glissement = fichier.get("glissement")
         if glissement is None:
             glissement = statistics.median(spread_par_heure.values()) / 2
-        return cls(spread_par_heure, float(glissement), **valeurs)
+        glissement = float(glissement)
+        _rejeter_si_negatif_ou_infini("glissement", glissement)
+        return cls(spread_par_heure, glissement, **valeurs)
+
+
+def _rejeter_si_negatif_ou_infini(nom: str, valeur: float) -> None:
+    if valeur != valeur or valeur < 0 or valeur == float("inf"):
+        raise ValueError(f"coût non valable : {nom}")
