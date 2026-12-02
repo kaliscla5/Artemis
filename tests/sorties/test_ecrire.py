@@ -66,12 +66,19 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
         assert sortie["horodatage"] == "2026-12-03T08:00:00+00:00"
         assert "etape" in sortie
     assert _lire(tmp_path, "papier")["etape"] == 2 and _lire(tmp_path, "agents")["etape"] == 4
-    assert _lire(tmp_path, "papier")["etat"] == "pas encore branché"
+    papier = _lire(tmp_path, "papier")
+    assert papier["etat"] == "en attente de décision"
+    assert papier["confirmees"][0]["strategie_id"] == "pause-1j"
+    assert papier["live"]["etat"] == "verrouillé"
     agents = _lire(tmp_path, "agents")
     assert agents["etat"] == "pas encore branché"
     assert agents["contrat"] == "labo/strategies/CONTRAT.md"
+    assert [r["id"] for r in agents["roles"]] == [
+        "eclaireur", "lecteur", "resumeur", "faiseur", "moteur", "filtre",
+    ]
     assert [e["id"] for e in agents["etapes"]] == [1, 2, 3, 4]
     assert agents["etapes"][0]["nom"] == "labo_utile"
+    assert agents["etapes"][1]["etat"] == "suivant"
     assert agents["etapes"][-1]["nom"] == "agents_recherche"
 
     apercu = _lire(tmp_path, "apercu")
@@ -106,7 +113,7 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert machines["workflows"]["juge"]["dernier_succes"] == "2026-12-02T23:00:00+00:00"
     assert machines["workflows"]["sonde"]["dernier_succes"] == "2026-12-01T06:00:00+00:00"
     assert machines["courtier"] == "TradeLocker démo, lecture seule"
-    assert machines["robot"] == "pas encore branché, étape 2"
+    assert machines["robot"].startswith("prêt à brancher")
 
     recherche = _lire(tmp_path, "recherche")
     assert recherche["sources"]["tradelocker"]["etat"]

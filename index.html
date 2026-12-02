@@ -91,10 +91,15 @@
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
     .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
     .view[hidden] { display: none; }
-    .sheet-head {
-      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      padding: 14px 0 8px;
+    .chart {
+      flex: 1; min-height: 280px; display: flex; flex-direction: column;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
     }
+    .chart-head, .sheet-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding: 14px 16px 8px;
+    }
+    .sheet .sheet-head { padding: 14px 0 8px; }
     h1 {
       margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 500;
       letter-spacing: -0.02em; color: #fff;
@@ -102,14 +107,39 @@
     h2.bloc {
       margin: 18px 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.02em;
     }
-    .sheet-head p, .lede { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .chart-head p, .sheet-head p, .lede { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
     .lede { margin: 10px 0 0; }
     .ancienne { color: var(--gold); }
+    .toggles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
     .toggle {
       border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
       border-radius: 99px; padding: 5px 10px; font-size: 12px; flex: none;
     }
-    .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px; }
+    .toggle[aria-pressed="true"] { border-color: #3d4d42; background: #121a16; color: var(--text); }
+    .plot { position: relative; flex: 1; min-height: 220px; display: flex; flex-direction: column; }
+    .plot-labels {
+      display: grid; grid-template-columns: 51.8% 1fr; padding: 0 12px;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
+    .plot svg { flex: 1; width: 100%; height: 100%; display: block; min-height: 220px; }
+    .curve { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    body.par-result .curve { stroke: var(--result); }
+    body.par-type .curve { stroke: var(--type); }
+    .grid, .split, .bar { fill: none; vector-effect: non-scaling-stroke; }
+    .grid { stroke: var(--line-soft); stroke-width: 1; }
+    .split { stroke: #8ef0b4; stroke-width: 1.2; }
+    .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 3 4; }
+    .knot { fill: #f4fff8; }
+    .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; }
+    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 16px; height: 2px; border-radius: 2px; background: #e7ebf0; }
+    .swatch.passe { background: #b7f0c8; }
+    .swatch.or { background: var(--gold); }
+    .swatch.barre { background: repeating-linear-gradient(90deg, #5c6770 0 4px, transparent 4px 7px); }
+    .explain { margin: 0; padding: 0 16px 12px; max-width: 920px; }
+    .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     .tiles.four { grid-template-columns: repeat(4, 1fr); }
     .tile {
       background: #0c0f13; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px;
@@ -127,6 +157,7 @@
     .tile:nth-child(1) { box-shadow: inset 0 2px 0 var(--green); }
     .tile:nth-child(2) { box-shadow: inset 0 2px 0 var(--gold); }
     .tile:nth-child(5) { box-shadow: inset 0 2px 0 #d07a72; }
+    .foot { margin: 0; padding: 0 2px; }
     .sheet {
       flex: 1; min-height: 0; overflow: auto; background: var(--panel);
       border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px 18px;
@@ -152,17 +183,22 @@
     .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 620; }
     .card p { margin: 0 0 6px; color: #d5dbe2; }
     .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .rule {
+      font-family: var(--serif); font-size: 18px; line-height: 1.45; color: #fff; margin: 8px 0 12px;
+    }
     .vide { color: var(--muted); margin: 0 0 10px; }
+    .lab-liste { max-height: 220px; overflow: auto; }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
       .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cols, .row { grid-template-columns: 1fr; }
+      .cols, .row, .plot-labels { grid-template-columns: 1fr; }
+      .chart-head { flex-direction: column; }
       .topbar { gap: 12px; }
     }
   </style>
 </head>
-<body>
+<body class="par-result">
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -202,6 +238,7 @@
         <button class="item" type="button" data-nav="agents">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="5" r="1.6" fill="none" stroke="currentColor"/><circle cx="9.5" cy="5.5" r="1.3" fill="none" stroke="currentColor"/><path d="M1.8 11.2 c.6-2 2-2.8 3.2-2.8 s2.6.8 3.2 2.8 M8.2 8.6 c.8-.5 1.6-.6 2.4-.2 .9.6 1.2 1.6 1.4 2.8" fill="none" stroke="currentColor"/></svg>
           <span class="name">Agents</span>
+          <i class="dot" aria-hidden="true" id="point-agents" hidden></i>
         </button>
         <p class="group">Terrain</p>
         <button class="item" type="button" data-nav="papier">
@@ -228,19 +265,49 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="stat"><span>Données</span><b id="haut-donnees">…</b></div>
+        <div class="stat"><span>Ronde</span><b id="haut-ronde">…</b></div>
         <div class="stat"><span>Décisions</span><b id="haut-decisions">…</b></div>
+        <div class="clock"><span>Run</span><div id="run-clock">—:—:—</div></div>
         <span class="pill">Papier</span>
       </header>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
-          <div class="sheet">
-            <div class="sheet-head">
-              <div><h1 id="titre-lab">Lab</h1><p data-heure>Lecture en cours.</p></div>
-              <button class="toggle" type="button" id="recharger">Recharger</button>
+          <div class="chart">
+            <div class="chart-head">
+              <div>
+                <h1 id="titre-lab">Courbes d’equity</h1>
+                <p id="lab-lead" data-heure>Lecture en cours.</p>
+              </div>
+              <div class="toggles" role="group" aria-label="Affichage des courbes">
+                <button class="toggle" type="button" id="par-resultat" aria-pressed="true">Couleur par résultat</button>
+                <button class="toggle" type="button" id="par-type" aria-pressed="false">Couleur par famille</button>
+                <button class="toggle" type="button" id="recharger">Recharger</button>
+              </div>
             </div>
-            <div data-corps></div>
+            <div class="plot">
+              <div class="plot-labels">
+                <span>Recherche (IS) <em>vue</em></span>
+                <span>Validation (OOS)</span>
+              </div>
+              <svg viewBox="0 0 1000 480" preserveAspectRatio="none" role="img" aria-label="Courbes IS vers OOS du dernier passage">
+                <g class="grid"><path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000" /></g>
+                <g id="curves"></g>
+                <path class="bar" d="M518 230 H998" />
+                <path class="split" d="M518 24 V462" />
+                <circle class="knot" cx="518" cy="230" r="2.6" />
+              </svg>
+            </div>
+            <div class="legend">
+              <span class="key"><i class="swatch passe"></i> Confirmée</span>
+              <span class="key"><i class="swatch or"></i> Retenue / gardée</span>
+              <span class="key"><i class="swatch"></i> Jetée (échantillon)</span>
+              <span class="key"><i class="swatch barre"></i> Zéro</span>
+            </div>
+            <p class="explain" id="lab-explain">Chaque trait est à sa propre échelle, zéro sur la ligne verte. IS = recherche, OOS = validation. Coûts inclus. Aucun ordre.</p>
           </div>
+          <div class="tiles" id="lab-tiles" aria-live="polite"></div>
+          <p class="foot" id="lab-foot">Papier uniquement. Interrupteur éteint.</p>
+          <div class="sheet lab-liste"><div data-corps></div></div>
         </section>
         <section class="view" id="view-apercu" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -261,7 +328,7 @@
           <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-papier" hidden>
-          <div class="sheet"><div class="sheet-head"><div><h1>Papier</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Papier et live</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
         <section class="view" id="view-decisions" hidden>
           <div class="sheet"><div class="sheet-head"><div><h1>Décisions</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
@@ -278,6 +345,10 @@
   <script>
     (function () {
       var ids = ["apercu", "lab", "recherche", "cartes", "strategies", "banque", "agents", "papier", "decisions", "couts", "machines"];
+      var TYPE_COULEURS = {
+        pause: "#e7d48a", pausegain: "#b7f0c8", barre: "#9fd4ff", pullback: "#d0b8ff",
+        londres: "#f0c8b7", newyork: "#c8e0f0", sweep: "#e0c8f0", tjr: "#c8f0d8", orc: "#f0e0b8"
+      };
       function show(id) {
         if (ids.indexOf(id) < 0) id = "lab";
         ids.forEach(function (name) {
@@ -301,13 +372,31 @@
       show((location.hash || "#lab").slice(1));
       window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
-      // ---- Lecture des fichiers du labo ----
+      function tickClock() {
+        document.getElementById("run-clock").textContent = new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+        }).format(new Date());
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      document.getElementById("par-resultat").addEventListener("click", function () {
+        document.body.classList.add("par-result");
+        document.body.classList.remove("par-type");
+        this.setAttribute("aria-pressed", "true");
+        document.getElementById("par-type").setAttribute("aria-pressed", "false");
+      });
+      document.getElementById("par-type").addEventListener("click", function () {
+        document.body.classList.add("par-type");
+        document.body.classList.remove("par-result");
+        this.setAttribute("aria-pressed", "true");
+        document.getElementById("par-resultat").setAttribute("aria-pressed", "false");
+      });
+
       var DOSSIER = "labo/sorties/";
       var ANCIEN_MS = 36 * 3600 * 1000;
       var ETATS_VIDES = ["pas encore produit", "pas encore branché"];
 
-      // Le nom du dépôt vient de l'adresse de la page (kaliscla5.github.io/<dépôt>/),
-      // pour survivre au renommage Artemis -> Kratos.
       function apiDepot(fichier) {
         var hote = location.hostname.toLowerCase();
         var estGithubPages = hote === "github.io" || hote.endsWith(".github.io");
@@ -319,7 +408,6 @@
         if (!reponse.ok) throw new Error(String(reponse.status));
         return reponse.json();
       }
-      // Promesse du contenu du fichier, ou null s'il n'existe pas (ni par l'API, ni en relatif).
       function lire(nom) {
         var chemin = DOSSIER + nom;
         return fetch(apiDepot(chemin), { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
@@ -328,7 +416,6 @@
           .catch(function () { return null; });
       }
 
-      // ---- Mise en forme ----
       function quand(iso) {
         var d = new Date(iso);
         if (!iso || isNaN(d)) return "—";
@@ -356,6 +443,7 @@
       var VERDICTS = { jetee: "jetée", gardee: "gardée", retenue: "retenue", confirmee: "confirmée" };
       function verdict(v) { return VERDICTS[v] || v; }
       function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+      function famille(sid) { return String(sid || "").split("-")[0]; }
 
       function el(tag, classe, texte) {
         var e = document.createElement(tag);
@@ -378,7 +466,7 @@
           var a = el("article", "tile");
           a.appendChild(el("span", null, x[0]));
           var valeur = String(x[1]);
-          a.appendChild(el("strong", /^[\d\s ,.+−-]+$/.test(valeur) ? null : "mot", valeur));
+          a.appendChild(el("strong", /^[\d\s ,.+−%-]+$/.test(valeur) ? null : "mot", valeur));
           t.appendChild(a);
         });
         return t;
@@ -391,7 +479,6 @@
       }
       function bloc(titre) { return el("h2", "bloc", titre); }
 
-      // « Fichier du … · étape N », avec « donnée ancienne » au-delà de 36 h.
       function heureFichier(data, nom) {
         if (!data) return (nom ? nom + " : " : "") + "pas encore produit";
         var source = data.source_horodatage || data.horodatage;
@@ -404,6 +491,7 @@
       }
       function poserHeure(vue, morceaux) {
         var p = vue.querySelector("[data-heure]");
+        if (!p) return;
         p.textContent = "";
         morceaux.forEach(function (m, i) {
           if (i) p.appendChild(document.createTextNode(" ; "));
@@ -413,7 +501,6 @@
         });
         p.appendChild(document.createTextNode("."));
       }
-      // Fichier absent ou section pas encore construite : on le dit, avec l'étape, sans chiffre.
       function etatVide(data) {
         if (!data) return "pas encore produit";
         return ETATS_VIDES.indexOf(data.etat) >= 0 ? data.etat : null;
@@ -424,7 +511,64 @@
         corps.appendChild(ligne(quoi, texte, etat, "no"));
       }
 
-      // ---- Sections ----
+      function yPour(usd, echelle) {
+        var mid = 230, amp = 140;
+        if (!echelle) return mid;
+        return mid - (usd / echelle) * amp;
+      }
+      function cheminIsOos(isUsd, oosUsd) {
+        var echelle = Math.max(Math.abs(isUsd || 0), Math.abs(oosUsd || 0), 1);
+        var yIs = yPour(isUsd || 0, echelle);
+        var yOo = yPour(oosUsd || 0, echelle);
+        return "M 16 " + yIs.toFixed(1) + " L 518 230 L 988 " + yOo.toFixed(1);
+      }
+      function resultStroke(v) {
+        if (v.verdict === "confirmee") return "#b7f0c8";
+        if (v.verdict === "retenue" || v.verdict === "gardee") return "#e6d48a";
+        return "#e7ebf0";
+      }
+      function dessinerCourbes(pas) {
+        var g = document.getElementById("curves");
+        g.textContent = "";
+        if (!pas || !(pas.verdicts || []).length) return;
+        var nonJet = (pas.verdicts || []).filter(function (v) { return v.verdict !== "jetee"; });
+        var proches = (pas.verdicts || []).filter(function (v) {
+          return v.verdict === "jetee" && v.proximite && (v.proximite.rang === "proche" || v.proximite.rang === "garde");
+        }).slice(0, 8);
+        var echantillon = (pas.verdicts || []).filter(function (v) { return v.verdict === "jetee"; })
+          .sort(function (a, b) {
+            return Math.abs((b.recherche || {}).resultat_usd || 0) - Math.abs((a.recherche || {}).resultat_usd || 0);
+          }).slice(0, 6);
+        var vus = {};
+        function ajouter(v, epaisseur, opacite) {
+          var cle = v.identite || (v.strategie_id + JSON.stringify(v.params));
+          if (vus[cle]) return;
+          vus[cle] = true;
+          var isUsd = (v.recherche || {}).resultat_usd;
+          var oosUsd = (v.validation || {}).resultat_usd;
+          if (isUsd === undefined || oosUsd === undefined) return;
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("class", "curve");
+          path.setAttribute("d", cheminIsOos(isUsd, oosUsd));
+          path.setAttribute("stroke-width", String(epaisseur));
+          path.setAttribute("opacity", String(opacite));
+          path.style.setProperty("--result", resultStroke(v));
+          path.style.setProperty("--type", TYPE_COULEURS[famille(v.strategie_id)] || "#e7ebf0");
+          var t = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          t.textContent = v.strategie_id + " " + params(v.params) + " · IS " + nombre(isUsd) + " · OOS " + nombre(oosUsd) + " · " + verdict(v.verdict);
+          path.appendChild(t);
+          g.appendChild(path);
+        }
+        echantillon.forEach(function (v) { ajouter(v, 1.1, 0.45); });
+        proches.forEach(function (v) { ajouter(v, 1.2, 0.75); });
+        nonJet.sort(function (a, b) {
+          var ordre = { confirmee: 3, retenue: 2, gardee: 1 };
+          return (ordre[a.verdict] || 0) - (ordre[b.verdict] || 0);
+        }).forEach(function (v) {
+          ajouter(v, v.verdict === "confirmee" ? 1.7 : 1.35, 1);
+        });
+      }
+
       var rendus = {
         apercu: function (corps, d) {
           var a = d["apercu.json"];
@@ -435,7 +579,7 @@
             ["Jours de données", don.etat || nombre(don.jours, 0)],
             ["Dernier cours clos", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"],
             ["Stratégies", nombre(a.strategies, 0)],
-            ["Verdicts", total === null ? "pas encore produit" : nombre(total, 0)],
+            ["Confirmées", verdicts ? nombre(verdicts.confirmee || 0, 0) : "—"],
             ["Interrupteur", a.interrupteur || "—"]
           ]));
           var phrases = [];
@@ -446,43 +590,84 @@
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Rien n’est envoyé.");
+          phrases.push("Méthode Jessie : l’IA propose, le code juge. Première stratégie à la main. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
         },
         lab: function (corps, d) {
           var don = d["donnees.json"], pas = d["dernier_passage.json"];
-          var sources = (don && don.sources) || {};
-          var src = sources.tradelocker || sources[Object.keys(sources)[0]] || {};
-          var chiffres = [];
-          if (don) {
-            chiffres.push(["Dernier cours clos", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"]);
-            chiffres.push(["Jours stockés", nombre(src.jours, 0)]);
-            chiffres.push(["Trous signalés", nombre((src.trous || []).length, 0)]);
-          }
+          var tiles = document.getElementById("lab-tiles");
+          var foot = document.getElementById("lab-foot");
+          var explain = document.getElementById("lab-explain");
+          tiles.textContent = "";
+          dessinerCourbes(pas);
+          var utiles = (pas && pas.labo_utile) || {};
+          var rangs = utiles.par_rang || {};
+          var confirmees = pas ? (pas.confirmes || 0) : 0;
+          var retenus = pas ? (pas.retenus || 0) : 0;
+          var hasard = null;
           if (pas) {
-            chiffres.push(["Essais jugés", nombre(pas.essais, 0)]);
-            chiffres.push(["Confirmées", nombre(pas.confirmes, 0)]);
+            (pas.verdicts || []).forEach(function (v) {
+              if (v.verdict === "confirmee" && v.part_de_hasard != null) hasard = v.part_de_hasard;
+            });
           }
-          if (chiffres.length) corps.appendChild(tuiles(chiffres));
-          corps.appendChild(bloc("Données"));
-          if (!don) corps.appendChild(ligne("XAUUSD", "Pas encore produit, étape 1.", "pas encore produit", "no"));
-          else {
-            var lignes = [don.texte || ""];
-            if (don.dernier_cours) lignes.push("Dernière bougie close : " + quand(don.dernier_cours.t) + ", clôture " + nombre(don.dernier_cours.c) + ".");
-            corps.appendChild(ligne("XAUUSD", lignes, "lu", "ok"));
+          var listeTiles = [
+            ["Essais jugés", pas ? nombre(pas.essais, 0) : "—"],
+            ["Confirmées", nombre(confirmees, 0)],
+            ["Retenues", nombre(retenus, 0)],
+            ["Part de hasard", hasard == null ? "—" : String(hasard).replace(".", ",")],
+            ["Proches / morts", (rangs.proche || 0) + " / " + (rangs.mort || 0)]
+          ];
+          var wrap = tuiles(listeTiles);
+          while (wrap.firstChild) tiles.appendChild(wrap.firstChild);
+
+          if (!pas) {
+            explain.textContent = "Le juge n’a pas encore produit de passage.";
+            foot.textContent = "Papier uniquement. Interrupteur éteint. Aucun ordre.";
+          } else {
+            explain.textContent = "Barre v" + pas.barre_version + ". Chaque trait = une unité IS→OOS à sa propre échelle, zéro sur le trait vert. Échantillon de jetées + proches + gardées. Coûts inclus. Aucun ordre.";
+            foot.textContent = (pas.texte || "") + " Papier uniquement. Interrupteur éteint.";
           }
-          corps.appendChild(bloc("Dernier passage du juge"));
+
+          corps.appendChild(bloc("Ce qui n’est pas jeté"));
           if (!pas) corps.appendChild(ligne("Juge", "Pas encore produit, étape 1.", "pas encore produit", "no"));
           else {
-            corps.appendChild(ligne("Juge", [pas.texte || "", "Barre v" + pas.barre_version + "."], "fait", "ok"));
-            (pas.verdicts || []).filter(function (v) { return v.verdict !== "jetee"; })
-              .sort(function (x, y) { return (y.score || 0) - (x.score || 0); })
-              .slice(0, 6)
-              .forEach(function (v) {
-                corps.appendChild(ligne(v.strategie_id, params(v.params) + ". Score " + nombre(v.score) + " USD. " + (v.motif || ""), verdict(v.verdict), v.verdict === "confirmee" ? "ok" : ""));
+            var visibles = (pas.verdicts || []).filter(function (v) { return v.verdict !== "jetee"; })
+              .sort(function (x, y) { return (y.score || 0) - (x.score || 0); });
+            if (!visibles.length) corps.appendChild(el("p", "vide", "Tout a été jeté sur ce passage."));
+            visibles.forEach(function (v) {
+              var isUsd = (v.recherche || {}).resultat_usd;
+              var oosUsd = (v.validation || {}).resultat_usd;
+              corps.appendChild(ligne(
+                v.strategie_id,
+                [params(v.params) + ".", "IS " + nombre(isUsd) + " · OOS " + nombre(oosUsd) + (v.score != null ? " · score " + nombre(v.score) : "") + " USD.", v.motif || ""],
+                verdict(v.verdict),
+                v.verdict === "confirmee" ? "ok" : ""
+              ));
+            });
+            if (utiles.prochaine_hypothese) {
+              corps.appendChild(bloc("Prochaine hypothèse (labo utile)"));
+              corps.appendChild(ligne("Prochaine", utiles.prochaine_hypothese, "mémoire", "ok"));
+            }
+            if ((pas.prochaines || []).length) {
+              corps.appendChild(bloc("File d’hypothèses"));
+              pas.prochaines.slice(0, 5).forEach(function (p, i) {
+                corps.appendChild(ligne(
+                  p.strategie_id || ("#" + (i + 1)),
+                  [params(p.params) + ".", "Note " + nombre(p.note, 4) + " · " + (p.rang || "") + ".", p.suggestion || p.motif || ""],
+                  "file"
+                ));
               });
+            }
           }
-          corps.appendChild(el("p", "lede", "Lecture seule. Aucun ordre."));
+          if (don) {
+            corps.appendChild(bloc("Données"));
+            var src = ((don.sources || {}).tradelocker) || {};
+            corps.appendChild(ligne("XAUUSD", [
+              don.texte || "",
+              "Dernière close : " + quand(don.dernier_cours && don.dernier_cours.t) + ", " + nombre(don.dernier_cours && don.dernier_cours.c) + ".",
+              pluriel(src.jours || 0, "jour") + " stockés, " + pluriel((src.trous || []).length, "trou") + "."
+            ], "lu", "ok"));
+          }
         },
         recherche: function (corps, d) {
           var r = d["recherche.json"];
@@ -490,6 +675,7 @@
           var s = r.sources || {};
           corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
+          corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
           var c = r.comparaison || {};
           if (etatVide(c)) corps.appendChild(ligne("Sonde", "Pas encore produit.", "pas encore produit", "no"));
           else {
@@ -510,6 +696,7 @@
         strategies: function (corps, d) {
           var s = d["strategies.json"];
           if (etatVide(s)) return direEtat(corps, s, "Stratégies");
+          corps.appendChild(el("p", "rule", "Grille figée avant les résultats. Le moteur calcule, le filtre décide. Première stratégie à la main avant tout autopilote."));
           (s.strategies || []).forEach(function (x) {
             var grille = Object.keys(x.grille || {}).map(function (k) { return k + " " + x.grille[k].join(", ").replace(/\./g, ","); }).join(" · ");
             var lignes = [x.description, "Grille : " + grille + "."];
@@ -545,14 +732,80 @@
         },
         agents: function (corps, d) {
           var a = d["agents.json"];
-          if (etatVide(a)) return direEtat(corps, a, "Agents");
-          corps.appendChild(ligne("Agents", a.texte || "—", a.etat || ""));
+          if (!a) return direEtat(corps, null, "Agents");
+          corps.appendChild(el("p", "rule", a.devise || "L’IA propose, le code juge. Première stratégie à la main avant tout autopilote."));
+          corps.appendChild(bloc("Six rôles Jessie"));
+          (a.roles || []).forEach(function (r) {
+            corps.appendChild(ligne(r.role, r.fait, r.mode, r.mode === "juge" ? "ok" : ""));
+          });
+          if (!(a.roles || []).length) {
+            ["Éclaireur", "Lecteur", "Résumeur", "Faiseur", "Moteur", "Filtre"].forEach(function (nom, i) {
+              var modes = i < 4 ? "propose" : "juge";
+              corps.appendChild(ligne(nom, "Rôle Jessie — pas encore branché en autopilote.", modes, modes === "juge" ? "ok" : ""));
+            });
+          }
+          corps.appendChild(bloc("Ordre des étapes"));
+          corps.appendChild(ligne("Prérequis", a.prerequis || "—", a.etat || "", "no"));
+          (a.etapes || []).forEach(function (e) {
+            corps.appendChild(ligne(e.nom, e.fait, e.etat || "", e.etat === "fait" ? "ok" : (e.etat === "suivant" || e.etat === "attend_decision" ? "" : "no")));
+          });
+          var labo = a.labo_utile;
+          if (labo) {
+            corps.appendChild(bloc("Labo utile (mémoire)"));
+            var pr = labo.par_rang || {};
+            corps.appendChild(tuiles([
+              ["Proches", nombre(pr.proche || 0, 0)],
+              ["Loin", nombre(pr.loin || 0, 0)],
+              ["Morts", nombre(pr.mort || 0, 0)],
+              ["Gardés", nombre(pr.garde || 0, 0)]
+            ]));
+            if (labo.prochaine_hypothese) corps.appendChild(ligne("Prochaine", labo.prochaine_hypothese, "hypothèse", "ok"));
+            (labo.proches || []).slice(0, 6).forEach(function (p) {
+              corps.appendChild(ligne(p.strategie_id, "Note " + nombre(p.note, 4) + ". " + (p.motif || ""), "proche"));
+            });
+          }
+          if ((a.prochaines || []).length) {
+            corps.appendChild(bloc("Hypothèses en file"));
+            a.prochaines.slice(0, 5).forEach(function (p, i) {
+              corps.appendChild(ligne(
+                p.strategie_id || ("#" + (i + 1)),
+                [params(p.params) + ".", "Note " + nombre(p.note, 4) + ".", p.suggestion || p.motif || ""],
+                "file"
+              ));
+            });
+          }
+          corps.appendChild(ligne("Contrat", a.contrat || "labo/strategies/CONTRAT.md", "lu", "ok"));
         },
         papier: function (corps, d) {
           var p = d["papier.json"];
-          if (etatVide(p)) direEtat(corps, p, "Papier");
-          else corps.appendChild(ligne("Papier", p.texte || "—", p.etat || ""));
-          corps.appendChild(el("p", "lede", "Aucun ordre, même démo."));
+          if (!p) return direEtat(corps, null, "Papier");
+          corps.appendChild(ligne("État", p.texte || p.etat || "—", p.etat || "", p.etat === "en attente de décision" ? "" : "no"));
+          corps.appendChild(bloc("Confirmées — prêtes pour un journal"));
+          var conf = p.confirmees || [];
+          if (!conf.length) corps.appendChild(el("p", "vide", "Aucune confirmée. Le journal reste fermé."));
+          conf.forEach(function (c) {
+            var lignes = [params(c.params) + "."];
+            if (c.score != null) lignes.push("Score " + nombre(c.score) + " USD" + (c.part_de_hasard != null ? ", hasard " + c.part_de_hasard : "") + ".");
+            if (c.coffre) lignes.push("Coffre : " + nombre(c.coffre.resultat_usd) + " USD, DD " + nombre(c.coffre.perte_max_pct) + " %.");
+            lignes.push(c.motif || "");
+            corps.appendChild(carte(c.strategie_id, lignes));
+          });
+          if ((p.retenues || []).length) {
+            corps.appendChild(bloc("Retenues (pas le coffre)"));
+            p.retenues.forEach(function (c) {
+              corps.appendChild(carte(c.strategie_id, [params(c.params) + ".", c.motif || ""]));
+            });
+          }
+          corps.appendChild(bloc("Journal papier"));
+          if ((p.journal || []).length) {
+            p.journal.forEach(function (j) { corps.appendChild(ligne(j.id || "trade", j.texte || JSON.stringify(j), "journal")); });
+          } else {
+            corps.appendChild(el("p", "vide", "Vide. Kalis tranche dans Décisions (suivi-papier) avant d’ouvrir l’étape 3."));
+          }
+          var live = p.live || {};
+          corps.appendChild(bloc("Live"));
+          corps.appendChild(ligne("Live", live.texte || "verrouillé", live.etat || "verrouillé", "no"));
+          corps.appendChild(el("p", "lede", "Aucun ordre, même démo. Le live reste fermé tant que le papier n’a pas tenu."));
         },
         decisions: function (corps, d) {
           var x = d["decisions.json"];
@@ -591,7 +844,7 @@
           corps.appendChild(ligne("Spread", Object.keys(sp).sort().map(function (h) { return h + " h : " + nombre(sp[h], 3); }).join(" · ") || "—", (c.spread_par_heure || {}).origine || ""));
           corps.appendChild(ligne("Glissement", "Origine : " + ((c.glissement || {}).origine || "—") + ".", "", ""));
           corps.appendChild(ligne("Frais de nuit", "Achat : " + ((c.swap_long || {}).origine || "—") + ". Vente : " + ((c.swap_court || {}).origine || "—") + ".", "", ""));
-          corps.appendChild(el("p", "lede", "Unité : USD par once, heures en UTC."));
+          corps.appendChild(el("p", "lede", "Unité : USD par once, heures en UTC. Jessie : coûts affichés, pas de prix inventé."));
         },
         machines: function (corps, d) {
           var m = d["machines.json"];
@@ -620,8 +873,7 @@
         corps.textContent = "";
         var fichiers = FICHIERS[id];
         poserHeure(vue, fichiers.map(function (f) {
-          var h = heureFichier(d[f], fichiers.length > 1 ? NOMS_LAB[f] : null);
-          return h;
+          return heureFichier(d[f], fichiers.length > 1 ? NOMS_LAB[f] : null);
         }));
         try {
           if (fichiers.length === 1 && !d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
@@ -632,8 +884,8 @@
         }
       }
       function compteurs(d) {
-        var don = d["donnees.json"];
-        document.getElementById("haut-donnees").textContent = don ? quand(don.horodatage) : "pas encore produit";
+        var pas = d["dernier_passage.json"];
+        document.getElementById("haut-ronde").textContent = pas && pas.barre_version != null ? String(pas.barre_version) : "—";
         var dec = d["decisions.json"];
         var attente = dec && dec.en_attente ? dec.en_attente.length : 0;
         document.getElementById("haut-decisions").textContent = dec && !etatVide(dec) ? String(attente) : "—";
@@ -645,9 +897,12 @@
         var bb = document.getElementById("badge-banque");
         bb.textContent = String(gardes);
         bb.hidden = !gardes;
+        var don = d["donnees.json"];
         document.getElementById("point-lab").hidden = !(don && !ancienne(don.horodatage));
         var r = d["recherche.json"];
         document.getElementById("point-recherche").hidden = !(r && !etatVide(r));
+        var ag = d["agents.json"];
+        document.getElementById("point-agents").hidden = !(ag && (ag.roles || []).length);
       }
 
       var tous = [];
@@ -665,7 +920,6 @@
       }
       document.getElementById("recharger").addEventListener("click", charger);
       charger();
-      // L'API GitHub accepte 60 lectures par heure sans clé : 12 fichiers toutes les 15 minutes.
       setInterval(charger, 15 * 60 * 1000);
     }());
   </script>

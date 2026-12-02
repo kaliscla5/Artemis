@@ -1,28 +1,71 @@
 {
-  "horodatage": "2026-12-02T20:10:54.453331+00:00",
+  "horodatage": "2026-12-02T20:17:40.804076+00:00",
   "etape": 4,
   "etat": "pas encore branché",
+  "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
   "prerequis": "labo utile (mémoire + itération) → robot démo → journal papier → agents",
   "contrat": "labo/strategies/CONTRAT.md",
+  "roles": [
+    {
+      "id": "eclaireur",
+      "role": "Éclaireur",
+      "fait": "Cherche des sources ; saute le déjà vu.",
+      "mode": "propose"
+    },
+    {
+      "id": "lecteur",
+      "role": "Lecteur",
+      "fait": "Lit une source fournie, sans inventer de chiffre.",
+      "mode": "propose"
+    },
+    {
+      "id": "resumeur",
+      "role": "Résumeur",
+      "fait": "Réduit en idées sans résultat de marché.",
+      "mode": "propose"
+    },
+    {
+      "id": "faiseur",
+      "role": "Faiseur",
+      "fait": "Écrit une grille / spec avant le juge.",
+      "mode": "propose"
+    },
+    {
+      "id": "moteur",
+      "role": "Moteur",
+      "fait": "Rejoue bougie par bougie, coûts inclus.",
+      "mode": "juge"
+    },
+    {
+      "id": "filtre",
+      "role": "Filtre",
+      "fait": "Applique la barre écrite ; note chaque mort.",
+      "mode": "juge"
+    }
+  ],
   "etapes": [
     {
       "id": 1,
       "nom": "labo_utile",
+      "etat": "fait",
       "fait": "Mémoire du juge : motifs, proximité, itération, critère idées / proches / mortes / prochaine hypothèse."
     },
     {
       "id": 2,
       "nom": "robot_demo",
-      "fait": "Robot démo et garde-fous — pas encore branché."
+      "etat": "suivant",
+      "fait": "Robot démo et garde-fous — à brancher maintenant qu'une stratégie est confirmée (encore éteint)."
     },
     {
       "id": 3,
       "nom": "journal_papier",
-      "fait": "Journal papier des trades suivis — pas encore branché."
+      "etat": "attend_decision",
+      "fait": "Journal papier des trades suivis — attend le oui de Kalis dans Décisions (étape 3)."
     },
     {
       "id": 4,
       "nom": "agents_recherche",
+      "etat": "pas encore branché",
       "fait": "Agents qui lisent le contrat + verdicts et proposent une seule nouvelle hypothèse — pas encore branché."
     }
   ],
