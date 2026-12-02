@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "ecrite_le": "2026-12-02",
+  "motif": "1168 jours stockés, du 2023-03-02 au 2026-12-01. Jours entiers : 701 recherche, 234 validation, 233 coffre.",
+  "source_recherche_validation": "tradelocker",
+  "source_coffre": "tradelocker",
+  "zones": {
+    "recherche": [
+      "2023-03-02",
+      "2025-06-04"
+    ],
+    "validation": [
+      "2025-06-04",
+      "2026-03-04"
+    ],
+    "coffre": [
+      "2026-03-04",
+      "2026-12-02"
+    ]
+  },
+  "compte": 10000,
+  "risque": 0.01,
+  "perte_max_pct": 10,
+  "trades_min": 30,
+  "series_controle": 100,
+  "hasard_max": 0.25
+}
