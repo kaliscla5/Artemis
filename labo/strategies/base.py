@@ -27,6 +27,13 @@ class Strategie:
     description: str
     unite: str
     grille: dict[str, list]
+    idee: str  # une phrase, sans chiffre, pour la section Cartes
+    unites: tuple[str, ...] = ()  # unités déclarées par une famille ; le catalogue crée une instance par unité
+
+    def __init__(self, unite: str):
+        if unite not in UNITES:
+            raise ValueError(f"unité inconnue : {unite}")
+        self.unite = unite
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
