@@ -1,6 +1,6 @@
 # Labo v2 d'Artémis — conception
 
-Date : 2 décembre 2026. Statut : brouillon, à valider par Kalis.
+Date : 2 décembre 2026. Statut : chiffres de la barre fixés par Kalis ; conception à valider.
 
 ## 1. Intention
 
@@ -282,9 +282,15 @@ authentification GitHub dans le navigateur ; c'est reporté à l'étape 3.
 
 Ces chiffres font partie de la barre : ils sont écrits avant tout résultat.
 
-- Taille du compte de référence : *à fixer par Kalis*.
-- Taille de position de référence par trade : *à fixer par Kalis*.
-- Perte maximale acceptable depuis un sommet, en % du compte : *à fixer par Kalis*.
+Fixés par Kalis le 2 décembre 2026 :
+
+- Taille du compte de référence : **10 000 USD**.
+- Taille de position : **risque de 1 % du compte par trade**, soit la perte si le stop est touché
+  (coûts compris). Conséquence (*choix de Claude*) : toute entrée doit déclarer un stop ; une
+  stratégie sans stop est refusée par le moteur. Le compte de référence évolue avec les résultats
+  (1 % du compte du moment).
+- Perte maximale acceptable depuis un sommet : **10 % du compte**. Une stratégie qui la dépasse
+  dans une zone est jetée.
 
 Le glissement fixe est un *choix de Claude* : la valeur mesurée par la sonde (écart entre prix
 demandé et prix obtenu n'étant mesurable qu'en exécution, on prend par défaut un demi-spread
