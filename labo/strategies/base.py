@@ -18,6 +18,9 @@ class Entree:
     sens: int  # +1 achat, -1 vente
     stop: float
     objectif: float | None = None
+    # Si fixé : quand le cours a fait `breakeven_a_r` fois le risque depuis le prix d'entrée,
+    # le moteur remonte le stop au prix d'entrée (breakeven), à partir de la bougie suivante.
+    breakeven_a_r: float | None = None
 
 
 class Strategie:

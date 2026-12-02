@@ -14,7 +14,9 @@
   pour compter une bascule tombée à l'intérieur de cette bougie ; une sortie à l'ouverture reste datée de l'ouverture ;
 - une position à la fois ; position ouverte en fin de données fermée à la dernière clôture ;
 - taille : risque × compte du moment / (distance au stop + coûts aller-retour par once),
-  distance mesurée depuis la clôture de décision.
+  distance mesurée depuis la clôture de décision ;
+- si l'entrée porte `breakeven_a_r`, dès qu'une bougie a touché ce multiple du risque depuis le
+  prix d'entrée, le stop passe au prix d'entrée pour les bougies suivantes.
 """
 
 import math
@@ -49,6 +51,7 @@ class _Position:
     onces: float
     demi_spread_entree: float
     compte_avant: float
+    breakeven_fait: bool = False
 
 
 def _demi_spread_cote(bougie) -> float:
@@ -95,6 +98,24 @@ def _bascules(debut: pd.Timestamp, fin: pd.Timestamp, heure_ny: str) -> int:
     jours = pd.date_range(debut.tz_convert(FUSEAU_NY).date(), fin.tz_convert(FUSEAU_NY).date(), freq="D")
     instants = [pd.Timestamp(j.year, j.month, j.day, h, m, tz=FUSEAU_NY) for j in jours]
     return sum(debut < b <= fin for b in instants)
+
+
+def _armer_breakeven(pos: _Position, bougie) -> None:
+    """Si le cours a fait le multiple demandé depuis l'entrée, stop au prix d'entrée dès la bougie suivante."""
+    e = pos.entree
+    if e.breakeven_a_r is None or pos.breakeven_fait:
+        return
+    if e.breakeven_a_r <= 0 or not math.isfinite(e.breakeven_a_r):
+        raise ValueError(f"breakeven_a_r non valable : {e.breakeven_a_r}")
+    risque = e.sens * (pos.prix_entree - e.stop)
+    if risque <= 0:
+        return
+    seuil = pos.prix_entree + e.sens * e.breakeven_a_r * risque
+    atteint = bougie.h >= seuil if e.sens == 1 else bougie.l <= seuil
+    if not atteint:
+        return
+    pos.entree = Entree(e.sens, pos.prix_entree, e.objectif, e.breakeven_a_r)
+    pos.breakeven_fait = True
 
 
 def _sortie_stop_objectif(
@@ -176,6 +197,8 @@ def simuler(
                 else:
                     quand = bougie.t + pas
                 fermer(quand, prix, ds_sortie)
+            else:
+                _armer_breakeven(position, bougie)
 
         decision = strategie.decider(bougies.iloc[: i + 1], params, position.entree.sens if position else 0)
         if isinstance(decision, Entree):
