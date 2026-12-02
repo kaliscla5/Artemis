@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: juge
+  group: kratos
   cancel-in-progress: false
 
 jobs:
