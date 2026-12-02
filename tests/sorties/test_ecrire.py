@@ -78,7 +78,9 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     ]
     assert [e["id"] for e in agents["etapes"]] == [1, 2, 3, 4]
     assert agents["etapes"][0]["nom"] == "labo_utile"
+    # Sans robot/ ni journal/ dans le dépôt test : robot suivant, journal attend la décision.
     assert agents["etapes"][1]["etat"] == "suivant"
+    assert agents["etapes"][2]["etat"] == "attend_decision"
     assert agents["etapes"][-1]["nom"] == "agents_recherche"
 
     apercu = _lire(tmp_path, "apercu")
@@ -113,7 +115,43 @@ def test_toutes_les_sorties_ecrites_avec_horodatage(tmp_path):
     assert machines["workflows"]["juge"]["dernier_succes"] == "2026-12-02T23:00:00+00:00"
     assert machines["workflows"]["sonde"]["dernier_succes"] == "2026-12-01T06:00:00+00:00"
     assert machines["courtier"] == "TradeLocker démo, lecture seule"
-    assert machines["robot"].startswith("prêt à brancher")
+    assert machines["robot"] == "pas encore branché, étape 2"
+    assert machines["interrupteur_ordre_reel"] is False
+
+
+def test_papier_ouvert_apres_oui_et_robot(tmp_path):
+    _depot_complet(tmp_path)
+    decision = {
+        "id": "suivi-papier",
+        "question": "Suivre ?",
+        "statut": "prise",
+        "reponse": "oui",
+        "strategie_id": "pausegain-1j",
+        "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
+        "date": "2026-12-02",
+    }
+    _ecrire(tmp_path / "labo" / "decisions" / "suivi-papier.json", decision)
+    _ecrire(tmp_path / "labo" / "papier" / "journal.json", {
+        "etat": "ouvert",
+        "strategie_id": "pausegain-1j",
+        "params": {"pause": 3, "amplitude": 1.6, "tenue": 5},
+        "live": False,
+        "ordre_reel": False,
+        "lignes": [],
+        "note": "ouvert",
+    })
+    _ecrire(tmp_path / "labo" / "robot" / "config.json", {
+        "mode": "demo", "live": False, "ordre_reel": False, "strategie_id": "pausegain-1j",
+    })
+    ecrire_tout(tmp_path, MAINTENANT)
+    papier = _lire(tmp_path, "papier")
+    assert papier["etat"] == "ouvert"
+    assert papier["suivi"]["strategie_id"] == "pausegain-1j"
+    assert papier["live"]["etat"] == "verrouillé"
+    agents = _lire(tmp_path, "agents")
+    assert agents["etapes"][1]["etat"] == "fait"
+    assert agents["etapes"][2]["etat"] == "fait"
+    assert "démo préparée" in _lire(tmp_path, "machines")["robot"]
 
     recherche = _lire(tmp_path, "recherche")
     assert recherche["sources"]["tradelocker"]["etat"]

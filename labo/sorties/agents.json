@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T20:17:40.804076+00:00",
+  "horodatage": "2026-12-02T20:42:38.240983+00:00",
   "etape": 4,
   "etat": "pas encore branché",
   "devise": "L'IA propose, le code juge. Première stratégie à la main avant tout autopilote.",
@@ -53,14 +53,14 @@
     {
       "id": 2,
       "nom": "robot_demo",
-      "etat": "suivant",
-      "fait": "Robot démo et garde-fous — à brancher maintenant qu'une stratégie est confirmée (encore éteint)."
+      "etat": "fait",
+      "fait": "Robot démo et garde-fous prêts : stop avec l'ordre, interrupteur éteint, live verrouillé."
     },
     {
       "id": 3,
       "nom": "journal_papier",
-      "etat": "attend_decision",
-      "fait": "Journal papier des trades suivis — attend le oui de Kalis dans Décisions (étape 3)."
+      "etat": "fait",
+      "fait": "Journal papier ouvert pour la stratégie choisie. Lignes à remplir séance après séance."
     },
     {
       "id": 4,
