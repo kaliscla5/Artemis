@@ -20,18 +20,26 @@ class Essai(Strategie):
 
     def decider(self, bougies, params, en_position):
         return {retour}
+
+
+class Autre(Essai):
+    pass
 '''
 
 BARRE = {"version": 3}
 
 
-def _charger(chemin, nom, retour="None"):
+def _module(chemin, nom, retour="None"):
     chemin.write_text(SOURCE_STRATEGIE.format(retour=retour), encoding="utf-8")
     spec = importlib.util.spec_from_file_location(nom, chemin)
     module = importlib.util.module_from_spec(spec)
     sys.modules[nom] = module
     spec.loader.exec_module(module)
-    return module.Essai("1h")
+    return module
+
+
+def _charger(chemin, nom, retour="None"):
+    return _module(chemin, nom, retour).Essai("1h")
 
 
 def test_identite_change_si_le_fichier_change(tmp_path):
@@ -97,3 +105,28 @@ def test_essai_hors_registre_refuse(tmp_path):
         registre.verifier([connu, inconnu], chemin)
     with pytest.raises(SystemExit, match="essais hors registre"):
         registre.verifier([connu], tmp_path / "absent.json")
+
+
+def test_identite_distingue_unite_et_classe(tmp_path):
+    module = _module(tmp_path / "strat_u.py", "essai_registre_u")
+    p, s = {"x": 1}, "tradelocker"
+    assert registre.identite(module.Essai("1h"), p, s) != registre.identite(module.Essai("15min"), p, s)
+    assert registre.identite(module.Essai("1h"), p, s) != registre.identite(module.Autre("1h"), p, s)
+
+    chemin = tmp_path / "v3.json"
+    essais = [{"strategie": module.Essai(u), "params": p, "source": s} for u in ("1j", "1h", "15min")]
+    entrees = registre.enregistrer(essais, BARRE, chemin)
+    assert [e["unite"] for e in entrees] == ["1j", "1h", "15min"]
+    assert len(json.loads(chemin.read_text(encoding="utf-8"))) == 3
+    assert len({e["module_source"] for e in entrees}) == 1
+    registre.verifier(essais, chemin)
+
+
+def test_copie_alteree_refusee(tmp_path):
+    a = _charger(tmp_path / "strat_c.py", "essai_registre_c")
+    chemin = tmp_path / "v3.json"
+    (entree,) = registre.enregistrer([{"strategie": a, "params": {}, "source": "tl"}], BARRE, chemin)
+    copie = tmp_path / entree["module_source"]
+    copie.write_text(copie.read_text(encoding="utf-8") + "\n# retouche\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="copie de stratégie altérée"):
+        registre.charger_strategie(entree, tmp_path)

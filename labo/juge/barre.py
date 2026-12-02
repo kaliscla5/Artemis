@@ -12,10 +12,20 @@ DOSSIER_BARRES = Path(__file__).with_name("barres")
 
 
 def charger_barre(chemin: Path | None = None) -> dict:
-    """Barre en vigueur ; arrête le passage tant que les zones ne sont pas écrites."""
-    barre = json.loads(Path(chemin or CHEMIN_BARRE).read_text(encoding="utf-8"))
+    """Barre en vigueur ; arrête le passage tant que les zones ne sont pas écrites.
+
+    La version est archivée dans `barres/` (à côté du fichier) au premier chargement ; ensuite,
+    toute différence avec l'archive de même version arrête le passage.
+    """
+    chemin = Path(chemin or CHEMIN_BARRE)
+    barre = json.loads(chemin.read_text(encoding="utf-8"))
     if barre.get("zones") is None:
         raise SystemExit("barre non écrite : zones absentes")
+    archive = chemin.parent / "barres" / f"v{barre['version']}.json"
+    if not archive.exists():
+        archiver(barre, archive.parent)
+    elif json.loads(archive.read_text(encoding="utf-8")) != barre:
+        raise SystemExit("barre modifiée sans nouvelle version")
     return barre
 
 

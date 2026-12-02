@@ -2,6 +2,7 @@ from typing import ClassVar
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from labo.donnees.stockage import COLONNES
 from labo.juge.zones import juger_essai
@@ -115,3 +116,13 @@ def test_strategie_sans_stop_jetee_avec_motif():
     essai = _juger([1.0] * 40, [1.0] * 40, SansStop("1h"))
     assert essai["garde"] is False
     assert essai["motif"].startswith("la stratégie a planté : stop ")
+
+
+def test_zone_absente_arrete_le_passage():
+    with pytest.raises(KeyError):
+        juger_essai({"recherche": _zone([1.0] * 40)}, AllerRetour("1h"), {}, COUTS, BARRE)
+    with pytest.raises(KeyError):
+        juger_essai(
+            {"recherche": _zone([1.0] * 40), "validation": _zone([1.0] * 40)},
+            AllerRetour("1h"), {}, COUTS, {k: v for k, v in BARRE.items() if k != "risque"},
+        )

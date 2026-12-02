@@ -24,13 +24,24 @@ def _fichier_source(strategie: Strategie) -> Path:
     return Path(inspect.getsourcefile(type(strategie)))
 
 
+def _sha256(contenu: bytes) -> str:
+    return hashlib.sha256(contenu).hexdigest()
+
+
+def _identite_contenu(contenu: bytes, strategie: Strategie, params: dict, source: str) -> str:
+    empreinte = {
+        "fichier": _sha256(contenu),
+        "classe": type(strategie).__qualname__,
+        "unite": strategie.unite,
+        "params": params,
+        "source": source,
+    }
+    return _sha256(json.dumps(empreinte, sort_keys=True).encode("utf-8"))
+
+
 def identite(strategie: Strategie, params: dict, source: str) -> str:
-    """sha256 du fichier de la stratégie + paramètres (clés triées) + source des données."""
-    h = hashlib.sha256()
-    h.update(_fichier_source(strategie).read_bytes())
-    h.update(json.dumps(params, sort_keys=True).encode("utf-8"))
-    h.update(source.encode("utf-8"))
-    return h.hexdigest()
+    """sha256 de : empreinte du fichier de la stratégie, classe, unité, paramètres, source des données."""
+    return _identite_contenu(_fichier_source(strategie).read_bytes(), strategie, params, source)
 
 
 def _identite_essai(essai: dict) -> str:
@@ -57,10 +68,9 @@ def _ecrire_atomique(chemin: Path, texte: str) -> None:
         raise
 
 
-def _copier_source(strategie: Strategie, dossier: Path) -> str:
+def _copier_source(contenu: bytes, dossier: Path) -> str:
     """Copie le fichier de la stratégie dans `sources/<sha256>.py` ; rend ce chemin relatif."""
-    contenu = _fichier_source(strategie).read_bytes()
-    relatif = f"sources/{hashlib.sha256(contenu).hexdigest()}.py"
+    relatif = f"sources/{_sha256(contenu)}.py"
     copie = dossier / relatif
     if not copie.exists():
         copie.parent.mkdir(parents=True, exist_ok=True)
@@ -83,16 +93,17 @@ def enregistrer(essais: list[dict], barre: dict, chemin: Path) -> list[dict]:
     passage: dict[str, dict] = {}
     nouvelles = 0
     for essai in essais:
-        ident = _identite_essai(essai)
+        strategie = essai["strategie"]
+        contenu = _fichier_source(strategie).read_bytes()  # lu une fois : identité et copie concordent
+        ident = _identite_contenu(contenu, strategie, essai["params"], essai["source"])
         if ident in passage:
             continue
         if ident not in connues:
-            strategie = essai["strategie"]
             entree = {
                 "identite": ident,
                 "strategie_id": strategie.id,
                 "famille": type(strategie).__name__,
-                "module_source": _copier_source(strategie, chemin.parent),
+                "module_source": _copier_source(contenu, chemin.parent),
                 "unite": strategie.unite,
                 "params": essai["params"],
                 "source": essai["source"],
@@ -117,6 +128,8 @@ def verifier(essais: list[dict], chemin: Path) -> None:
 def charger_strategie(entree: dict, racine: Path) -> Strategie:
     """Recrée la stratégie d'une entrée à partir de sa copie ; `racine` = dossier du registre."""
     copie = Path(racine) / entree["module_source"]
+    if _sha256(copie.read_bytes()) != copie.stem:
+        raise SystemExit("copie de stratégie altérée")
     nom = f"labo_registre_{copie.stem}"
     module = sys.modules.get(nom)
     if module is None:

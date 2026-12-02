@@ -38,13 +38,17 @@ def juger_essai(bougies_par_zone: dict, strategie: Strategie, params: dict, cout
         "score": None,
         "motif": "",
     }
-    try:
+    compte, risque = barre["compte"], barre["risque"]
+    bougies = {zone: bougies_par_zone[zone] for zone in ZONES_JUGEES}
+    trades = {}
+    try:  # seul le code de la stratégie (via le moteur) peut jeter l'essai ; le reste arrête le passage
         for zone in ZONES_JUGEES:
-            trades = simuler(bougies_par_zone[zone], strategie, params, couts, barre["compte"], barre["risque"])
-            essai[zone] = mesurer(trades, barre["compte"])
+            trades[zone] = simuler(bougies[zone], strategie, params, couts, compte, risque)
     except Exception as erreur:  # noqa: BLE001 — toute erreur de la stratégie jette l'essai
         essai["motif"] = f"la stratégie a planté : {str(erreur) or type(erreur).__name__}"
         return essai
+    for zone in ZONES_JUGEES:
+        essai[zone] = mesurer(trades[zone], compte)
     motif = _motif(essai, barre)
     if motif:
         essai["motif"] = motif

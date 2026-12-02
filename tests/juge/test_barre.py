@@ -27,6 +27,19 @@ def test_barre_sans_zones_arrete_le_passage(tmp_path):
     ecrite = {"version": 2, "zones": {"recherche": ["2024-01-01", "2024-06-30"]}}
     chemin.write_text(json.dumps(ecrite), encoding="utf-8")
     assert barre.charger_barre(chemin) == ecrite
+    # Zones écrites : la version est archivée à côté, dans barres/.
+    assert json.loads((tmp_path / "barres" / "v2.json").read_text(encoding="utf-8")) == ecrite
+    assert barre.charger_barre(chemin) == ecrite
+
+
+def test_barre_modifiee_sans_nouvelle_version_refusee(tmp_path):
+    chemin = tmp_path / "barre.json"
+    ecrite = {"version": 2, "trades_min": 30, "zones": {"recherche": ["2024-01-01", "2024-06-30"]}}
+    chemin.write_text(json.dumps(ecrite), encoding="utf-8")
+    barre.charger_barre(chemin)
+    chemin.write_text(json.dumps({**ecrite, "trades_min": 20}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="barre modifiée sans nouvelle version"):
+        barre.charger_barre(chemin)
 
 
 def test_archiver_ne_reecrit_jamais_une_version(tmp_path):
