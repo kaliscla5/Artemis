@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-02T17:58:29.278032+00:00",
+  "horodatage": "2026-12-02T20:10:54.453331+00:00",
   "etape": 1,
   "strategies": [
     {
@@ -313,6 +313,48 @@
       }
     },
     {
+      "id": "pausegain",
+      "description": "Même idée que pause, en journalier seulement : grille courte autour du quasi-miss pour viser un gain sous la barre sans l'assouplir.",
+      "unites": {
+        "1j": {
+          "params": {
+            "amplitude": 1.8,
+            "pause": 3,
+            "tenue": 5
+          },
+          "verdict": "retenue",
+          "score": 1212.5209216613753,
+          "recherche": {
+            "trades": 133,
+            "resultat_usd": 2056.850243127654,
+            "resultat_pct": 20.56850243127654,
+            "perte_max_pct": 8.713920832791512,
+            "gagnants_pct": 25.563909774436087
+          },
+          "validation": {
+            "trades": 36,
+            "resultat_usd": 1212.5209216613753,
+            "resultat_pct": 12.125209216613753,
+            "perte_max_pct": 4.944224866480145,
+            "gagnants_pct": 33.33333333333333
+          },
+          "motif": "coffre en perte"
+        }
+      },
+      "grille": {
+        "pause": [
+          3
+        ],
+        "amplitude": [
+          1.6,
+          1.8
+        ],
+        "tenue": [
+          5
+        ]
+      }
+    },
+    {
       "id": "pullback",
       "description": "Pullback 15 minutes sur l'EMA21 dans le sens de la tendance 1h (EMA50/200), fenêtres Londres ou New York UTC, stop ATR, objectif 2R, une entrée par jour.",
       "unites": {
@@ -498,5 +540,5 @@
       }
     }
   ],
-  "source_horodatage": "2026-12-02T17:58:28+00:00"
+  "source_horodatage": "2026-12-02T20:10:54+00:00"
 }

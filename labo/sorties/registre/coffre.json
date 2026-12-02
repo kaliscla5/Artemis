@@ -1,0 +1,32 @@
+[
+  {
+    "identite": "d4cc4c0e5f52288ff2168847d0f7e7d894315fd04b605e870a641023b3560170",
+    "ouvert_le": "2026-12-02T20:10:53+00:00",
+    "resultat": {
+      "passe": false,
+      "mesures": {
+        "trades": 49,
+        "resultat_usd": -897.8006300582759,
+        "resultat_pct": -8.97800630058276,
+        "perte_max_pct": 11.347548189656138,
+        "gagnants_pct": 20.408163265306122
+      },
+      "motif": "coffre en perte"
+    }
+  },
+  {
+    "identite": "12fbbae568a15a5c4c3f723d5aa6b0ab8adca96e42cc66f14141bb86418d39c2",
+    "ouvert_le": "2026-12-02T20:10:54+00:00",
+    "resultat": {
+      "passe": true,
+      "mesures": {
+        "trades": 41,
+        "resultat_usd": 195.59531051078022,
+        "resultat_pct": 1.955953105107802,
+        "perte_max_pct": 8.942038648266859,
+        "gagnants_pct": 24.390243902439025
+      },
+      "motif": "coffre en gain"
+    }
+  }
+]
