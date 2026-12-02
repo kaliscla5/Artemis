@@ -177,9 +177,27 @@ def test_swap_compte_chaque_bascule_au_passage_a_l_heure_d_hiver():
     assert avec.resultat_usd == pytest.approx(sans.resultat_usd - 2 * avec.onces)
 
 
-def test_ordre_annule_si_l_ouverture_franchit_deja_le_stop():
+def test_ouverture_au_dela_du_stop_sort_immediatement_avec_perte():
     b = _bougies([(100, 101, 99, 100), (94, 95, 93, 94), (94, 95, 93, 94)])
-    assert simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts()) == []
+    trades = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())
+    assert len(trades) == 1
+    tr = trades[0]
+    assert tr.sortie_t == tr.entree_t == b["t"][1]
+    assert tr.prix_entree == pytest.approx(94 + 0.2 + 0.1)
+    assert tr.prix_sortie == pytest.approx(94 - 0.2 - 0.1)
+    # taille calculée sur la clôture de décision (100), pas sur l'ouverture
+    assert tr.onces == pytest.approx(100 / (100 - 95 + 0.2 + 0.2))
+    # entrée et sortie à la même ouverture : la perte est l'aller-retour (spread + glissement)
+    assert tr.resultat_usd == pytest.approx(-tr.onces * (0.2 + 0.2 + 0.1 + 0.1))
+    assert tr.resultat_usd < 0
+
+
+def test_ouverture_au_dela_du_stop_vendeur():
+    b = _bougies([(100, 101, 99, 100), (106, 107, 105, 106), (106, 107, 105, 106)])
+    tr = simuler(b, Script({0: Entree(-1, stop=105)}), {}, _couts())[0]
+    assert tr.sortie_t == tr.entree_t
+    assert tr.prix_sortie == pytest.approx(106 + 0.2 + 0.1)
+    assert tr.resultat_usd == pytest.approx(-tr.onces * (0.2 + 0.2 + 0.1 + 0.1))
 
 
 def test_strategie_sans_stop_refusee():

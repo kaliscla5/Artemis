@@ -6,9 +6,11 @@
 - stop et objectif lus sur le haut et le bas de la bougie, côté du prix de sortie ;
   les deux touchés dans la même bougie : le stop ;
 - stop franchi dès l'ouverture : sortie à l'ouverture, si c'est pire que le stop ;
+  vrai aussi pour la bougie d'entrée : on entre puis on sort aussitôt, avec la perte ;
 - frais de nuit à chaque bascule de New York passée en position ;
 - une position à la fois ; position ouverte en fin de données fermée à la dernière clôture ;
-- taille : risque × compte du moment / (distance au stop + coûts aller-retour par once).
+- taille : risque × compte du moment / (distance au stop + coûts aller-retour par once),
+  distance mesurée depuis la clôture de décision.
 """
 
 from dataclasses import dataclass
@@ -99,6 +101,7 @@ def simuler(
     trades: list[Trade] = []
     position: _Position | None = None
     en_attente = None  # Entree ou SORTIE décidée à la clôture précédente
+    distance = 0.0  # distance au stop depuis la clôture de décision
 
     def fermer(t: pd.Timestamp, prix: float, ds_sortie: float) -> None:
         nonlocal compte, position
@@ -120,10 +123,8 @@ def simuler(
         elif isinstance(en_attente, Entree) and position is None:
             e = en_attente
             prix = bougie.o + e.sens * (ds + g)
-            distance = e.sens * (bougie.o - e.stop)
-            if distance > 0:  # stop déjà franchi par l'ouverture : l'ordre est annulé
-                onces = risque * compte / (distance + ds + 2 * g)
-                position = _Position(e, bougie.t, prix, onces, ds, compte)
+            onces = risque * compte / (distance + ds + 2 * g)
+            position = _Position(e, bougie.t, prix, onces, ds, compte)
         en_attente = None
 
         if position is not None:
@@ -136,6 +137,7 @@ def simuler(
             _verifier_stop(decision, bougie.c)
             if position is None:
                 en_attente = decision
+                distance = decision.sens * (bougie.c - decision.stop)
         elif decision == SORTIE:
             if position is not None:
                 en_attente = SORTIE
