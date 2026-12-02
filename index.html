@@ -24,6 +24,7 @@
       --serif: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     html, body { height: 100%; margin: 0; }
     body {
       background: var(--bg);
@@ -90,55 +91,29 @@
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
     .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
     .view[hidden] { display: none; }
-    .chart {
-      flex: 1; min-height: 0; display: flex; flex-direction: column;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
-    }
-    .chart-head, .sheet-head {
+    .sheet-head {
       display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
-      padding: 14px 16px 8px;
+      padding: 14px 0 8px;
     }
     h1 {
       margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 500;
       letter-spacing: -0.02em; color: #fff;
     }
-    .chart-head p, .sheet-head p, .lede { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .toggles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    h2.bloc {
+      margin: 18px 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; letter-spacing: -0.02em;
+    }
+    .sheet-head p, .lede { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .lede { margin: 10px 0 0; }
+    .ancienne { color: var(--gold); }
     .toggle {
       border: 1px solid #3a4450; background: #0c1015; color: #c5ccd4;
-      border-radius: 99px; padding: 5px 10px; font-size: 12px;
+      border-radius: 99px; padding: 5px 10px; font-size: 12px; flex: none;
     }
-    .toggle[aria-pressed="true"] { border-color: #3d4d42; background: #121a16; color: var(--text); }
-    .plot { position: relative; flex: 1; min-height: 220px; display: flex; flex-direction: column; }
-    .plot-labels {
-      display: grid; grid-template-columns: 51.8% 1fr; padding: 0 12px;
-      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-    }
-    .plot-labels em { font-style: normal; color: var(--green); margin-left: 8px; letter-spacing: 0.14em; }
-    .plot svg { flex: 1; width: 100%; height: 100%; display: block; }
-    .curve { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-    body.par-result .curve { stroke: var(--result); }
-    body.par-type .curve { stroke: var(--type); }
-    body.sans-couts .curve { filter: grayscale(1) brightness(1.35); }
-    .grid, .split, .bar { fill: none; vector-effect: non-scaling-stroke; }
-    .grid { stroke: var(--line-soft); stroke-width: 1; }
-    .split { stroke: #8ef0b4; stroke-width: 1.2; }
-    .bar { stroke: #5c6770; stroke-width: 1; stroke-dasharray: 3 4; }
-    .knot { fill: #f4fff8; }
-    .couts-hint { display: none; margin: 0 16px 4px; color: var(--gold); font-size: 12px; }
-    body.sans-couts .couts-hint { display: block; }
-    .legend, .explain, .foot { color: var(--faint); font-size: 12px; }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 4px 16px 8px; }
-    .key { display: inline-flex; align-items: center; gap: 6px; }
-    .swatch { width: 16px; height: 2px; border-radius: 2px; background: #e7ebf0; }
-    .swatch.passe { background: #b7f0c8; }
-    .swatch.or { background: var(--gold); }
-    .swatch.barre { background: repeating-linear-gradient(90deg, #5c6770 0 4px, transparent 4px 7px); }
-    .explain { margin: 0; padding: 0 16px 12px; max-width: 920px; }
-    .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 6px; }
     .tiles.four { grid-template-columns: repeat(4, 1fr); }
     .tile {
       background: #0c0f13; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 12px;
+      min-width: 0; overflow-wrap: anywhere;
     }
     .tile span {
       display: block; color: var(--faint); font-size: 10px; letter-spacing: 0.08em;
@@ -148,19 +123,10 @@
       display: block; margin-top: 4px; font-size: 22px; font-weight: 560;
       font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
     }
+    .tile strong.mot { font-size: 15px; letter-spacing: 0; }
     .tile:nth-child(1) { box-shadow: inset 0 2px 0 var(--green); }
     .tile:nth-child(2) { box-shadow: inset 0 2px 0 var(--gold); }
     .tile:nth-child(5) { box-shadow: inset 0 2px 0 #d07a72; }
-    .foot { margin: 0; }
-    .collecte {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0 0 8px;
-    }
-    .collecte h2 {
-      margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.02em;
-    }
-    .collecte .tiles { padding: 0 16px; }
-    .collecte .foot { padding: 8px 16px 6px; }
-    #setups-liste { padding: 0 16px 4px; }
     .sheet {
       flex: 1; min-height: 0; overflow: auto; background: var(--panel);
       border: 1px solid var(--line); border-radius: 8px; padding: 6px 18px 18px;
@@ -168,6 +134,7 @@
     .row {
       display: grid; grid-template-columns: 168px 1fr auto; gap: 14px;
       align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line-soft);
+      overflow-wrap: anywhere;
     }
     .row b { font-weight: 620; }
     .row p { margin: 3px 0 0; color: var(--muted); }
@@ -180,23 +147,22 @@
     .cols h2 { margin: 0 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
     .card {
       border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 10px;
+      overflow-wrap: anywhere;
     }
     .card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 620; }
     .card p { margin: 0 0 6px; color: #d5dbe2; }
     .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
-    .rule {
-      font-family: var(--serif); font-size: 18px; line-height: 1.45; color: #fff; margin: 8px 0 0;
-    }
-    .quote { margin: 4px 0 0; color: var(--muted); }
+    .vide { color: var(--muted); margin: 0 0 10px; }
     @media (max-width: 980px) {
       .app { grid-template-columns: 1fr; height: auto; }
       .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
-      .tiles, .tiles.four, .cols, .row { grid-template-columns: 1fr; }
-      .chart-head { flex-direction: column; }
+      .tiles, .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cols, .row { grid-template-columns: 1fr; }
+      .topbar { gap: 12px; }
     }
   </style>
 </head>
-<body class="par-result">
+<body>
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -213,12 +179,12 @@
         <button class="item" type="button" data-nav="lab" aria-current="page">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 11.5 L4.2 7.2 L6.2 8.6 L9 3.5 L12.5 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
           <span class="name">Lab</span>
-          <i class="dot" aria-hidden="true"></i>
+          <i class="dot" aria-hidden="true" id="point-lab" hidden></i>
         </button>
         <button class="item" type="button" data-nav="recherche">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="3.2" fill="none" stroke="currentColor"/><path d="M8.4 8.4 L12 12" stroke="currentColor"/></svg>
           <span class="name">Recherche</span>
-          <i class="dot" aria-hidden="true"></i>
+          <i class="dot" aria-hidden="true" id="point-recherche" hidden></i>
         </button>
         <button class="item" type="button" data-nav="cartes">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="8" height="10" rx="1" fill="none" stroke="currentColor"/><path d="M1.5 4.5 v7 h8" fill="none" stroke="currentColor"/></svg>
@@ -231,12 +197,11 @@
         <button class="item" type="button" data-nav="banque">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5 h10 v8 H2 z M2 3.5 c2-2 8-2 10 0" fill="none" stroke="currentColor"/></svg>
           <span class="name">Banque</span>
-          <span class="badge">1</span>
+          <span class="badge" id="badge-banque" hidden></span>
         </button>
         <button class="item" type="button" data-nav="agents">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="5" cy="5" r="1.6" fill="none" stroke="currentColor"/><circle cx="9.5" cy="5.5" r="1.3" fill="none" stroke="currentColor"/><path d="M1.8 11.2 c.6-2 2-2.8 3.2-2.8 s2.6.8 3.2 2.8 M8.2 8.6 c.8-.5 1.6-.6 2.4-.2 .9.6 1.2 1.6 1.4 2.8" fill="none" stroke="currentColor"/></svg>
           <span class="name">Agents</span>
-          <i class="dot" aria-hidden="true"></i>
         </button>
         <p class="group">Terrain</p>
         <button class="item" type="button" data-nav="papier">
@@ -246,7 +211,7 @@
         <button class="item" type="button" data-nav="decisions">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3 h10 v7 H2 z M2 5.5 h10" fill="none" stroke="currentColor"/></svg>
           <span class="name">Décisions</span>
-          <span class="badge">1</span>
+          <span class="badge" id="badge-decisions" hidden></span>
         </button>
         <p class="group">Système</p>
         <button class="item" type="button" data-nav="couts">
@@ -263,229 +228,49 @@
 
     <main class="main">
       <header class="topbar">
-        <div class="stat"><span>Ronde</span><b>1</b></div>
-        <div class="stat"><span>Décisions</span><b>1</b></div>
-        <div class="clock"><span>Run</span><div id="run-clock">20:19:56</div></div>
+        <div class="stat"><span>Données</span><b id="haut-donnees">…</b></div>
+        <div class="stat"><span>Décisions</span><b id="haut-decisions">…</b></div>
         <span class="pill">Papier</span>
       </header>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
-          <section class="collecte" aria-labelledby="titre-collecte">
-            <div class="chart-head">
-              <div>
-                <h2 id="titre-collecte">Collecte</h2>
-                <p id="collecte-lead">Yahoo Finance, future or GC=F. Le labo relit le cours tout seul, environ chaque minute. Aucun ordre.</p>
-              </div>
-              <button class="toggle" type="button" id="collecte-recharger">Recharger</button>
+          <div class="sheet">
+            <div class="sheet-head">
+              <div><h1 id="titre-lab">Lab</h1><p data-heure>Lecture en cours.</p></div>
+              <button class="toggle" type="button" id="recharger">Recharger</button>
             </div>
-            <div class="tiles four" id="collecte-tiles" aria-live="polite">
-              <article class="tile"><span>Dernier cours</span><strong id="c-cours">…</strong></article>
-              <article class="tile"><span>Séance</span><strong id="c-seance">…</strong></article>
-              <article class="tile"><span>Reçue</span><strong id="c-recue">…</strong></article>
-              <article class="tile"><span>Ordre réel</span><strong id="c-ordre">éteint</strong></article>
-            </div>
-            <p class="foot" id="collecte-detail">Lecture en cours.</p>
-          </section>
-          <section class="collecte" id="setups" aria-labelledby="titre-setups">
-            <div class="chart-head">
-              <div>
-                <h2 id="titre-setups">Setups</h2>
-                <p>Grille figée avant les résultats. Le moteur calcule, le filtre décide. Aucun ordre.</p>
-              </div>
-            </div>
-            <div class="tiles" id="setups-tiles" aria-live="polite">
-              <article class="tile"><span>Essais</span><strong id="s-essais">…</strong></article>
-              <article class="tile"><span>Passent les deux moitiés</span><strong id="s-gardes">…</strong></article>
-              <article class="tile"><span>Part de hasard</span><strong id="s-hasard">…</strong></article>
-              <article class="tile"><span>Décision</span><strong id="s-verdict">…</strong></article>
-              <article class="tile"><span>Ordre réel</span><strong>éteint</strong></article>
-            </div>
-            <div id="setups-liste"></div>
-            <p class="foot" id="setups-detail">Lecture en cours.</p>
-          </section>
-          <div class="chart">
-            <div class="chart-head">
-              <div>
-                <h1 id="titre-lab">Courbes d’equity</h1>
-                <p>Règle à la main, 502 séances GC=F. Écrite avant le hors-échantillon. Elle ne passe pas.</p>
-              </div>
-              <div class="toggles" role="group" aria-label="Affichage des courbes">
-                <button class="toggle" type="button" id="par-resultat" aria-pressed="true">Couleur par résultat</button>
-                <button class="toggle" type="button" id="par-type" aria-pressed="false">Couleur par type d’idée</button>
-                <button class="toggle" type="button" id="sans-couts" aria-pressed="false">Sans coûts</button>
-              </div>
-            </div>
-            <div class="plot">
-              <div class="plot-labels">
-                <span>Dans l’échantillon (IS) <em>vu</em></span>
-                <span>Hors échantillon (OOS)</span>
-              </div>
-              <svg viewBox="0 0 1000 480" preserveAspectRatio="none" role="img" aria-label="Courbe de la règle à la main et six recettes, remises à zéro sur le trait vert. La règle à la main monte puis reste plate. Une recette monte des deux côtés.">
-                <g class="grid"><path d="M0 80 H1000 M0 160 H1000 M0 240 H1000 M0 320 H1000 M0 400 H1000" /></g>
-                <g id="curves">
-                  <path class="curve sous" d="M 16 80 L 518 230 L 988 230" style="--result:#e7ebf0;--type:#e7d48a" stroke-width="1.15" opacity="0.8"><title>recette-004 IS −201 OOS 0</title></path>
-                  <path class="curve sous" d="M 16 204 L 518 230 L 988 380" style="--result:#e7ebf0;--type:#9fd4ff" stroke-width="1.15" opacity="0.8"><title>recette-005 IS −345,40 OOS −1 989,30</title></path>
-                  <path class="curve tombe" d="M 16 380 L 518 230 L 988 305" style="--result:#e7ebf0;--type:#e7d48a" stroke-width="1.15" opacity="0.85"><title>recette-001 IS 351,20 OOS −175,90</title></path>
-                  <path class="curve or" d="M 16 199 L 518 230 L 988 80" style="--result:#e6d48a;--type:#e7d48a" stroke-width="1.15"><title>recette-002 IS −117 OOS 558,70</title></path>
-                  <path class="curve or" d="M 16 80 L 518 230 L 988 152" style="--result:#e6d48a;--type:#9fd4ff" stroke-width="1.15"><title>recette-006 IS −602,90 OOS 313,70</title></path>
-                  <path class="curve tombe" d="M 16.0,343.6 L 26.7,352.3 L 37.4,357.6 L 48.0,364.0 L 58.7,358.0 L 69.4,358.0 L 80.1,341.5 L 90.8,341.5 L 101.4,343.0 L 112.1,343.0 L 122.8,343.4 L 133.5,343.4 L 144.2,343.4 L 154.9,362.1 L 165.5,362.1 L 176.2,335.7 L 186.9,335.7 L 197.6,335.7 L 208.3,335.7 L 218.9,335.7 L 229.6,335.7 L 240.3,335.7 L 251.0,335.7 L 261.7,335.7 L 272.3,335.7 L 283.0,335.7 L 293.7,335.7 L 304.4,335.7 L 315.1,348.7 L 325.7,350.8 L 336.4,375.3 L 347.1,375.3 L 357.8,375.3 L 368.5,375.3 L 379.1,380.0 L 389.8,302.3 L 400.5,302.3 L 411.2,302.3 L 421.9,230.0 L 432.6,230.0 L 443.2,230.0 L 453.9,230.0 L 464.6,230.0 L 475.3,230.0 L 486.0,230.0 L 496.6,230.0 L 507.3,230.0 L 518.0,230.0 L 528.0,230.0 L 538.0,230.0 L 548.0,230.0 L 558.0,230.0 L 568.0,230.0 L 578.0,230.0 L 588.0,230.0 L 598.0,230.0 L 608.0,230.0 L 618.0,230.0 L 628.0,230.0 L 638.0,230.0 L 648.0,230.0 L 658.0,230.0 L 668.0,230.0 L 678.0,230.0 L 688.0,230.0 L 698.0,230.0 L 708.0,230.0 L 718.0,230.0 L 728.0,230.0 L 738.0,230.0 L 748.0,230.0 L 758.0,230.0 L 768.0,230.0 L 778.0,230.0 L 788.0,230.0 L 798.0,230.0 L 808.0,230.0 L 818.0,230.0 L 828.0,230.0 L 838.0,230.0 L 848.0,230.0 L 858.0,230.0 L 868.0,230.0 L 878.0,230.0 L 888.0,230.0 L 898.0,230.0 L 908.0,230.0 L 918.0,230.0 L 928.0,230.0 L 938.0,230.0 L 948.0,230.0 L 958.0,230.0 L 968.0,230.0 L 978.0,230.0 L 988.0,230.0" style="--result:#f4f7f8;--type:#e7d48a" stroke-width="1.6"><title>règle à la main IS 297 OOS 0</title></path>
-                  <path class="curve passe" d="M 16 380 L 518 230 L 988 82" style="--result:#b7f0c8;--type:#e7d48a" stroke-width="1.5"><title>recette-003 gardée IS 197,70 OOS 195,60</title></path>
-                </g>
-                <path class="bar" d="M518 230 H998" />
-                <path class="split" d="M518 24 V462" />
-                <circle class="knot" cx="518" cy="230" r="2.6" />
-              </svg>
-            </div>
-            <p class="couts-hint">Comparaison visuelle sans coûts. Les tuiles restent les chiffres avec coûts.</p>
-            <div class="legend">
-              <span class="key"><i class="swatch passe"></i> Gardée</span>
-              <span class="key"><i class="swatch"></i> Jetée</span>
-              <span class="key"><i class="swatch or"></i> Vue non positive</span>
-              <span class="key"><i class="swatch barre"></i> Zéro</span>
-            </div>
-            <p class="explain">Le trait blanc est la règle à la main : elle monte sur la moitié vue, puis reste à zéro. Le trait vert est la seule recette gardée. Chaque trait est à sa propre échelle, zéro sur la ligne.</p>
+            <div data-corps></div>
           </div>
-          <div class="tiles" aria-label="Tuiles de la règle à la main">
-            <article class="tile"><span>Essais</span><strong>1</strong></article>
-            <article class="tile"><span>Passent la barre hors échantillon</span><strong>0</strong></article>
-            <article class="tile"><span>IS → OOS</span><strong>0,00</strong></article>
-            <article class="tile"><span>Part de hasard</span><strong>0,80</strong></article>
-            <article class="tile"><span>Risque de surapprentissage</span><strong>100 %</strong></article>
-          </div>
-          <p class="foot">Papier uniquement. Aucun ordre. Interrupteur éteint. IS +297,00 et OOS 0,00 : la règle ne passe pas.</p>
         </section>
-
         <section class="view" id="view-apercu" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Aperçu</h1><p>Ronde du 1 déc. 2026, 20:19 (Paris). Pas un ticker.</p></div></div>
-            <div class="tiles four">
-              <article class="tile"><span>Séances GC=F</span><strong>502</strong></article>
-              <article class="tile"><span>Règle à la main</span><strong>jetée</strong></article>
-              <article class="tile"><span>Recette gardée</span><strong>1</strong></article>
-              <article class="tile"><span>Interrupteur</span><strong>éteint</strong></article>
-            </div>
-            <p class="lede">Yahoo Finance, future or GC=F, du 2 déc. 2024 au 30 nov. 2026. Une décision attend Kalis : le suivi papier de la recette 003. Rien n’est envoyé.</p>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Aperçu</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-recherche" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Recherche</h1><p>Sources lues par l’éclaireur. La série inventée a été sautée.</p></div></div>
-            <div class="row"><b>note-de-travail.md</b><div><p class="quote">N’entrer qu’après une pause, sortir si le mouvement se retourne. Aucun résultat. Marché non choisi.</p></div><span class="tag">lue</span></div>
-            <div class="row"><b>note-de-travail-2.md</b><div><p class="quote">Tenir l’idée seulement si elle reste dans la barre hors échantillon. Pas de chiffre.</p></div><span class="tag">lue</span></div>
-            <div class="row"><b>methode-jesse.md</b><div><p class="quote">Lecture déjà sur disque, 1 déc. 2026. Première stratégie écrite à la main. L’IA propose, le code juge.</p></div><span class="tag">déjà vue</span></div>
-            <div class="row"><b>GC=F, 502 séances</b><div><p class="quote">Yahoo Finance, journalier, USD par once. Téléchargées le 1 déc. 2026 à 19:51 (Paris). Lecture seule.</p></div><span class="tag">prix</span></div>
-            <div class="row"><b>Bougies démo</b><div><p class="quote">demo-xauusd/bougies.json. Série inventée, déjà vue. Pas utilisée.</p></div><span class="tag no">sautée</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Recherche</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-cartes" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Cartes</h1><p>Deux fiches déjà écrites. Aucun chiffre de résultat dedans.</p></div></div>
-            <article class="card">
-              <h3>Pause puis retournement</h3>
-              <p>Entrer seulement après une pause. Sortir si le mouvement se retourne.</p>
-              <ul><li>Non dit : le marché, les coûts, tout chiffre.</li></ul>
-            </article>
-            <article class="card">
-              <h3>Tenir seulement dans la barre</h3>
-              <p>Garder l’idée seulement si le hors-échantillon reste dans une barre déjà écrite.</p>
-              <ul><li>Non dit : la valeur de la barre, le marché, tout chiffre.</li></ul>
-            </article>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Cartes</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-strategies" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Stratégies</h1><p>La règle à la main, puis six recettes proposées avant le moteur.</p></div></div>
-            <p class="rule">Pause de 5 séances : on n’entre que si le plus haut moins le plus bas tient dans 90 USD.<br>Sens de cette pause, entrée à l’ouverture suivante, sortie si la clôture repasse l’entrée, sinon au bout de 8 séances.<br>Coût 2 USD par aller-retour. 251 séances vues, 251 jamais vues. On ne retouche pas.</p>
-            <div class="row"><b>Règle main</b><div><p>Pause 5, amplitude 90, tenue 8. IS +297,00, OOS 0,00.</p></div><span class="tag no">jetée</span></div>
-            <div class="row"><b>Recette 001</b><div><p>Pause 5 dans 100 USD, tenue 8. IS +351,20, OOS −175,90.</p></div><span class="tag no">jetée</span></div>
-            <div class="row"><b>Recette 002</b><div><p>Pause 5 dans 300 USD, tenue 8. IS −117,00, OOS +558,70.</p></div><span class="tag no">jetée</span></div>
-            <div class="row"><b>Recette 003</b><div><p>Pause 10 dans 180 USD, tenue 8. IS +197,70, OOS +195,60.</p></div><span class="tag ok">gardée</span></div>
-            <div class="row"><b>Recette 004</b><div><p>Pause 3 dans 60 USD, tenue 5. IS −201,00, OOS 0,00.</p></div><span class="tag no">jetée</span></div>
-            <div class="row"><b>Recette 005</b><div><p>Milieu de 15 séances, tenue 8. IS −345,40, OOS −1 989,30.</p></div><span class="tag no">jetée</span></div>
-            <div class="row"><b>Recette 006</b><div><p>Milieu de 40 séances, tenue 8. IS −602,90, OOS +313,70.</p></div><span class="tag no">jetée</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Stratégies</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-banque" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Banque</h1><p>Ce que le filtre garde ou jette sur GC=F, après coûts. Les fixtures du dossier agents ne sont pas des bougies.</p></div></div>
-            <div class="cols">
-              <div>
-                <h2>Gardé</h2>
-                <article class="card">
-                  <h3>Recette 003</h3>
-                  <p>Pause de 10 séances dans 180 USD, tenue 8. IS +197,70, OOS +195,60, quotient 0,99.</p>
-                </article>
-              </div>
-              <div>
-                <h2>Jeté</h2>
-                <article class="card"><h3>Règle main</h3><p>OOS 0,00. Sous la barre hors échantillon.</p></article>
-                <article class="card"><h3>Recette 001</h3><p>OOS −175,90. Sous la barre.</p></article>
-                <article class="card"><h3>Recette 002</h3><p>OOS positif, somme vue négative. Quotient non retenu.</p></article>
-                <article class="card"><h3>Recette 004</h3><p>Vue en perte, hors échantillon plat.</p></article>
-                <article class="card"><h3>Recette 005</h3><p>Les deux moitiés en perte.</p></article>
-                <article class="card"><h3>Recette 006</h3><p>OOS positif, somme vue négative. Quotient non retenu.</p></article>
-              </div>
-            </div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Banque</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-agents" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Agents</h1><p>Six rôles, des fichiers qui se passent. L’IA propose. Le code juge. Le moteur n’est pas réécrit.</p></div></div>
-            <div class="row"><b>Éclaireur</b><div><p>Propose. Quatre sources, et il saute la série inventée. Fichier eclaireur.json.</p></div><span class="tag">propose</span></div>
-            <div class="row"><b>Lecteur</b><div><p>Lit l’éclaireur. Recopie les quatre extraits, sans chiffre de marché. Fichier lecteur.json.</p></div><span class="tag">propose</span></div>
-            <div class="row"><b>Résumeur</b><div><p>Lit le lecteur. Deux idées, la règle déjà figée, la barre du filtre. Fichier resumeur.json.</p></div><span class="tag">propose</span></div>
-            <div class="row"><b>Faiseur</b><div><p>Lit le résumeur. Six recettes, aucun résultat dedans. Fichier recettes.json.</p></div><span class="tag">propose</span></div>
-            <div class="row"><b>Moteur</b><div><p>Juge. pnl_pause et pnl_barre du moteur existant, coûts 2 USD. Fichier moteur.json.</p></div><span class="tag ok">juge</span></div>
-            <div class="row"><b>Filtre</b><div><p>Juge. Garde seulement si les deux moitiés sont en gain. 1 gardée, 6 jetées. Fichier filtre.json.</p></div><span class="tag ok">juge</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Agents</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-papier" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Papier</h1><p>Journal du run. Le live reste fermé. Aucun ordre.</p></div></div>
-            <div id="suivi-live"></div>
-            <div class="row"><b>Règle main</b><div><p>21 allers-retours sur la moitié vue, aucun sur la moitié jamais vue. IS +297,00, OOS 0,00. Coût total 42 USD. Ne passe pas.</p></div><span class="tag no">noté</span></div>
-            <div class="row"><b>Premier trade</b><div><p>9 déc. 2024, vente, −22,80 USD après coûts.</p></div><span class="tag">vu</span></div>
-            <div class="row"><b>Dernier trade</b><div><p>19 sept. 2025, achat, +193,50 USD après coûts. Puis plus rien jusqu’à la coupure, et rien après.</p></div><span class="tag">vu</span></div>
-            <div class="row"><b>Grille précédente</b><div><p>Neuf essais déjà joués sur les mêmes bougies. Le Gardien les a refusés, rapport incomplet. Journal dans live/journal.json.</p></div><span class="tag no">refusé</span></div>
-            <div class="row"><b>Live</b><div><p>Pas branché. L’interrupteur d’ordre réel est false.</p></div><span class="tag no">fermé</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Papier</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-decisions" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Décisions</h1><p>Ce que Kalis doit trancher. Accepter voudrait dire un suivi papier. Rien n’est envoyé.</p></div></div>
-            <div class="row"><b>Recette 003</b><div><p>Le filtre l’a gardée. IS +197,70, OOS +195,60. Kalis n’a pas dit s’il la suit en papier.</p></div><span class="tag">à trancher</span></div>
-            <div class="row"><b>Règle main</b><div><p>Jetée. OOS 0,00. Il n’y a rien à accepter.</p></div><span class="tag no">close</span></div>
-            <div class="row"><b>Fixtures</b><div><p>dec-001 et dec-002 sont des rapports écrits à la main, pas ce run GC=F. Elles ne comptent pas ici.</p></div><span class="tag no">hors run</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Décisions</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-couts" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Coûts</h1><p>Ceux du run, déjà écrits avant le moteur. Les tuiles les incluent.</p></div></div>
-            <div class="tiles four">
-              <article class="tile"><span>Frais</span><strong>1</strong></article>
-              <article class="tile"><span>Glissement</span><strong>1</strong></article>
-              <article class="tile"><span>Par aller-retour</span><strong>2</strong></article>
-              <article class="tile"><span>Coût du run</span><strong>42</strong></article>
-            </div>
-            <p class="lede">Unité : USD par once, la même que les bougies. 21 allers-retours × 2 = 42. Les six recettes paient le même coût. Le moteur ne l’enlève pas.</p>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Coûts</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
-
         <section class="view" id="view-machines" hidden>
-          <div class="sheet">
-            <div class="sheet-head"><div><h1>Machines</h1><p>Une machine locale. Aucune machine distante. Aucune clé.</p></div></div>
-            <div class="row"><b>Interrupteur</b><div><p>INTERRUPTEUR = false dans live/ordre_reel.py. Une tentative lève : interrupteur éteint, aucun ordre envoyé.</p></div><span class="tag no">false</span></div>
-            <div class="row"><b>Moteur</b><div><p>demo-xauusd/moteur.py, fonctions déjà là. La boucle ne le réécrit pas.</p></div><span class="tag">local</span></div>
-            <div class="row"><b>Courtier</b><div><p>Pas d’adresse. Pas d’envoi. Le module d’ordre n’a pas de clé.</p></div><span class="tag no">absent</span></div>
-          </div>
+          <div class="sheet"><div class="sheet-head"><div><h1>Machines</h1><p data-heure>Lecture en cours.</p></div></div><div data-corps></div></div>
         </section>
       </div>
     </main>
@@ -511,72 +296,16 @@
       document.getElementById("plus").addEventListener("click", function () {
         var note = document.getElementById("nav-note");
         note.hidden = false;
-        note.textContent = "Rien à créer ici. La boucle est déjà sur disque.";
-      });
-      var resultBtn = document.getElementById("par-resultat");
-      var typeBtn = document.getElementById("par-type");
-      var costBtn = document.getElementById("sans-couts");
-      function paint() {
-        var byType = typeBtn.getAttribute("aria-pressed") === "true";
-        var byResult = resultBtn.getAttribute("aria-pressed") === "true";
-        document.body.classList.toggle("par-type", byType);
-        document.body.classList.toggle("par-result", byResult && !byType);
-        document.body.classList.toggle("sans-couts", costBtn.getAttribute("aria-pressed") === "true");
-      }
-      [resultBtn, typeBtn, costBtn].forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var on = btn.getAttribute("aria-pressed") === "true";
-          btn.setAttribute("aria-pressed", on ? "false" : "true");
-          paint();
-        });
+        note.textContent = "Rien à créer ici. Le labo écrit ses fichiers tout seul.";
       });
       show((location.hash || "#lab").slice(1));
+      window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
 
-      var coursEl = document.getElementById("c-cours");
-      var seanceEl = document.getElementById("c-seance");
-      var recueEl = document.getElementById("c-recue");
-      var ordreEl = document.getElementById("c-ordre");
-      var detailEl = document.getElementById("collecte-detail");
-      var clockEl = document.getElementById("run-clock");
-      function nombre(n) {
-        return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-      function heure(iso) {
-        return new Intl.DateTimeFormat("fr-FR", {
-          timeZone: "Europe/Paris",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        }).format(new Date(iso));
-      }
-      function jour(iso) {
-        return new Intl.DateTimeFormat("fr-FR", {
-          timeZone: "Europe/Paris",
-          day: "numeric",
-          month: "short"
-        }).format(new Date(iso));
-      }
-      function montrer(data) {
-        if (!data || data.proxy !== "GC=F" || data.ordre !== false || data.interrupteur !== false) {
-          detailEl.textContent = "Collecte refusée. Ce n’est pas une lecture GC=F sans ordre.";
-          return;
-        }
-        var seance = data.seance_en_cours || (data.dernieres_closes || []).slice(-1)[0];
-        if (!seance) {
-          detailEl.textContent = "Collecte vide. Aucun cours inventé.";
-          return;
-        }
-        coursEl.textContent = nombre(seance.c);
-        seanceEl.textContent = data.seance_en_cours ? "ouverte" : "close";
-        recueEl.textContent = heure(data.horodatage);
-        ordreEl.textContent = "éteint";
-        clockEl.textContent = heure(data.horodatage);
-        var etat = data.seance_en_cours
-          ? "Séance du " + jour(seance.t) + " encore ouverte, non close."
-          : "Dernière séance close, le " + jour(seance.t) + ".";
-        detailEl.textContent = "Ouverture " + nombre(seance.o) + " · haut " + nombre(seance.h) + " · bas " + nombre(seance.l) + " · clôture " + nombre(seance.c) + ". " + etat + " Papier. Interrupteur éteint.";
-      }
-      var collecteVue = false;
+      // ---- Lecture des fichiers du labo ----
+      var DOSSIER = "labo/sorties/";
+      var ANCIEN_MS = 36 * 3600 * 1000;
+      var ETATS_VIDES = ["pas encore produit", "pas encore branché"];
+
       // Le nom du dépôt vient de l'adresse de la page (kaliscla5.github.io/<dépôt>/),
       // pour survivre au renommage Artemis -> Kratos.
       function apiDepot(fichier) {
@@ -584,119 +313,358 @@
         var depot = segment || "Kratos";
         return "https://api.github.com/repos/kaliscla5/" + depot + "/contents/" + fichier;
       }
+      function lireJson(reponse) {
+        if (!reponse.ok) throw new Error(String(reponse.status));
+        return reponse.json();
+      }
+      // Promesse du contenu du fichier, ou null s'il n'existe pas (ni par l'API, ni en relatif).
+      function lire(nom) {
+        var chemin = DOSSIER + nom;
+        return fetch(apiDepot(chemin), { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
+          .then(lireJson)
+          .catch(function () { return fetch(chemin, { cache: "no-store" }).then(lireJson); })
+          .catch(function () { return null; });
+      }
+
+      // ---- Mise en forme ----
+      function quand(iso) {
+        var d = new Date(iso);
+        if (!iso || isNaN(d)) return "—";
+        return new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"
+        }).format(d);
+      }
+      function jour(iso) {
+        var d = new Date(iso);
+        if (!iso || isNaN(d)) return "—";
+        return new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(d);
+      }
+      function nombre(n, decimales) {
+        if (n === null || n === undefined || isNaN(Number(n))) return "—";
+        var d = decimales === undefined ? 2 : decimales;
+        return Number(n).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+      function ancienne(iso) {
+        var d = new Date(iso);
+        return !!iso && !isNaN(d) && Date.now() - d.getTime() > ANCIEN_MS;
+      }
+      function params(p) {
+        return Object.keys(p || {}).map(function (k) { return k + " " + String(p[k]).replace(".", ","); }).join(", ");
+      }
+      var VERDICTS = { jetee: "jetée", gardee: "gardée", retenue: "retenue", confirmee: "confirmée" };
+      function verdict(v) { return VERDICTS[v] || v; }
+      function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+
+      function el(tag, classe, texte) {
+        var e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texte !== undefined && texte !== null) e.textContent = texte;
+        return e;
+      }
+      function ligne(nom, texte, tag, classeTag) {
+        var r = el("div", "row");
+        r.appendChild(el("b", null, nom));
+        var corps = el("div");
+        [].concat(texte).forEach(function (t) { corps.appendChild(el("p", null, t)); });
+        r.appendChild(corps);
+        r.appendChild(el("span", "tag" + (classeTag ? " " + classeTag : ""), tag || ""));
+        return r;
+      }
+      function tuiles(liste) {
+        var t = el("div", "tiles" + (liste.length === 4 ? " four" : ""));
+        liste.forEach(function (x) {
+          var a = el("article", "tile");
+          a.appendChild(el("span", null, x[0]));
+          var valeur = String(x[1]);
+          a.appendChild(el("strong", /^[\d\s ,.+−-]+$/.test(valeur) ? null : "mot", valeur));
+          t.appendChild(a);
+        });
+        return t;
+      }
+      function carte(titre, lignes) {
+        var c = el("article", "card");
+        c.appendChild(el("h3", null, titre));
+        lignes.forEach(function (l) { c.appendChild(el("p", null, l)); });
+        return c;
+      }
+      function bloc(titre) { return el("h2", "bloc", titre); }
+
+      // « Fichier du … · étape N », avec « donnée ancienne » au-delà de 36 h.
+      function heureFichier(data, nom) {
+        if (!data) return (nom ? nom + " : " : "") + "pas encore produit";
+        var source = data.source_horodatage || data.horodatage;
+        var texte = (nom ? nom + " : " : "Fichier du ") + quand(data.horodatage);
+        if (data.etape) texte += " · étape " + data.etape;
+        if (data.source_horodatage && data.source_horodatage !== data.horodatage) {
+          texte += " · donnée du " + quand(data.source_horodatage);
+        }
+        return { texte: texte, ancienne: ancienne(source) };
+      }
+      function poserHeure(vue, morceaux) {
+        var p = vue.querySelector("[data-heure]");
+        p.textContent = "";
+        morceaux.forEach(function (m, i) {
+          if (i) p.appendChild(document.createTextNode(" ; "));
+          if (typeof m === "string") { p.appendChild(document.createTextNode(m)); return; }
+          p.appendChild(document.createTextNode(m.texte));
+          if (m.ancienne) p.appendChild(el("span", "ancienne", " · donnée ancienne"));
+        });
+        p.appendChild(document.createTextNode("."));
+      }
+      // Fichier absent ou section pas encore construite : on le dit, avec l'étape, sans chiffre.
+      function etatVide(data) {
+        if (!data) return "pas encore produit";
+        return ETATS_VIDES.indexOf(data.etat) >= 0 ? data.etat : null;
+      }
+      function direEtat(corps, data, quoi) {
+        var etat = etatVide(data);
+        var texte = etat.charAt(0).toUpperCase() + etat.slice(1) + (data && data.etape ? ", étape " + data.etape : "") + ".";
+        corps.appendChild(ligne(quoi, texte, etat, "no"));
+      }
+
+      // ---- Sections ----
+      var rendus = {
+        apercu: function (corps, d) {
+          var a = d["apercu.json"];
+          var don = a.donnees || {};
+          var verdicts = a.verdicts;
+          var total = verdicts ? Object.keys(verdicts).reduce(function (s, k) { return s + verdicts[k]; }, 0) : null;
+          corps.appendChild(tuiles([
+            ["Jours de données", don.etat || nombre(don.jours, 0)],
+            ["Dernier cours clos", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"],
+            ["Stratégies", nombre(a.strategies, 0)],
+            ["Verdicts", total === null ? "pas encore produit" : nombre(total, 0)],
+            ["Interrupteur", a.interrupteur || "—"]
+          ]));
+          var phrases = [];
+          if (don.etat) phrases.push("Données : " + don.etat + ".");
+          else phrases.push("XAUUSD TradeLocker démo, du " + jour(don.periode && don.periode.premier) + " au " + jour(don.periode && don.periode.dernier) + ", " + nombre(don.bougies, 0) + " bougies minute.");
+          if (verdicts) {
+            phrases.push("Dernier passage du juge, " + quand(a.passage_horodatage) + " : " + pluriel(verdicts.confirmee || 0, "confirmée") + ", " + pluriel(verdicts.retenue || 0, "retenue") + ", " + pluriel(verdicts.gardee || 0, "gardée") + ", " + pluriel(verdicts.jetee || 0, "jetée") + ".");
+          } else {
+            phrases.push("Le juge n’a pas encore rendu de verdict.");
+          }
+          phrases.push("Rien n’est envoyé.");
+          corps.appendChild(el("p", "lede", phrases.join(" ")));
+        },
+        lab: function (corps, d) {
+          var don = d["donnees.json"], pas = d["dernier_passage.json"];
+          var sources = (don && don.sources) || {};
+          var src = sources.tradelocker || sources[Object.keys(sources)[0]] || {};
+          var chiffres = [];
+          if (don) {
+            chiffres.push(["Dernier cours clos", don.dernier_cours ? nombre(don.dernier_cours.c) : "—"]);
+            chiffres.push(["Jours stockés", nombre(src.jours, 0)]);
+            chiffres.push(["Trous signalés", nombre((src.trous || []).length, 0)]);
+          }
+          if (pas) {
+            chiffres.push(["Essais jugés", nombre(pas.essais, 0)]);
+            chiffres.push(["Confirmées", nombre(pas.confirmes, 0)]);
+          }
+          if (chiffres.length) corps.appendChild(tuiles(chiffres));
+          corps.appendChild(bloc("Données"));
+          if (!don) corps.appendChild(ligne("XAUUSD", "Pas encore produit, étape 1.", "pas encore produit", "no"));
+          else {
+            var lignes = [don.texte || ""];
+            if (don.dernier_cours) lignes.push("Dernière bougie close : " + quand(don.dernier_cours.t) + ", clôture " + nombre(don.dernier_cours.c) + ".");
+            corps.appendChild(ligne("XAUUSD", lignes, "lu", "ok"));
+          }
+          corps.appendChild(bloc("Dernier passage du juge"));
+          if (!pas) corps.appendChild(ligne("Juge", "Pas encore produit, étape 1.", "pas encore produit", "no"));
+          else {
+            corps.appendChild(ligne("Juge", [pas.texte || "", "Barre v" + pas.barre_version + "."], "fait", "ok"));
+            (pas.verdicts || []).filter(function (v) { return v.verdict !== "jetee"; })
+              .sort(function (x, y) { return (y.score || 0) - (x.score || 0); })
+              .slice(0, 6)
+              .forEach(function (v) {
+                corps.appendChild(ligne(v.strategie_id, params(v.params) + ". Score " + nombre(v.score) + " USD. " + (v.motif || ""), verdict(v.verdict), v.verdict === "confirmee" ? "ok" : ""));
+              });
+          }
+          corps.appendChild(el("p", "lede", "Lecture seule. Aucun ordre."));
+        },
+        recherche: function (corps, d) {
+          var r = d["recherche.json"];
+          if (etatVide(r)) return direEtat(corps, r, "Sources");
+          var s = r.sources || {};
+          corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
+          corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
+          var c = r.comparaison || {};
+          if (etatVide(c)) corps.appendChild(ligne("Sonde", "Pas encore produit.", "pas encore produit", "no"));
+          else {
+            var anciennes = Object.keys(c.plus_ancienne || {}).map(function (k) { return k + " : " + jour(c.plus_ancienne[k]); }).join(", ");
+            corps.appendChild(ligne("Sonde", [
+              "Prix bid et ask : " + (c.bid_ask ? "oui" : "non") + ".",
+              "Plus ancienne bougie par unité : " + (anciennes || "—") + ".",
+              pluriel((c.heures_sans_bougie || []).length, "heure") + " sans bougie, " + pluriel((c.erreurs_debit || []).length, "erreur") + " de débit."
+            ], "mesuré", "ok"));
+          }
+        },
+        cartes: function (corps, d) {
+          var c = d["cartes.json"];
+          if (etatVide(c)) return direEtat(corps, c, "Cartes");
+          (c.cartes || []).forEach(function (x) { corps.appendChild(carte(x.id, [x.idee])); });
+          if (!(c.cartes || []).length) corps.appendChild(el("p", "vide", "Aucune carte."));
+        },
+        strategies: function (corps, d) {
+          var s = d["strategies.json"];
+          if (etatVide(s)) return direEtat(corps, s, "Stratégies");
+          (s.strategies || []).forEach(function (x) {
+            var grille = Object.keys(x.grille || {}).map(function (k) { return k + " " + x.grille[k].join(", ").replace(/\./g, ","); }).join(" · ");
+            var lignes = [x.description, "Grille : " + grille + "."];
+            Object.keys(x.unites || {}).forEach(function (u) {
+              var v = x.unites[u];
+              lignes.push(u + " : " + (v ? verdict(v.verdict) + ", " + params(v.params) + (v.score !== null && v.score !== undefined ? ", score " + nombre(v.score) + " USD" : "") + ". " + (v.motif || "") : "pas encore jugée."));
+            });
+            corps.appendChild(carte(x.id, lignes));
+          });
+        },
+        banque: function (corps, d) {
+          var b = d["banque.json"];
+          if (etatVide(b)) return direEtat(corps, b, "Banque");
+          var groupes = [["confirmees", "Confirmées"], ["retenues", "Retenues"], ["gardees", "Gardées"], ["jetees", "Jetées"]];
+          var cols = el("div", "cols");
+          [[groupes[0], groupes[1], groupes[2]], [groupes[3]]].forEach(function (colonne) {
+            var div = el("div");
+            colonne.forEach(function (g) {
+              var liste = b[g[0]] || [];
+              div.appendChild(el("h2", null, g[1] + " · " + liste.length));
+              if (!liste.length) div.appendChild(el("p", "vide", "Aucune."));
+              liste.slice(0, 20).forEach(function (v) {
+                var l = [params(v.params) + "."];
+                if (v.score !== null && v.score !== undefined) l.push("Score " + nombre(v.score) + " USD" + (v.part_de_hasard ? ", part de hasard " + v.part_de_hasard : "") + ".");
+                l.push(v.motif || "");
+                div.appendChild(carte(v.strategie_id, l));
+              });
+              if (liste.length > 20) div.appendChild(el("p", "vide", "Et " + (liste.length - 20) + " autres."));
+            });
+            cols.appendChild(div);
+          });
+          corps.appendChild(cols);
+        },
+        agents: function (corps, d) {
+          var a = d["agents.json"];
+          if (etatVide(a)) return direEtat(corps, a, "Agents");
+          corps.appendChild(ligne("Agents", a.texte || "—", a.etat || ""));
+        },
+        papier: function (corps, d) {
+          var p = d["papier.json"];
+          if (etatVide(p)) direEtat(corps, p, "Papier");
+          else corps.appendChild(ligne("Papier", p.texte || "—", p.etat || ""));
+          corps.appendChild(el("p", "lede", "Aucun ordre, même démo."));
+        },
+        decisions: function (corps, d) {
+          var x = d["decisions.json"];
+          if (etatVide(x)) return direEtat(corps, x, "Décisions");
+          corps.appendChild(bloc("En attente"));
+          (x.en_attente || []).forEach(function (q) { corps.appendChild(ligne(q.id, [q.question, "Posée le " + jour(q.date) + "."], "à trancher")); });
+          if (!(x.en_attente || []).length) corps.appendChild(el("p", "vide", "Aucune."));
+          corps.appendChild(bloc("Prises"));
+          (x.prises || []).forEach(function (q) { corps.appendChild(ligne(q.id, [q.question, "Réponse : " + (q.reponse || "—") + "."], "prise", "ok")); });
+          if (!(x.prises || []).length) corps.appendChild(el("p", "vide", "Aucune."));
+          corps.appendChild(el("p", "lede", "Une décision s’inscrit par un commit dans labo/decisions. La page ne fait que lire."));
+        },
+        couts: function (corps, d) {
+          var c = d["couts.json"];
+          if (etatVide(c)) return direEtat(corps, c, "Coûts");
+          function valeur(v) { return v === null || v === undefined ? "inconnu" : nombre(v, 3); }
+          if (c.etat === "incomplet") {
+            var v = c.valeurs || {};
+            var spread = Object.keys(v.spread_par_heure || {}).length;
+            corps.appendChild(tuiles([
+              ["Spread par heure", spread ? pluriel(spread, "heure") : "inconnu"],
+              ["Glissement", valeur(v.glissement)],
+              ["Frais de nuit achat", valeur(v.swap_long)],
+              ["Frais de nuit vente", valeur(v.swap_court)]
+            ]));
+            corps.appendChild(ligne("Incomplet", (c.erreur || "") + ". Le juge ne passe pas sans tous les coûts.", "incomplet"));
+            return;
+          }
+          corps.appendChild(tuiles([
+            ["Glissement", valeur((c.glissement || {}).valeur)],
+            ["Frais de nuit achat", valeur((c.swap_long || {}).valeur)],
+            ["Frais de nuit vente", valeur((c.swap_court || {}).valeur)],
+            ["Heures de spread", nombre(Object.keys((c.spread_par_heure || {}).valeurs || {}).length, 0)]
+          ]));
+          var sp = (c.spread_par_heure || {}).valeurs || {};
+          corps.appendChild(ligne("Spread", Object.keys(sp).sort().map(function (h) { return h + " h : " + nombre(sp[h], 3); }).join(" · ") || "—", (c.spread_par_heure || {}).origine || ""));
+          corps.appendChild(ligne("Glissement", "Origine : " + ((c.glissement || {}).origine || "—") + ".", "", ""));
+          corps.appendChild(ligne("Frais de nuit", "Achat : " + ((c.swap_long || {}).origine || "—") + ". Vente : " + ((c.swap_court || {}).origine || "—") + ".", "", ""));
+          corps.appendChild(el("p", "lede", "Unité : USD par once, heures en UTC."));
+        },
+        machines: function (corps, d) {
+          var m = d["machines.json"];
+          if (etatVide(m)) return direEtat(corps, m, "Machines");
+          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde" };
+          Object.keys(m.workflows || {}).forEach(function (k) {
+            var h = (m.workflows[k] || {}).dernier_succes;
+            var vieux = ancienne(h);
+            corps.appendChild(ligne(noms[k] || k, h ? "Dernier passage réussi : " + quand(h) + (vieux ? ", donnée ancienne." : ".") : "Pas encore passé.", h ? (vieux ? "ancien" : "ok") : "jamais", h && !vieux ? "ok" : "no"));
+          });
+          corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
+          var robot = m.robot || "—";
+          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", "fermé", "no"));
+        }
+      };
+      var FICHIERS = {
+        apercu: ["apercu.json"], lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
+        cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
+        papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json"]
+      };
+      var NOMS_LAB = { "donnees.json": "Données", "dernier_passage.json": "Passage" };
+
+      function remplir(id, d) {
+        var vue = document.getElementById("view-" + id);
+        var corps = vue.querySelector("[data-corps]");
+        corps.textContent = "";
+        var fichiers = FICHIERS[id];
+        poserHeure(vue, fichiers.map(function (f) {
+          var h = heureFichier(d[f], fichiers.length > 1 ? NOMS_LAB[f] : null);
+          return h;
+        }));
+        try {
+          if (fichiers.length === 1 && !d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
+          else rendus[id](corps, d);
+        } catch (e) {
+          corps.textContent = "";
+          corps.appendChild(ligne("Fichier", "Fichier illisible pour la page.", "erreur", "no"));
+        }
+      }
+      function compteurs(d) {
+        var don = d["donnees.json"];
+        document.getElementById("haut-donnees").textContent = don ? quand(don.horodatage) : "pas encore produit";
+        var dec = d["decisions.json"];
+        var attente = dec && dec.en_attente ? dec.en_attente.length : 0;
+        document.getElementById("haut-decisions").textContent = dec && !etatVide(dec) ? String(attente) : "—";
+        var bd = document.getElementById("badge-decisions");
+        bd.textContent = String(attente);
+        bd.hidden = !attente;
+        var b = d["banque.json"];
+        var gardes = b && !etatVide(b) ? ["confirmees", "retenues", "gardees"].reduce(function (s, k) { return s + (b[k] || []).length; }, 0) : 0;
+        var bb = document.getElementById("badge-banque");
+        bb.textContent = String(gardes);
+        bb.hidden = !gardes;
+        document.getElementById("point-lab").hidden = !(don && !ancienne(don.horodatage));
+        var r = d["recherche.json"];
+        document.getElementById("point-recherche").hidden = !(r && !etatVide(r));
+      }
+
+      var tous = [];
+      Object.keys(FICHIERS).forEach(function (id) { tous = tous.concat(FICHIERS[id]); });
       var lectureEnCours = false;
-      function chargerCollecte(silencieux) {
+      function charger() {
         if (lectureEnCours) return;
         lectureEnCours = true;
-        if (!silencieux) detailEl.textContent = "Lecture de la collecte.";
-        var api = apiDepot("ancien/collecte.json");
-        fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
-          .then(function (reponse) {
-            if (!reponse.ok) throw new Error("api " + reponse.status);
-            return reponse.json();
-          })
-          .catch(function () {
-            return fetch("ancien/collecte.json", { cache: "no-store" }).then(function (reponse) {
-              if (!reponse.ok) throw new Error("fichier " + reponse.status);
-              return reponse.json();
-            });
-          })
-          .then(function (data) {
-            montrer(data);
-            collecteVue = true;
-          })
-          .catch(function () {
-            if (!collecteVue) {
-              coursEl.textContent = "—";
-              detailEl.textContent = "La collecte n’est pas arrivée dans le labo.";
-            }
-          })
-          .then(function () { lectureEnCours = false; });
+        Promise.all(tous.map(lire)).then(function (contenus) {
+          var d = {};
+          tous.forEach(function (f, i) { d[f] = contenus[i]; });
+          ids.forEach(function (id) { remplir(id, d); });
+          compteurs(d);
+        }).then(function () { lectureEnCours = false; }, function () { lectureEnCours = false; });
       }
-      document.getElementById("collecte-recharger").addEventListener("click", function () {
-        chargerCollecte(false);
-      });
-      chargerCollecte(false);
-      setInterval(function () { chargerCollecte(true); }, 75000);
-
-      function dire(params) {
-        if (params.pause) {
-          return "Pause " + params.pause + " dans " + params.amplitude + " USD, tenue " + params.tenue;
-        }
-        return "Fenêtre " + params.fenetre + ", tenue " + params.tenue;
-      }
-      function chargerSetups(silencieux) {
-        var detail = document.getElementById("setups-detail");
-        var liste = document.getElementById("setups-liste");
-        if (!silencieux) detail.textContent = "Lecture des setups.";
-        var api = apiDepot("ancien/setups.json");
-        fetch(api, { headers: { Accept: "application/vnd.github.raw" }, cache: "no-store" })
-          .then(function (reponse) {
-            if (!reponse.ok) throw new Error("api " + reponse.status);
-            return reponse.json();
-          })
-          .catch(function () {
-            return fetch("ancien/setups.json", { cache: "no-store" }).then(function (reponse) {
-              if (!reponse.ok) throw new Error("fichier " + reponse.status);
-              return reponse.json();
-            });
-          })
-          .then(function (data) {
-            if (!data || data.ordre !== false || data.interrupteur !== false || data.live !== false) {
-              detail.textContent = "Setups refusés. Ce n’est pas une décision de papier.";
-              return;
-            }
-            document.getElementById("s-essais").textContent = String(data.essais);
-            document.getElementById("s-gardes").textContent = String(data.gardes_nombre);
-            document.getElementById("s-hasard").textContent = data.placebos_au_moins_aussi_bons + "/" + data.placebos;
-            document.getElementById("s-verdict").textContent = data.verdict === "retenu" ? "retenu" : "aucun suivi";
-            liste.textContent = "";
-            (data.gardes || []).slice(0, 6).forEach(function (cas) {
-              var row = document.createElement("div");
-              row.className = "row";
-              var nom = document.createElement("b");
-              nom.textContent = cas.id;
-              var corps = document.createElement("div");
-              var phrase = document.createElement("p");
-              phrase.textContent = dire(cas.params) + ". IS " + nombre(cas.somme_is) + ", hors échantillon " + nombre(cas.somme_oos) + ".";
-              corps.appendChild(phrase);
-              var tag = document.createElement("span");
-              tag.className = "tag" + (cas.decision.indexOf("retenu pour") === 0 ? " ok" : " no");
-              tag.textContent = cas.decision;
-              row.appendChild(nom);
-              row.appendChild(corps);
-              row.appendChild(tag);
-              liste.appendChild(row);
-            });
-            detail.textContent = data.motif + " Papier. Interrupteur éteint.";
-            var bloc = document.getElementById("suivi-live");
-            if (bloc) {
-              bloc.textContent = "";
-              if (data.suivi && data.suivi.texte) {
-                var ligne = document.createElement("div");
-                ligne.className = "row";
-                var nom = document.createElement("b");
-                nom.textContent = "Suivi";
-                var corps = document.createElement("div");
-                var phrase = document.createElement("p");
-                phrase.textContent = data.suivi.texte;
-                corps.appendChild(phrase);
-                var tag = document.createElement("span");
-                tag.className = "tag no";
-                tag.textContent = data.suivi.ordre === false ? "papier" : "refusé";
-                ligne.appendChild(nom);
-                ligne.appendChild(corps);
-                ligne.appendChild(tag);
-                bloc.appendChild(ligne);
-              }
-            }
-          })
-          .catch(function () {
-            detail.textContent = "Les setups ne sont pas arrivés dans le labo.";
-          });
-      }
-      chargerSetups(false);
-      setInterval(function () { chargerSetups(true); }, 600000);
+      document.getElementById("recharger").addEventListener("click", charger);
+      charger();
+      // L'API GitHub accepte 60 lectures par heure sans clé : 12 fichiers toutes les 15 minutes.
+      setInterval(charger, 15 * 60 * 1000);
     }());
   </script>
 </body>
