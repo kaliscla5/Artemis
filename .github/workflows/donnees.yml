@@ -37,6 +37,6 @@ jobs:
             echo "rien de neuf"
           else
             git commit -m "Collecter les bougies closes."
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
