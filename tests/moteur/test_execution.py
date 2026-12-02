@@ -51,8 +51,8 @@ def test_entree_a_l_ouverture_suivante_au_ask():
     assert tr.entree_t == b["t"][1]
     assert tr.prix_entree == pytest.approx(102 + 0.2 + 0.1)  # ouverture de t+1, ask, glissement
     assert tr.sens == 1
-    # fermée à la dernière clôture, au bid, glissement contre soi
-    assert tr.sortie_t == b["t"][2]
+    # fermée à la fin de la dernière bougie, au bid, glissement contre soi
+    assert tr.sortie_t == b["t"][2] + pd.Timedelta(hours=1)
     assert tr.prix_sortie == pytest.approx(102.8 - 0.2 - 0.1)
 
 
@@ -74,14 +74,14 @@ def test_objectif_atteint_seul():
     b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (100, 106, 99, 100)])
     tr = simuler(b, Script({0: Entree(+1, stop=95, objectif=105)}), {}, _couts())[0]
     assert tr.prix_sortie == pytest.approx(105 - 0.1)
-    assert tr.sortie_t == b["t"][2]
+    assert tr.sortie_t == b["t"][2] + pd.Timedelta(hours=1)
 
 
 def test_stop_au_bid_compte_le_demi_spread():
     # bas à 95,1 : le bid descend à 94,9, sous le stop à 95
     b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (100, 100.5, 95.1, 100)])
     tr = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
-    assert tr.sortie_t == b["t"][2]
+    assert tr.sortie_t == b["t"][2] + pd.Timedelta(hours=1)
     assert tr.prix_sortie == pytest.approx(95 - 0.1)
 
 
@@ -94,7 +94,7 @@ def test_stop_en_gap_sort_a_l_ouverture():
 def test_stop_vendeur_au_ask():
     b = _bougies([(100, 101, 99, 100), (100, 100.5, 99.5, 100), (100, 104.9, 99, 100)])
     tr = simuler(b, Script({0: Entree(-1, stop=105)}), {}, _couts())[0]
-    assert tr.sortie_t == b["t"][2]
+    assert tr.sortie_t == b["t"][2] + pd.Timedelta(hours=1)
     assert tr.prix_sortie == pytest.approx(105 + 0.1)
 
 
@@ -155,6 +155,19 @@ def test_swap_preleve_a_la_bascule():
     assert avec.couts_usd == pytest.approx(sans.couts_usd + 0.5 * avec.onces)
 
 
+def test_swap_compte_la_bascule_tombee_dans_la_bougie_de_sortie():
+    # hiver : 17:00 NY = 22:00 UTC. La bougie de 21:00 contient cette heure.
+    # Entrée à 20:00, stop touché dans la bougie de 21:00 : la sortie est à 22:00.
+    b = _bougies(
+        [(100, 101, 99, 100), (100, 101, 99, 100), (100, 101, 90, 95)],
+        debut="2025-01-07 19:00",
+    )
+    avec = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts(swap_long=-0.5))[0]
+    sans = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
+    assert avec.sortie_t == pd.Timestamp("2025-01-07 22:00", tz="UTC")
+    assert avec.resultat_usd == pytest.approx(sans.resultat_usd - 0.5 * avec.onces)
+
+
 def test_swap_absent_sans_bascule():
     b = _bougies([(100, 101, 99, 100)] * 4, debut="2025-01-07 12:00")
     avec = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts(swap_long=-0.5))[0]
@@ -174,7 +187,8 @@ def test_swap_compte_chaque_bascule_au_passage_a_l_heure_d_hiver():
     b = _bougies([(100, 101, 99, 100)] * 4, debut="2025-11-01 12:00", pas="1D")
     avec = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts(swap_long=-1))[0]
     sans = simuler(b, Script({0: Entree(+1, stop=90)}), {}, _couts())[0]
-    assert avec.resultat_usd == pytest.approx(sans.resultat_usd - 2 * avec.onces)
+    # la sortie est à la fin de la dernière bougie journalière : une bascule de plus
+    assert avec.resultat_usd == pytest.approx(sans.resultat_usd - 3 * avec.onces)
 
 
 def test_ouverture_au_dela_du_stop_sort_immediatement_avec_perte():
@@ -330,7 +344,7 @@ def test_stop_intrabarre_utilise_la_cotation_de_la_bougie():
     b["bid_c"] = [np.nan, np.nan, 99.0]
     b["ask_c"] = [np.nan, np.nan, 101.0]
     tr = simuler(b, Script({0: Entree(+1, stop=95)}), {}, _couts())[0]
-    assert tr.sortie_t == b["t"][2]
+    assert tr.sortie_t == b["t"][2] + pd.Timedelta(hours=1)
     assert tr.prix_sortie == pytest.approx(95 - 0.1)
 
 
