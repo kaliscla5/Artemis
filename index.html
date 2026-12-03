@@ -435,7 +435,9 @@
       tickClock();
       setInterval(tickClock, 1000);
 
-      // Cours or (spot public) ~1 s — affichage partout ; le labo garde la close TradeLocker.
+      // Cours or (spot public) plusieurs fois / min dans le navigateur — sans attendre un commit.
+      // robot.json (Actions) est une archive ; la salle ne lit pas son prix pour l'affichage live.
+      var COURS_MS = 2000;
       var coursEtat = { prix: null, iso: null, source: null, ok: false };
       function formaterCours(n) {
         if (n === null || n === undefined || isNaN(Number(n))) return "—";
@@ -464,7 +466,7 @@
         });
         document.querySelectorAll("[data-cours-bandeau]").forEach(function (n) {
           n.textContent = coursEtat.ok
-            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot public, maj ~1 s — close labo TradeLocker à part")
+            ? ("XAUUSD " + formaterCours(prix) + " · " + heureCours(iso) + " (Paris) · spot live ~2 s dans la page — sans commit · close labo TradeLocker à part")
             : "Cours XAUUSD en cours de lecture…";
         });
       }
@@ -480,7 +482,7 @@
       };
       function activerRobotDemo(meta) {
         if (!meta) return;
-        var marche = meta.etat === "en_marche" || (meta.mode === "demo" && meta.ordre_reel === false);
+        var marche = meta.etat === "en_marche" || (meta.mode === "demo" && meta.ordre_reel !== true);
         if (!marche && meta.robot && String(meta.robot).indexOf("en marche") >= 0) marche = true;
         robotDemo.actif = !!marche;
         if (meta.strategie_id) robotDemo.strategie = meta.strategie_id;
@@ -539,7 +541,7 @@
           n.textContent =
             "Robot démo #" + d.n + " · " + d.strategie + " · XAUUSD " + formaterCours(d.prix) +
             " · stop " + formaterCours(d.stop) + " · garde-fou " + d.garde +
-            " · ordre réel " + d.ordre + " · " + heureCours(d.iso) + " (Paris) · aucun courtier";
+            " · ordre réel " + d.ordre + " · " + heureCours(d.iso) + " (Paris) · spot live page · aucun courtier";
         });
         pill.textContent = "Démo #" + d.n;
         pill.classList.remove("pulse");
@@ -554,8 +556,9 @@
           .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
           .then(function (j) {
             if (j && j.price != null) {
-              poserCours(Number(j.price), j.updatedAt || new Date().toISOString(), "gold-api XAU/USD");
-              if (robotDemo.actif) battreRobot(Number(j.price), j.updatedAt || coursEtat.iso);
+              var iso = j.updatedAt || new Date().toISOString();
+              poserCours(Number(j.price), iso, "gold-api XAU/USD");
+              if (robotDemo.actif) battreRobot(Number(j.price), iso);
               return;
             }
             throw new Error("réponse vide");
@@ -579,8 +582,16 @@
           if (robotDemo.actif && coursEtat.ok) battreRobot(coursEtat.prix, coursEtat.iso);
         });
       }
+      // Démo active tout de suite (pausegain-1j) : ne pas attendre robot.json / un commit.
+      activerRobotDemo({
+        etat: "en_marche",
+        mode: "demo",
+        ordre_reel: false,
+        strategie_id: "pausegain-1j",
+        params: { pause: 3, amplitude: 1.6, tenue: 5 }
+      });
       boucleCours();
-      setInterval(boucleCours, 1000);
+      setInterval(boucleCours, COURS_MS);
 
       document.getElementById("par-resultat").addEventListener("click", function () {
         document.body.classList.add("par-result");
@@ -924,7 +935,7 @@
           } else {
             phrases.push("Le juge n’a pas encore rendu de verdict.");
           }
-          phrases.push("Spot public rafraîchi ~1 s sur toute la salle. Méthode Jessie. Rien n’est envoyé.");
+          phrases.push("Spot public rafraîchi ~2 s sur toute la salle (live page, sans commit). Méthode Jessie. Rien n’est envoyé.");
           corps.appendChild(el("p", "lede", phrases.join(" ")));
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
         },
@@ -1018,7 +1029,7 @@
           corps.appendChild(bandeauR);
           if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
           var s = r.sources || {};
-          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~1 s sur la salle (affichage).", "cours", "ok"));
+          corps.appendChild(ligne("Spot public", "XAUUSD rafraîchi ~2 s sur la salle (affichage live, sans commit).", "cours", "ok"));
           corps.appendChild(ligne("TradeLocker", "XAUUSD, compte démo : " + ((s.tradelocker || {}).etat || "—") + ".", "prix", "ok"));
           corps.appendChild(ligne("Historique long", "Besoin : " + ((s.historique || {}).etat || "—") + ".", (s.historique || {}).etat || "—"));
           corps.appendChild(ligne("Méthode Jessie", "L’IA propose, le code juge. Première stratégie écrite à la main. Pas de prix inventé, morts notées, live fermé.", "déjà vue", "ok"));
@@ -1288,7 +1299,7 @@
           corps.appendChild(rowBeat);
           corps.appendChild(ligne("Ordre réel", "éteint (interrupteur)", "éteint", "no"));
           corps.appendChild(ligne("Live réel", "verrouillé", "verrouillé", "no"));
-          corps.appendChild(el("p", "lede", "Le battement démo suit le spot ~1 s. Aucun courtier, aucune clé, barre inchangée."));
+          corps.appendChild(el("p", "lede", "Le battement démo suit le spot live ~2 s dans la page (pas le fichier Actions). Aucun courtier, aucune clé, barre inchangée."));
         }
       };
 
