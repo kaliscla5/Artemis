@@ -12,5 +12,6 @@
   "live": false,
   "ordre_reel": false,
   "lignes": [],
-  "note": "Journal ouvert après le oui de Kalis. Aucune ligne encore sauf celles déjà notées. Aucun ordre réel."
+  "note": "Journal ouvert. Ancré sur la dernière bougie 1j fermée ; les prochaines closes pourront écrire une ligne si la stratégie le demande. Mode papier. Live verrouillé. Aucun ordre réel.",
+  "derniere_bougie_traitee": "2026-12-01T23:00:00+00:00"
 }
