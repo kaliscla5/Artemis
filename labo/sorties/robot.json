@@ -18,6 +18,6 @@
     "motif": "interrupteur éteint : aucun ordre envoyé"
   },
   "garde_fou": "ok",
-  "horodatage": "2026-12-03T15:35:35.904168+00:00",
+  "horodatage": "2026-12-03T18:03:40.528487+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
