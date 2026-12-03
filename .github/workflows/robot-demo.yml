@@ -1,13 +1,23 @@
 name: Robot démo
 
 on:
+  # Démarre dès qu'on pousse le câblage robot sur main (merge de PR).
+  # Les commits du bot (GITHUB_TOKEN) sur labo/sorties ne relancent pas ce workflow.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/robot-demo.yml"
+      - "labo/robot/**"
+      - "labo/papier/suivre.py"
+      - "labo/papier/README.md"
   schedule:
-    # Chaque heure : un job qui tient ~50 min et bat ~chaque minute.
+    # Filet si une chaîne s'arrête (GitHub peut retarder les cron).
     - cron: "2 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: kratos-robot-demo
@@ -51,3 +61,17 @@ jobs:
               sleep "$reste"
             fi
           done
+      - name: Relancer la chaîne (sans clic)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # GITHUB_TOKEN peut déclencher workflow_dispatch (exception anti-boucle GH).
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/robot-demo.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "relance demandée"
