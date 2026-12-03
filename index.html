@@ -91,8 +91,21 @@
     #haut-cours { font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: right; }
     #haut-cours.frais { color: var(--green); }
     #haut-cours.stale { color: var(--gold); }
-    .cours-ligne { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
-    .cours-ligne b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .cours-ligne, .robot-ligne { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+    .cours-ligne b, .robot-ligne b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .robot-ligne b.ok { color: var(--green); }
+    #pill-robot.pulse { box-shadow: 0 0 0 0 rgba(183, 240, 200, 0.55); animation: robot-pulse 1.2s ease-out; }
+    @keyframes robot-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(183, 240, 200, 0.55); }
+      100% { box-shadow: 0 0 0 10px rgba(183, 240, 200, 0); }
+    }
+    .robot-bar {
+      display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: baseline;
+      padding: 8px 16px; border-bottom: 1px solid var(--line); background: #070a0d;
+      font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px;
+    }
+    .robot-bar strong { color: var(--text); font-weight: 620; }
+    .robot-bar .ok { color: var(--green); }
     .stage { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px; }
     .view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
     .view[hidden] { display: none; }
@@ -294,12 +307,23 @@
       <header class="topbar">
         <div class="stat"><span>XAUUSD</span><b id="haut-cours" data-cours-prix>…</b></div>
         <div class="stat"><span>Maj cours</span><b id="haut-cours-heure" data-cours-heure>…</b></div>
+        <div class="stat"><span>Robot</span><b id="haut-robot-etat" data-robot-etat>…</b></div>
+        <div class="stat"><span>Battement</span><b id="haut-robot-n" data-robot-n>…</b></div>
         <div class="stat"><span>Ronde</span><b id="haut-ronde">…</b></div>
         <div class="stat"><span>Décisions</span><b id="haut-decisions">…</b></div>
         <div class="clock"><span>Run</span><div id="run-clock">—:—:—</div></div>
         <span class="pill">Papier</span>
         <span class="pill" id="pill-robot" hidden>Démo</span>
       </header>
+      <div class="robot-bar" id="robot-bar" hidden aria-live="polite">
+        <span>Démo <strong data-robot-strategie>—</strong></span>
+        <span>n° <strong data-robot-n>—</strong></span>
+        <span>prix <strong data-robot-prix>—</strong></span>
+        <span>stop <strong data-robot-stop>—</strong></span>
+        <span>garde-fou <strong class="ok" data-robot-garde>—</strong></span>
+        <span>ordre réel <strong data-robot-ordre>—</strong></span>
+        <span>à <strong data-robot-heure>—</strong> (Paris)</span>
+      </div>
       <div class="stage">
         <section class="view" id="view-lab" aria-labelledby="titre-lab">
           <div class="chart">
@@ -444,6 +468,84 @@
             : "Cours XAUUSD en cours de lecture…";
         });
       }
+      // Robot démo : battement live dans la page (aucun courtier, interrupteur réel éteint).
+      var robotDemo = {
+        actif: false,
+        n: 0,
+        strategie: "pausegain-1j",
+        params: { pause: 3, amplitude: 1.6, tenue: 5 },
+        compte: 10000,
+        risque: 0.01,
+        dernier: null
+      };
+      function activerRobotDemo(meta) {
+        if (!meta) return;
+        var marche = meta.etat === "en_marche" || (meta.mode === "demo" && meta.ordre_reel === false);
+        if (!marche && meta.robot && String(meta.robot).indexOf("en marche") >= 0) marche = true;
+        robotDemo.actif = !!marche;
+        if (meta.strategie_id) robotDemo.strategie = meta.strategie_id;
+        if (meta.params) robotDemo.params = meta.params;
+        document.getElementById("pill-robot").hidden = !robotDemo.actif;
+        document.getElementById("robot-bar").hidden = !robotDemo.actif;
+        if (robotDemo.actif && coursEtat.ok) battreRobot(coursEtat.prix, coursEtat.iso);
+        else if (!robotDemo.actif) {
+          document.getElementById("haut-robot-etat").textContent = "éteint";
+          document.getElementById("haut-robot-n").textContent = "—";
+        }
+      }
+      function battreRobot(prix, isoCours) {
+        if (!robotDemo.actif || prix == null || isNaN(Number(prix))) return;
+        var p = Number(prix);
+        var stop = p * 0.99;
+        var distance = Math.abs(p - stop);
+        var onces = distance > 0 ? Math.round((robotDemo.risque * robotDemo.compte) / distance * 10000) / 10000 : 0;
+        // Garde-fou local (même règles que labo/robot/garde_fou.py, démo seule).
+        var garde = "ok";
+        if (!(stop < p) || onces <= 0) garde = "refusé";
+        robotDemo.n += 1;
+        var maintenant = new Date().toISOString();
+        robotDemo.dernier = {
+          n: robotDemo.n,
+          prix: p,
+          stop: stop,
+          onces: onces,
+          garde: garde,
+          ordre: "refusé — interrupteur éteint",
+          live: "verrouillé",
+          iso: maintenant,
+          isoCours: isoCours || coursEtat.iso,
+          strategie: robotDemo.strategie
+        };
+        poserRobot();
+      }
+      function poserRobot() {
+        var d = robotDemo.dernier;
+        var pill = document.getElementById("pill-robot");
+        pill.hidden = !robotDemo.actif;
+        document.getElementById("robot-bar").hidden = !robotDemo.actif;
+        if (!robotDemo.actif || !d) {
+          document.querySelectorAll("[data-robot-etat]").forEach(function (n) { n.textContent = robotDemo.actif ? "en marche" : "éteint"; });
+          return;
+        }
+        document.querySelectorAll("[data-robot-etat]").forEach(function (n) { n.textContent = "en marche"; });
+        document.querySelectorAll("[data-robot-n]").forEach(function (n) { n.textContent = String(d.n); });
+        document.querySelectorAll("[data-robot-prix]").forEach(function (n) { n.textContent = formaterCours(d.prix); });
+        document.querySelectorAll("[data-robot-stop]").forEach(function (n) { n.textContent = formaterCours(d.stop); });
+        document.querySelectorAll("[data-robot-garde]").forEach(function (n) { n.textContent = d.garde; });
+        document.querySelectorAll("[data-robot-ordre]").forEach(function (n) { n.textContent = d.ordre; });
+        document.querySelectorAll("[data-robot-heure]").forEach(function (n) { n.textContent = heureCours(d.iso); });
+        document.querySelectorAll("[data-robot-strategie]").forEach(function (n) { n.textContent = d.strategie; });
+        document.querySelectorAll("[data-robot-bandeau]").forEach(function (n) {
+          n.textContent =
+            "Robot démo #" + d.n + " · " + d.strategie + " · XAUUSD " + formaterCours(d.prix) +
+            " · stop " + formaterCours(d.stop) + " · garde-fou " + d.garde +
+            " · ordre réel " + d.ordre + " · " + heureCours(d.iso) + " (Paris) · aucun courtier";
+        });
+        pill.textContent = "Démo #" + d.n;
+        pill.classList.remove("pulse");
+        void pill.offsetWidth;
+        pill.classList.add("pulse");
+      }
       var coursEnVol = false;
       function lireCoursSpot() {
         if (coursEnVol) return Promise.resolve();
@@ -453,6 +555,7 @@
           .then(function (j) {
             if (j && j.price != null) {
               poserCours(Number(j.price), j.updatedAt || new Date().toISOString(), "gold-api XAU/USD");
+              if (robotDemo.actif) battreRobot(Number(j.price), j.updatedAt || coursEtat.iso);
               return;
             }
             throw new Error("réponse vide");
@@ -472,6 +575,8 @@
               ? ("Dernier spot " + formaterCours(coursEtat.prix) + " · source indisponible un instant")
               : "Cours spot indisponible — nouvelle tentative…";
           });
+          // Même sans nouvel spot : le robot démo continue de battre sur le dernier prix connu.
+          if (robotDemo.actif && coursEtat.ok) battreRobot(coursEtat.prix, coursEtat.iso);
         });
       }
       boucleCours();
@@ -1161,22 +1266,29 @@
           var bandeauM = el("p", "cours-ligne");
           bandeauM.setAttribute("data-cours-bandeau", "");
           corps.appendChild(bandeauM);
-          if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
-          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo" };
+          var bandeauR = el("p", "robot-ligne");
+          bandeauR.setAttribute("data-robot-bandeau", "");
+          corps.appendChild(bandeauR);
+          var noms = { donnees: "Données", juge: "Juge", sonde: "Sonde", robot_demo: "Robot démo (fichier)" };
           Object.keys(m.workflows || {}).forEach(function (k) {
             var h = (m.workflows[k] || {}).dernier_succes;
             var vieux = ancienne(h);
             corps.appendChild(ligne(noms[k] || k, h ? "Dernier passage réussi : " + quand(h) + (vieux ? ", donnée ancienne." : ".") : "Pas encore passé.", h ? (vieux ? "ancien" : "ok") : "jamais", h && !vieux ? "ok" : "no"));
           });
           corps.appendChild(ligne("Courtier", m.courtier || "—", "lecture", "ok"));
-          var robot = m.robot || "—";
-          var marche = robot.indexOf("en marche") >= 0;
-          var robotTag = marche ? "en marche" : (robot.indexOf("démo préparée") >= 0 ? "préparé" : "fermé");
-          corps.appendChild(ligne("Robot", robot.charAt(0).toUpperCase() + robot.slice(1) + ".", robotTag, marche ? "ok" : "no"));
-          var detail = m.robot_detail || {};
-          if (detail.texte) corps.appendChild(ligne("Battement", detail.texte, detail.etat || "", detail.etat === "en_marche" ? "ok" : "no"));
-          corps.appendChild(ligne("Ordre réel", m.interrupteur_ordre_reel ? "allumé" : "éteint", m.interrupteur_ordre_reel ? "danger" : "éteint", "no"));
-          corps.appendChild(el("p", "lede", "Live réel verrouillé. Spot public ~1 s en haut de page. Aucune clé dans le dépôt."));
+          corps.appendChild(ligne("Robot démo (salle)", "Battement live dans la page — voir la barre sous le bandeau.", "en marche", "ok"));
+          var rowBeat = el("div", "row");
+          rowBeat.appendChild(el("b", null, "Dernier battement"));
+          var corpsBeat = el("div");
+          var pBeat = el("p", null, "—");
+          pBeat.setAttribute("data-robot-bandeau", "");
+          corpsBeat.appendChild(pBeat);
+          rowBeat.appendChild(corpsBeat);
+          rowBeat.appendChild(el("span", "tag ok", "live"));
+          corps.appendChild(rowBeat);
+          corps.appendChild(ligne("Ordre réel", "éteint (interrupteur)", "éteint", "no"));
+          corps.appendChild(ligne("Live réel", "verrouillé", "verrouillé", "no"));
+          corps.appendChild(el("p", "lede", "Le battement démo suit le spot ~10 s. Aucun courtier, aucune clé, barre inchangée."));
         }
       };
 
@@ -1254,8 +1366,9 @@
       var FICHIERS = {
         apercu: ["apercu.json"], lab: ["donnees.json", "dernier_passage.json"], recherche: ["recherche.json"],
         cartes: ["cartes.json"], strategies: ["strategies.json"], banque: ["banque.json"], agents: ["agents.json"],
-        papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json"]
+        papier: ["papier.json"], decisions: ["decisions.json"], couts: ["couts.json"], machines: ["machines.json", "robot.json"]
       };
+      var NOMS_MACHINES = { "machines.json": "Machines", "robot.json": "Robot" };
       var NOMS_LAB = { "donnees.json": "Données", "dernier_passage.json": "Passage" };
 
       function remplir(id, d) {
@@ -1263,8 +1376,9 @@
         var corps = vue.querySelector("[data-corps]");
         corps.textContent = "";
         var fichiers = FICHIERS[id];
+        var nomsExtra = Object.assign({}, NOMS_LAB, NOMS_MACHINES);
         poserHeure(vue, fichiers.map(function (f) {
-          return heureFichier(d[f], fichiers.length > 1 ? NOMS_LAB[f] : null);
+          return heureFichier(d[f], fichiers.length > 1 ? nomsExtra[f] : null);
         }));
         try {
           if (fichiers.length === 1 && !d[fichiers[0]]) direEtat(corps, null, vue.querySelector("h1").textContent);
@@ -1278,7 +1392,13 @@
           b.setAttribute("data-cours-bandeau", "");
           corps.insertBefore(b, corps.firstChild);
         }
+        if (!corps.querySelector("[data-robot-bandeau]")) {
+          var rb = el("p", "robot-ligne");
+          rb.setAttribute("data-robot-bandeau", "");
+          corps.insertBefore(rb, corps.firstChild);
+        }
         if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
+        poserRobot();
       }
       function compteurs(d) {
         var pas = d["dernier_passage.json"];
@@ -1300,11 +1420,17 @@
         document.getElementById("point-recherche").hidden = !(r && !etatVide(r));
         var ag = d["agents.json"];
         document.getElementById("point-agents").hidden = !(ag && (ag.roles || []).length);
-        var m = d["machines.json"];
-        var pill = document.getElementById("pill-robot");
-        var marche = m && m.robot && String(m.robot).indexOf("en marche") >= 0;
-        pill.hidden = !marche;
-        if (coursEtat.ok) poserCours(coursEtat.prix, coursEtat.iso, coursEtat.source);
+        var rob = d["robot.json"] || {};
+        var m = d["machines.json"] || {};
+        activerRobotDemo({
+          etat: rob.etat || (m.robot_detail && m.robot_detail.etat),
+          mode: rob.mode || "demo",
+          ordre_reel: rob.ordre_reel === true,
+          strategie_id: rob.strategie_id,
+          params: rob.params,
+          robot: m.robot
+        });
+        poserRobot();
       }
 
       var tous = [];
@@ -1321,6 +1447,10 @@
         }).then(function () { lectureEnCours = false; }, function () { lectureEnCours = false; });
       }
       document.getElementById("recharger").addEventListener("click", charger);
+      // Active le battement démo dès que robot.json est là (sans attendre toute la page).
+      lire("robot.json").then(function (rob) {
+        if (rob) activerRobotDemo(rob);
+      });
       charger();
       setInterval(charger, 15 * 60 * 1000);
     }());
