@@ -1,4 +1,8 @@
-"""Stockage des bougies minute XAUUSD : un fichier parquet par jour UTC, jamais réécrit."""
+"""Stockage des bougies minute XAUUSD : un parquet par jour UTC.
+
+Les jours **clos** ne sont pas réécrits. Le jour UTC **encore ouvert** peut être
+rafraîchi (`remplacer=True`) pour le suivi papier intraday.
+"""
 
 import os
 from datetime import date, datetime
@@ -17,15 +21,21 @@ def _fichier_jour(racine: Path, source: str, jour: date) -> Path:
     return _dossier_source(racine, source) / f"{jour.year:04d}" / f"{jour.isoformat()}.parquet"
 
 
-def ecrire_jour(racine: Path, source: str, jour: date, bougies: pd.DataFrame) -> bool:
-    """Écrit les bougies du jour. Retourne False, sans rien toucher, si le fichier existe."""
+def ecrire_jour(
+    racine: Path, source: str, jour: date, bougies: pd.DataFrame, *, remplacer: bool = False
+) -> bool:
+    """Écrit les bougies du jour.
+
+    Par défaut ne touche pas un fichier déjà là (jours clos immuables).
+    `remplacer=True` : réservé au jour UTC encore ouvert (collecte intraday papier).
+    """
     if list(bougies.columns) != COLONNES:
         raise ValueError(f"colonnes attendues {COLONNES}, reçues {list(bougies.columns)}")
     t = pd.to_datetime(bougies["t"], utc=True)
     if not (t.dt.date == jour).all():
         raise ValueError(f"bougie hors du jour {jour.isoformat()} (UTC)")
     fichier = _fichier_jour(racine, source, jour)
-    if fichier.exists():
+    if fichier.exists() and not remplacer:
         return False
     donnees = bougies.copy()
     donnees["t"] = t.astype("datetime64[ns, UTC]")
