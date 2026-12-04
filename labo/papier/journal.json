@@ -12,7 +12,8 @@
   "live": false,
   "ordre_reel": false,
   "lignes": [],
-  "note": "Journal ouvert. Lignes écrites seulement sur bougie 1j fermée qui déclenche la stratégie. Mode papier. Live verrouillé. Aucun ordre réel.",
-  "derniere_bougie_traitee": "2026-12-02T23:00:00+00:00",
-  "position": null
+  "note": "Journal ouvert. Suivi live sur bougies 1h fermées (Pause, params pausegain-1j). Ancré sur la dernière close ; les prochaines heures fermées peuvent écrire une ligne. Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel.",
+  "derniere_bougie_traitee": "2026-12-03T23:00:00+00:00",
+  "position": null,
+  "unite_papier": "1h"
 }
