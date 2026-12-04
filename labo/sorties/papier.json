@@ -1,5 +1,5 @@
 {
-  "horodatage": "2026-12-04T00:19:07.467211+00:00",
+  "horodatage": "2026-12-04T00:19:37.794456+00:00",
   "etape": 2,
   "etat": "ouvert",
   "texte": "Journal ouvert pour pausegain-1j (pause 3, amplitude 1,6, tenue 5). Mode papier. Live verrouillé. Aucun ordre réel.",
@@ -49,7 +49,7 @@
   "journal_meta": {
     "etat": "ouvert",
     "ouvert_le": "2026-12-02",
-    "note": "Journal ouvert. Ancré sur la dernière bougie 1j fermée ; les prochaines closes pourront écrire une ligne si la stratégie le demande. Mode papier. Live verrouillé. Aucun ordre réel.",
+    "note": "Journal ouvert. Lignes écrites seulement sur bougie 1j fermée qui déclenche la stratégie. Mode papier. Live verrouillé. Aucun ordre réel.",
     "nombre_lignes": 0
   },
   "live": {
