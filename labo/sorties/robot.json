@@ -10,9 +10,9 @@
     "amplitude": 1.6,
     "tenue": 5
   },
-  "dernier_prix_labo": 3733.800049,
+  "dernier_prix_labo": 3733.909912,
   "source_prix": "spot_public",
-  "stop": 3696.46204851,
+  "stop": 3696.57081288,
   "onces": 2.6782,
   "ordre": {
     "statut": "refusé",
@@ -24,6 +24,6 @@
     "lignes_ajoutees": 0,
     "derniere_bougie_traitee": "2026-12-02T23:00:00+00:00"
   },
-  "horodatage": "2026-12-04T00:32:12.114202+00:00",
+  "horodatage": "2026-12-04T00:33:15.000620+00:00",
   "texte": "Démo en marche : demande avec stop validée par le garde-fou, ordre réel refusé (interrupteur éteint). Aucun courtier contacté."
 }
