@@ -1,8 +1,8 @@
 {
-  "horodatage": "2026-12-04T22:12:41.637545+00:00",
+  "horodatage": "2026-12-04T22:13:50.332409+00:00",
   "etape": 1,
   "donnees": {
-    "derniere_mise_a_jour": "2026-12-04T22:08:23.281527+00:00",
+    "derniere_mise_a_jour": "2026-12-04T22:13:43.447021+00:00",
     "dernier_cours": {
       "t": "2026-12-03T23:59:00+00:00",
       "c": 3728.3
@@ -14,7 +14,7 @@
     "jours": 1170,
     "bougies": 1332447
   },
-  "source_horodatage": "2026-12-04T22:08:23.281527+00:00",
+  "source_horodatage": "2026-12-04T22:13:43.447021+00:00",
   "strategies": 9,
   "verdicts": {
     "jetee": 142,
