@@ -1,6 +1,9 @@
-"""Suit la stratégie confirmée sur les bougies journalières déjà fermées.
+"""Suit la stratégie confirmée sur les bougies **fermées** de l'unité papier live.
 
-Écrit une ligne papier seulement si `decider` demande une entrée ou une sortie.
+`pausegain-1j` est la stratégie jugée (1j). Pour le journal opérationnel, on applique
+la même logique Pause et les mêmes paramètres sur des bougies **1h déjà fermées**
+(rééchantillonnées depuis les minutes labo) — sans inventer d'OHLC, sans toucher
+au juge historique. Une ligne seulement si `decider` demande entrée ou sortie.
 Aucun ordre broker. Interrupteur réel inchangé.
 """
 
@@ -19,11 +22,12 @@ from labo.juge.registre import _ecrire_atomique
 from labo.robot.garde_fou import DemandeOrdre, GardeFouRefuse, Limites, verifier
 from labo.robot.ordre_reel import OrdreReelEteint, tenter_ordre
 from labo.strategies.base import SORTIE, Entree
-from labo.strategies.pausegain import Pausegain
+from labo.strategies.pause import Pause
 
 RACINE = Path(__file__).resolve().parents[2]
 JOURNAL = RACINE / "labo" / "papier" / "journal.json"
-DONNEES = RACINE / "donnees"
+# Unité live du journal : heures fermées (Pause les lit). Le juge reste sur pausegain-1j.
+UNITE_PAPIER = "1h"
 
 
 def _lire(chemin: Path) -> dict | None:
@@ -37,12 +41,13 @@ def _iso(ts) -> str:
     return t.tz_convert("UTC").isoformat()
 
 
-def _bougies_1j(racine: Path, maintenant: datetime) -> pd.DataFrame:
-    debut = maintenant - timedelta(days=120)
+def _bougies_fermees(racine: Path, maintenant: datetime, unite: str = UNITE_PAPIER) -> pd.DataFrame:
+    """Bougies déjà fermées de l'unité demandée, depuis les minutes TradeLocker."""
+    debut = maintenant - timedelta(days=45)
     minutes = lire(Path(racine) / "donnees", "tradelocker", debut, maintenant)
     if minutes.empty:
         return minutes
-    return reechantillonner(minutes, "1j", charger_calendrier())
+    return reechantillonner(minutes, unite, charger_calendrier())
 
 
 def _ligne(
@@ -55,9 +60,11 @@ def _ligne(
     garde: str,
     motif_ordre: str,
     maintenant: datetime,
+    unite: str,
 ) -> dict:
     return {
         "evenement": evenement,
+        "unite": unite,
         "bougie_t": bougie_t,
         "sens": sens,
         "prix_ref": prix_ref,
@@ -84,12 +91,31 @@ def _refuser_ordre(demande: DemandeOrdre) -> str:
     return "interrupteur non respecté"
 
 
+def _ancrer(journal: dict, chemin: Path, bougies: pd.DataFrame, unite: str) -> dict:
+    ancre = _iso(bougies["t"].iloc[-1])
+    journal["unite_papier"] = unite
+    journal["derniere_bougie_traitee"] = ancre
+    journal["note"] = (
+        f"Journal ouvert. Suivi live sur bougies {unite} fermées (Pause, params pausegain-1j). "
+        "Ancré sur la dernière close ; les prochaines heures fermées peuvent écrire une ligne. "
+        "Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel."
+    )
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
+    return {
+        "etat": "ancre",
+        "unite": unite,
+        "derniere_bougie_traitee": ancre,
+        "lignes_ajoutees": 0,
+    }
+
+
 def suivre(
     racine: Path | None = None,
     maintenant: datetime | None = None,
     journal_chemin: Path | None = None,
 ) -> dict:
-    """Avance le journal sur les bougies 1j fermées pas encore traitées."""
+    """Avance le journal sur les bougies 1h fermées pas encore traitées."""
     root = Path(racine) if racine else RACINE
     chemin = Path(journal_chemin) if journal_chemin else root / "labo" / "papier" / "journal.json"
     journal = _lire(chemin)
@@ -99,38 +125,31 @@ def suivre(
         raise SystemExit("journal live/ordre_reel allumé : arrêt")
 
     now = (maintenant or datetime.now(UTC)).astimezone(UTC)
-    bougies = _bougies_1j(root, now)
+    unite = UNITE_PAPIER
+    bougies = _bougies_fermees(root, now, unite)
     if bougies.empty:
-        return {"etat": "sans_bougie", "lignes_ajoutees": 0}
+        return {"etat": "sans_bougie", "unite": unite, "lignes_ajoutees": 0}
+
+    # Migration depuis l'ancien ancrage 1j : pas de backfill, on repart de la dernière 1h.
+    if journal.get("unite_papier") != unite:
+        return _ancrer(journal, chemin, bougies, unite)
 
     deja = journal.get("derniere_bougie_traitee")
     if not deja:
-        # Premier passage : ancrage sur la dernière close, sans rejouer l'historique.
-        ancre = _iso(bougies["t"].iloc[-1])
-        journal["derniere_bougie_traitee"] = ancre
-        journal["note"] = (
-            "Journal ouvert. Ancré sur la dernière bougie 1j fermée ; les prochaines "
-            "closes pourront écrire une ligne si la stratégie le demande. "
-            "Mode papier. Live verrouillé. Aucun ordre réel."
-        )
-        chemin.parent.mkdir(parents=True, exist_ok=True)
-        _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
-        return {
-            "etat": "ancre",
-            "derniere_bougie_traitee": ancre,
-            "lignes_ajoutees": 0,
-        }
+        return _ancrer(journal, chemin, bougies, unite)
 
     nouvelles = bougies[bougies["t"] > pd.Timestamp(deja)]
     if nouvelles.empty:
         return {
             "etat": "a_jour",
+            "unite": unite,
             "derniere_bougie_traitee": deja,
             "lignes_ajoutees": 0,
         }
 
     params = journal.get("params") or {"pause": 3, "amplitude": 1.6, "tenue": 5}
-    strategie = Pausegain("1j")
+    # Même logique Pause / params que pausegain-1j, sur l'unité live 1h (bougies fermées).
+    strategie = Pause(unite)
     position = journal.get("position")
     if position:
         strategie._suivi = {
@@ -179,6 +198,7 @@ def suivre(
                     garde=garde,
                     motif_ordre=motif,
                     maintenant=now,
+                    unite=unite,
                 )
             )
             if garde == "ok":
@@ -187,6 +207,7 @@ def suivre(
                     "prix_entree": prix_ref,
                     "stop": float(propre.stop),
                     "bougie_entree": bougie_t,
+                    "unite": unite,
                     "tenues": 0,
                 }
                 strategie._suivi = {"entree": prix_ref, "tenues": 0}
@@ -202,6 +223,7 @@ def suivre(
                     garde="ok",
                     motif_ordre="interrupteur éteint : aucun ordre envoyé",
                     maintenant=now,
+                    unite=unite,
                 )
             )
             position = None
@@ -215,14 +237,16 @@ def suivre(
 
     journal["lignes"] = lignes
     journal["position"] = position
+    journal["unite_papier"] = unite
     journal["note"] = (
-        "Journal ouvert. Lignes écrites seulement sur bougie 1j fermée qui déclenche "
-        "la stratégie. Mode papier. Live verrouillé. Aucun ordre réel."
+        f"Journal ouvert. Lignes sur bougies {unite} fermées (Pause / params pausegain-1j). "
+        "Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel."
     )
     chemin.parent.mkdir(parents=True, exist_ok=True)
     _ecrire_atomique(chemin, json.dumps(journal, ensure_ascii=False, indent=2) + "\n")
     return {
         "etat": "mis_a_jour" if ajoutees else "a_jour",
+        "unite": unite,
         "lignes_ajoutees": ajoutees,
         "derniere_bougie_traitee": journal.get("derniere_bougie_traitee"),
         "position": position,

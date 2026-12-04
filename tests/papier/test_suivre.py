@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from labo.papier.suivre import suivre
+from labo.papier.suivre import UNITE_PAPIER, suivre
 from labo.strategies.base import Entree
 
 
@@ -23,6 +23,19 @@ def _journal_ouvert(tmp_path: Path) -> Path:
     return chemin
 
 
+def _bougies_h(n: int = 30, start: str = "2026-11-01"):
+    t0 = pd.Timestamp(start, tz="UTC")
+    return pd.DataFrame({
+        "t": [t0 + pd.Timedelta(hours=i) for i in range(n)],
+        "o": [100.0] * n,
+        "h": [101.0] * n,
+        "l": [99.0] * n,
+        "c": [100.5] * n,
+        "bid_c": [100.4] * n,
+        "ask_c": [100.6] * n,
+    })
+
+
 def test_suivre_ignore_si_journal_ferme(tmp_path):
     chemin = tmp_path / "labo" / "papier" / "journal.json"
     chemin.parent.mkdir(parents=True)
@@ -31,46 +44,49 @@ def test_suivre_ignore_si_journal_ferme(tmp_path):
     assert out["etat"] == "ignore"
 
 
+def test_suivre_migre_depuis_1j_sans_backfill(tmp_path, monkeypatch):
+    chemin = _journal_ouvert(tmp_path)
+    journal = json.loads(chemin.read_text(encoding="utf-8"))
+    journal["derniere_bougie_traitee"] = "2026-12-02T23:00:00+00:00"
+    journal["unite_papier"] = "1j"
+    chemin.write_text(json.dumps(journal), encoding="utf-8")
+    bougies = _bougies_h(10, "2026-12-03")
+    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+
+    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 4, tzinfo=UTC), journal_chemin=chemin)
+    assert out["etat"] == "ancre"
+    assert out["lignes_ajoutees"] == 0
+    assert out["unite"] == "1h"
+    journal = json.loads(chemin.read_text(encoding="utf-8"))
+    assert journal["unite_papier"] == "1h"
+    assert journal["lignes"] == []
+    assert journal["derniere_bougie_traitee"].startswith("2026-12-03")
+
+
 def test_suivre_ancre_sans_backfill(tmp_path, monkeypatch):
     chemin = _journal_ouvert(tmp_path)
-    t0 = pd.Timestamp("2026-11-01", tz="UTC")
-    bougies = pd.DataFrame({
-        "t": [t0 + pd.Timedelta(days=i) for i in range(5)],
-        "o": [100.0] * 5,
-        "h": [101.0] * 5,
-        "l": [99.0] * 5,
-        "c": [100.5] * 5,
-        "bid_c": [100.4] * 5,
-        "ask_c": [100.6] * 5,
-    })
-    monkeypatch.setattr("labo.papier.suivre._bougies_1j", lambda racine, maintenant: bougies)
+    bougies = _bougies_h(5)
+    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
     out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 2, tzinfo=UTC), journal_chemin=chemin)
     assert out["etat"] == "ancre"
     assert out["lignes_ajoutees"] == 0
     journal = json.loads(chemin.read_text(encoding="utf-8"))
     assert journal["lignes"] == []
-    assert journal["derniere_bougie_traitee"].startswith("2026-11-05")
+    assert journal["unite_papier"] == "1h"
 
 
 def test_suivre_ecrit_entree_papier_sans_ordre(tmp_path, monkeypatch):
     chemin = _journal_ouvert(tmp_path)
     journal = json.loads(chemin.read_text(encoding="utf-8"))
-    journal["derniere_bougie_traitee"] = "2026-11-28T00:00:00+00:00"
+    journal["derniere_bougie_traitee"] = "2026-11-01T05:00:00+00:00"
+    journal["unite_papier"] = "1h"
     chemin.write_text(json.dumps(journal), encoding="utf-8")
 
-    t0 = pd.Timestamp("2026-11-01", tz="UTC")
-    bougies = pd.DataFrame({
-        "t": [t0 + pd.Timedelta(days=i) for i in range(30)],
-        "o": [100.0] * 30,
-        "h": [101.0] * 30,
-        "l": [99.0] * 30,
-        "c": [100.5] * 30,
-        "bid_c": [100.4] * 30,
-        "ask_c": [100.6] * 30,
-    })
-    monkeypatch.setattr("labo.papier.suivre._bougies_1j", lambda racine, maintenant: bougies)
+    bougies = _bougies_h(40)
+
+    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
     monkeypatch.setattr(
-        "labo.strategies.pausegain.Pausegain.decider",
+        "labo.strategies.pause.Pause.decider",
         lambda self, bougies, params, en_position: Entree(1, 90.0) if en_position == 0 else None,
     )
 
@@ -84,6 +100,7 @@ def test_suivre_ecrit_entree_papier_sans_ordre(tmp_path, monkeypatch):
     assert journal["lignes"]
     premiere = journal["lignes"][0]
     assert premiere["evenement"] == "entree"
+    assert premiere["unite"] == "1h"
     assert premiere["ordre_reel"]["statut"] == "refusé"
     assert "interrupteur" in premiere["ordre_reel"]["motif"]
     assert journal["live"] is False
