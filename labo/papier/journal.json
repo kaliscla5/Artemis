@@ -11,9 +11,129 @@
   "mode": "papier",
   "live": false,
   "ordre_reel": false,
-  "lignes": [],
-  "note": "Journal ouvert. Suivi live sur bougies 1h fermées (Pause, params pausegain-1j). Ancré sur la dernière close ; les prochaines heures fermées peuvent écrire une ligne. Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel.",
-  "derniere_bougie_traitee": "2026-12-03T23:00:00+00:00",
-  "position": null,
+  "lignes": [
+    {
+      "evenement": "entree",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T00:00:00+00:00",
+      "sens": -1,
+      "prix_ref": 3741.74,
+      "stop": 3744.37,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T05:00:00+00:00",
+      "sens": -1,
+      "prix_ref": 3645.76,
+      "stop": 3744.37,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "entree",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T08:00:00+00:00",
+      "sens": -1,
+      "prix_ref": 3641.61,
+      "stop": 3653.48,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T10:00:00+00:00",
+      "sens": -1,
+      "prix_ref": 3646.02,
+      "stop": 3653.48,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "entree",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T11:00:00+00:00",
+      "sens": 1,
+      "prix_ref": 3655.74,
+      "stop": 3633.94,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "sortie",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T12:00:00+00:00",
+      "sens": 1,
+      "prix_ref": 3648.96,
+      "stop": 3633.94,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    },
+    {
+      "evenement": "entree",
+      "unite": "1h",
+      "bougie_t": "2026-12-04T19:00:00+00:00",
+      "sens": 1,
+      "prix_ref": 3784.53,
+      "stop": 3755.11,
+      "mode": "papier",
+      "garde_fou": "ok",
+      "ordre_reel": {
+        "statut": "refusé",
+        "motif": "interrupteur éteint : aucun ordre envoyé"
+      },
+      "live": false,
+      "horodatage": "2026-12-05T00:01:01.850523+00:00"
+    }
+  ],
+  "note": "Journal ouvert. Lignes sur bougies 1h fermées (Pause / params pausegain-1j). Juge historique 1j inchangé. Mode papier. Live verrouillé. Aucun ordre réel.",
+  "derniere_bougie_traitee": "2026-12-04T21:00:00+00:00",
+  "position": {
+    "sens": 1,
+    "prix_entree": 3784.53,
+    "stop": 3755.11,
+    "bougie_entree": "2026-12-04T19:00:00+00:00",
+    "unite": "1h",
+    "tenues": 2
+  },
   "unite_papier": "1h"
 }
