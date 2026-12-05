@@ -45,6 +45,18 @@ def test_ecrire_jour_existant_retourne_false_et_ne_touche_pas_le_fichier(tmp_pat
     assert fichier.read_bytes() == avant
 
 
+def test_ecrire_jour_remplacer_autorise_pour_jour_ouvert(tmp_path):
+    jour = date(2026, 3, 2)
+    ecrire_jour(tmp_path, "tl", jour, _bougies(jour, [0, 1]))
+    fichier = tmp_path / "xauusd" / "tl" / "2026" / "2026-03-02.parquet"
+    avant = fichier.read_bytes()
+    assert ecrire_jour(tmp_path, "tl", jour, _bougies(jour, [0, 1, 2], base=3000.0), remplacer=True) is True
+    assert fichier.read_bytes() != avant
+    lu = lire(tmp_path, "tl", datetime(2026, 3, 2, tzinfo=timezone.utc), datetime(2026, 3, 3, tzinfo=timezone.utc))
+    assert len(lu) == 3
+    assert float(lu.iloc[0]["o"]) == 3000.0
+
+
 def test_bougie_hors_du_jour_refusee(tmp_path):
     jour = date(2026, 3, 2)
     bougies = _bougies(jour, [0, 1])

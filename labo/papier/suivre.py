@@ -140,11 +140,17 @@ def suivre(
 
     nouvelles = bougies[bougies["t"] > pd.Timestamp(deja)]
     if nouvelles.empty:
+        derniere_dispo = _iso(bougies["t"].iloc[-1])
         return {
             "etat": "a_jour",
             "unite": unite,
             "derniere_bougie_traitee": deja,
+            "derniere_bougie_dispo": derniere_dispo,
             "lignes_ajoutees": 0,
+            "motif": (
+                "pas de nouvelle heure fermée dans les minutes labo "
+                f"(ancre {deja}, dernière dispo {derniere_dispo})"
+            ),
         }
 
     params = journal.get("params") or {"pause": 3, "amplitude": 1.6, "tenue": 5}

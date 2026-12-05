@@ -1,4 +1,4 @@
-"""Collecte quotidienne : lit les jours UTC clos, contrôle, écrit. Jamais d'ordre, jamais de réécriture."""
+"""Collecte : jours UTC clos (immuables) + rafraîchissement du jour UTC encore ouvert."""
 
 import json
 from datetime import date, datetime, timedelta, timezone
@@ -51,6 +51,37 @@ def collecter(source, racine: Path, nom_source: str, maintenant: datetime, cal: 
             )
         jour += timedelta(days=1)
     return {"jours": jours}
+
+
+def collecter_jour_ouvert(
+    source, racine: Path, nom_source: str, maintenant: datetime, cal: dict
+) -> dict | None:
+    """Rafraîchit les minutes **fermées** du jour UTC encore ouvert (remplace le parquet du jour).
+
+    Sans ça, le journal papier 1h reste bloqué jusqu'à minuit UTC. Les jours déjà clos
+    restent immuables (`collecter`). Retourne None si le jour est déjà clos ou sans séance.
+    """
+    maint = pd.Timestamp(maintenant)
+    maint = maint.tz_localize("UTC") if maint.tzinfo is None else maint.tz_convert("UTC")
+    jour = maint.date()
+    debut = _debut_jour(jour)
+    fin_jour = debut + pd.Timedelta(days=1)
+    # Le jour UTC courant n'est jamais « clos » ici ; les jours clos passent par `collecter`.
+    if not len(minutes_ouvertes(debut, min(maint, fin_jour), cal)):
+        return None
+    bougies = source.bougies(debut, min(maint, fin_jour))
+    retenues, rapport = controler(bougies, maint, cal, debut=debut)
+    ecrit = bool(len(retenues)) and ecrire_jour(
+        racine, nom_source, jour, retenues, remplacer=True
+    )
+    return {
+        "jour": jour.isoformat(),
+        "bougies": int(len(retenues)),
+        "trous": rapport["trous"],
+        "ecartees": rapport["ecartees"],
+        "ecrit": ecrit,
+        "ouvert": True,
+    }
 
 
 def choisir_depuis(stockes: list[date], maintenant: datetime, plancher: date | None) -> date:
@@ -116,15 +147,27 @@ def principal() -> None:
 
     racine = RACINE_DEPOT / "donnees"
     maintenant = datetime.now(timezone.utc)
+    cal = charger_calendrier()
     stockes = jours_stockes(racine, NOM_SOURCE)
     depuis = choisir_depuis(stockes, maintenant, _plancher_sonde(RACINE_DEPOT / "labo" / "sorties" / "sonde.json"))
     source = SourceTradeLocker(client_depuis_environnement())
-    rapport = collecter(source, racine, NOM_SOURCE, maintenant, charger_calendrier(), depuis)
+    rapport = collecter(source, racine, NOM_SOURCE, maintenant, cal, depuis)
+    ouvert = collecter_jour_ouvert(source, racine, NOM_SOURCE, maintenant, cal)
+    if ouvert:
+        rapport = {"jours": list(rapport["jours"]) + [ouvert]}
     precedent = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else None
     resume = resumer(racine, NOM_SOURCE, rapport, precedent, maintenant)
+    if ouvert and ouvert.get("ecrit"):
+        resume["jour_ouvert"] = {
+            "jour": ouvert["jour"],
+            "bougies": ouvert["bougies"],
+            "texte": f"Jour UTC ouvert {ouvert['jour']} rafraîchi ({ouvert['bougies']} minutes fermées).",
+        }
     SORTIE.parent.mkdir(parents=True, exist_ok=True)
     SORTIE.write_text(json.dumps(resume, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(resume["texte"])
+    if ouvert and ouvert.get("ecrit"):
+        print(resume["jour_ouvert"]["texte"])
 
 
 if __name__ == "__main__":

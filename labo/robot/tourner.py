@@ -145,8 +145,11 @@ def tourner(maintenant: datetime | None = None) -> dict:
         "garde_fou": "ok",
         "papier": {
             "etat": papier.get("etat"),
+            "unite": papier.get("unite"),
             "lignes_ajoutees": papier.get("lignes_ajoutees", 0),
             "derniere_bougie_traitee": papier.get("derniere_bougie_traitee"),
+            "derniere_bougie_dispo": papier.get("derniere_bougie_dispo"),
+            "motif": papier.get("motif"),
         },
         "horodatage": now.astimezone(UTC).isoformat(),
         "texte": (

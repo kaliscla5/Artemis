@@ -75,6 +75,20 @@ def test_suivre_ancre_sans_backfill(tmp_path, monkeypatch):
     assert journal["unite_papier"] == "1h"
 
 
+def test_suivre_a_jour_explique_quand_pas_de_nouvelle_heure(tmp_path, monkeypatch):
+    chemin = _journal_ouvert(tmp_path)
+    bougies = _bougies_h(5, "2026-12-03")
+    journal = json.loads(chemin.read_text(encoding="utf-8"))
+    journal["unite_papier"] = "1h"
+    journal["derniere_bougie_traitee"] = "2026-12-03T04:00:00+00:00"
+    chemin.write_text(json.dumps(journal), encoding="utf-8")
+    monkeypatch.setattr("labo.papier.suivre._bougies_fermees", lambda racine, maintenant, unite=UNITE_PAPIER: bougies)
+    out = suivre(racine=tmp_path, maintenant=datetime(2026, 12, 4, tzinfo=UTC), journal_chemin=chemin)
+    assert out["etat"] == "a_jour"
+    assert out["lignes_ajoutees"] == 0
+    assert "pas de nouvelle heure fermée" in out["motif"]
+
+
 def test_suivre_ecrit_entree_papier_sans_ordre(tmp_path, monkeypatch):
     chemin = _journal_ouvert(tmp_path)
     journal = json.loads(chemin.read_text(encoding="utf-8"))
